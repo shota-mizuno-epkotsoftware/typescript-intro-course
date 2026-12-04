@@ -52,7 +52,7 @@ export function totalsByCategory(entries: Entry[]): CategoryTotal[] {
     .sort((a, b) => b.total - a.total);
 }
 
-// 実践編 第5章 改修: 収入を入金元ごとに合計し、金額の大きい順に返す
+// 用意してある関数: 収入を入金元ごとに合計し、金額の大きい順に返す
 export type SourceTotal = {
   source: string;
   total: number;

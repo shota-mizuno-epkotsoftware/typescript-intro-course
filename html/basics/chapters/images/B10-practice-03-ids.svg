@@ -49,6 +49,6 @@
   <text class="var" x="490" y="149.5">totalText</text>
 
   <!-- 下の説明 -->
-  <text class="note note-sub" x="10" y="204">オレンジの札は、practice-03.html でその要素に付けた id。</text>
+  <text class="note note-sub" x="10" y="204">オレンジの札は、practice-03.html でその要素に付けた id（# は、id で探す印）。</text>
   <text class="note note-sub" x="10" y="226">右の名前は、practice-03-page.js でその要素を入れてある変数。</text>
 </svg>

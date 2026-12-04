@@ -153,7 +153,7 @@ d: Type '"transfer"' is not assignable to type '"expense" | "income"'.
    - 探し方：`types.ts` の `Entry` の上で「参照へ移動」を使います。
    - 選ぶのは、明細のオブジェクトを書いて返している関数です（`{ kind: "income", ... }` や、短く書いた `{ kind, ... }` の形）。`Entry` を受け取るだけの関数は選びません。
    - テストのファイルと `testdata.ts` は除きます。
-2. `toEntry` の次の抜粋を読み、`memo` のある支出のデータを読み込んだとき、26 行目で返す明細が持つプロパティを、すべて挙げてください。
+2. `toEntry` の次の抜粋を読み、メモ（文字列の `memo`）のある支出のデータを読み込んだとき、26 行目で返す明細が持つプロパティを、すべて挙げてください。
 
 `practice/app/src/storage.ts`（20〜27行目）
 
@@ -524,7 +524,7 @@ export type ParseResult = { ok: true; entry: Entry } | { ok: false; errors: stri
 
 3. `src/validate.ts` で、支出を作っている行に `fixed` を足す
    - チェック欄の値は `input.fixed`（`boolean` 型）です
-   - 型エラーは `const entry: Entry =` のすぐ下の行に出ます。直すのは、その下の支出の行です。収入には足しません
+   - 型エラーは `const entry: Entry =` の行（`entry` の所）に出ます。直すのは、その 3 行下の支出の行です。収入には足しません
    ```sh
    npm run typecheck P02
    ```

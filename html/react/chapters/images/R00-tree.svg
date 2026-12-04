@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="t d">
+  <title id="t">コンポーネントの親子のつながり</title>
+  <desc id="d">いちばん上に App があり、state を持つ。App の下に、4 つの子が横に並ぶ。EntryForm は明細を追加するフォーム、FilterBar は月と種別の絞り込み、Summary は集計、EntryList は明細の一覧。EntryList の下に、その子の EntryItem がある。EntryItem は一覧の 1 行で、明細の数だけ置く。線の上が親、下が子。</desc>
+  <style>
+    .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
+    .sub { fill: #4b5563; font-size: 11.5px; }
+    .code { fill: #1f2937; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; }
+    .var { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+    .obj { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .line2 { fill: none; stroke: #64748b; stroke-width: 1.8; }
+    @media (prefers-color-scheme: dark) {
+      .txt, .code { fill: #e5e7eb; }
+      .sub { fill: #9ca3af; }
+      .var { fill: #1e293b; stroke: #64748b; }
+      .obj { fill: #172554; stroke: #60a5fa; }
+      .line2 { stroke: #94a3b8; }
+    }
+  </style>
+
+  <!-- App -->
+  <rect class="obj" x="300" y="14" width="240" height="58" rx="10"/>
+  <text class="code" x="420" y="38" text-anchor="middle">App</text>
+  <text class="txt sub" x="420" y="58" text-anchor="middle">state を持つ。下の 4 つを並べる</text>
+
+  <!-- つなぐ線 -->
+  <path class="line2" d="M420,72 L420,96 M111,96 L729,96 M111,96 L111,120 M317,96 L317,120 M523,96 L523,120 M729,96 L729,120"/>
+  <path class="line2" d="M729,178 L729,214"/>
+
+  <text class="txt sub" x="436" y="90">親</text>
+  <text class="txt sub" x="16" y="112">子</text>
+
+  <!-- 子 4 つ -->
+  <rect class="var" x="16" y="120" width="190" height="58" rx="10"/>
+  <text class="code" x="111" y="144" text-anchor="middle">EntryForm</text>
+  <text class="txt sub" x="111" y="164" text-anchor="middle">明細を追加するフォーム</text>
+
+  <rect class="var" x="222" y="120" width="190" height="58" rx="10"/>
+  <text class="code" x="317" y="144" text-anchor="middle">FilterBar</text>
+  <text class="txt sub" x="317" y="164" text-anchor="middle">月と種別の絞り込み</text>
+
+  <rect class="var" x="428" y="120" width="190" height="58" rx="10"/>
+  <text class="code" x="523" y="144" text-anchor="middle">Summary</text>
+  <text class="txt sub" x="523" y="164" text-anchor="middle">集計</text>
+
+  <rect class="var" x="634" y="120" width="190" height="58" rx="10"/>
+  <text class="code" x="729" y="144" text-anchor="middle">EntryList</text>
+  <text class="txt sub" x="729" y="164" text-anchor="middle">明細の一覧</text>
+
+  <!-- EntryItem（明細の数だけ） -->
+  <rect class="var" x="642" y="222" width="190" height="58" rx="10" opacity="0.55"/>
+  <rect class="var" x="638" y="218" width="190" height="58" rx="10" opacity="0.8"/>
+  <rect class="var" x="634" y="214" width="190" height="58" rx="10"/>
+  <text class="code" x="729" y="238" text-anchor="middle">EntryItem</text>
+  <text class="txt sub" x="729" y="258" text-anchor="middle">一覧の 1 行</text>
+  <text class="txt sub" x="622" y="240" text-anchor="end">明細の数だけ置く</text>
+  <text class="txt sub" x="622" y="258" text-anchor="end">（<tspan style="font-family: ui-monospace, Menlo, monospace">EntryList</tspan> が親、<tspan style="font-family: ui-monospace, Menlo, monospace">EntryItem</tspan> が子）</text>
+</svg>

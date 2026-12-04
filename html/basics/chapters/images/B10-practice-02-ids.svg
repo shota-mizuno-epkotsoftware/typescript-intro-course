@@ -50,6 +50,6 @@
   <text class="var" x="490" y="145.5">resetButton</text>
 
   <!-- 下の説明 -->
-  <text class="note note-sub" x="10" y="208">オレンジの札は、practice-02.html でその要素に付けた id。</text>
+  <text class="note note-sub" x="10" y="208">オレンジの札は、practice-02.html でその要素に付けた id（# は、id で探す印）。</text>
   <text class="note note-sub" x="10" y="230">右の名前は、practice-02.js でその要素を入れてある変数。</text>
 </svg>

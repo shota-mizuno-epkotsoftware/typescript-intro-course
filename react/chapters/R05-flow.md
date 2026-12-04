@@ -23,9 +23,9 @@ npm run dev R05
 
 ## 5.2 state は、それを使うコンポーネントの共通の親に置く
 
-**state は、その値を使うコンポーネントすべての、共通の親に置きます。** 親は、props で子に値を渡します。データは、親から子へ、一方向に流れます。
+**複数のコンポーネントが使う state は、その共通の親に置きます。** props で値を渡せるのは、親から子への向きだけです。共通の親に置けば、使うコンポーネントの全部に渡せます。
 
-明細は、`FilterBar`・`Summary`・`EntryList` の 3 つが使うので、3 つの親である `App` に置いてあります。`Summary` と `EntryList` には、絞り込んだ後の明細（`visibleEntries`）を渡しています。
+明細は、`FilterBar`・`Summary`・`EntryList` の 3 つが使うので、この 3 つに共通の親である `App` に置いてあります。`Summary` と `EntryList` には、絞り込んだ後の明細（`visibleEntries`）を渡しています。
 
 `react/app/src/App.tsx`（97〜106行目）
 
@@ -52,7 +52,11 @@ npm run dev R05
 
 子は、親から props で受け取った関数を呼んで、親の state を更新してもらいます。
 
-絞り込みの月を変えたときの流れは、次のとおりです。
+図5-1 は、アプリ全体のデータの流れです。青い線（①〜③）は、月の絞り込みを変えたときの道です。まず、この線だけを追います。関数を受け取るほかの子も、同じ形です。
+
+![上に App があり、state として明細・絞り込みの条件・分類の一覧・フォームの種別・入力エラーを持つ。visibleEntries は絞り込んだ後の明細。その下に 4 つの子がある。EntryForm は state.formKind・state.categories・state.formErrors を受け取り、onKindChange・onAdd・onErrors を呼ぶ。EntryForm は、入力途中の値を自分の state に持つ。FilterBar は state.entries と state.filter を受け取り、onFilterChange を呼ぶ。onFilterChange は App の handleFilterChange。青い線は、月の絞り込みを変えたときの道。① 月を選ぶと、FilterBar が onFilterChange を呼ぶ。② handleFilterChange が state を更新する。③ 新しい state.filter が、props で FilterBar に届く。Summary は visibleEntries を受け取る。EntryList は visibleEntries と onRemove を受け取り、onRemove を EntryItem へそのまま渡す。EntryList の下に EntryItem があり、entry と onRemove を受け取り、「削除」を押すと onRemove を呼ぶ。下向きの矢印は props で渡す値、上向きの矢印は子が呼ぶ props の関数。](images/R05-props-flow.svg "図5-1 親から子へは値、子から親へは関数の呼び出し")
+
+青い線の流れを、コードで読みます。`FilterBar` は、月の選択欄が変わると、props で受け取った `onFilterChange` を呼びます（①）。`App` が state を更新すると（②）、再レンダーで、新しい `state.filter` が props で `FilterBar` に届きます（③）。
 
 `react/app/src/components/FilterBar.tsx`（26行目）
 
@@ -68,14 +72,13 @@ npm run dev R05
   }
 ```
 
-- 渡す関数の型は、props の型に書きます。`onFilterChange: (changes: Partial<Filter>) => void` は、「絞り込みの一部を受け取り、何も返さない関数」です（`FilterBar.tsx` の 9 行目）。
+- `Partial<Filter>` は、`Filter` のどのプロパティも省略できる型です（本編第8章）。変えたいプロパティだけを書いたオブジェクトを渡せます。渡す関数の型は、props の型に書きます（`FilterBar.tsx` の 9 行目の `onFilterChange: (changes: Partial<Filter>) => void`）。
 - 名前には習慣があります。親が作る関数は `handle〜`、props の名前は `on〜` と付けます。`<FilterBar onFilterChange={handleFilterChange} />` は、「絞り込みが変わったら、`handleFilterChange` で処理する」と読めます。
 - `setState` そのものは渡しません。渡すのは、「絞り込みを変える」のように、してほしいことを表す関数です。子は、state の形や更新のしかたを知らずに済みます。
 
 > **DOM 版では**
 > `main.ts` の `change` の処理が、`update(setFilter(state, { month: elements.filterMonth.value }));` と、状態の更新まで 1 か所で行っていました（70〜72行目）。React 版では、「操作を受け取る」のは `FilterBar`、「状態を更新する」のは `App` と、分かれています。
 
-![上に App があり、state として明細・絞り込みの条件・分類の一覧・フォームの種別・入力エラーを持つ。visibleEntries は絞り込んだ後の明細。その下に 4 つの子がある。EntryForm は state.formKind・state.categories・state.formErrors を受け取り、onKindChange・onAdd・onErrors を呼ぶ。EntryForm は、入力途中の値を自分の state に持つ。FilterBar は state.entries と state.filter を受け取り、onFilterChange を呼ぶ。onFilterChange は App の handleFilterChange。Summary は visibleEntries を受け取る。EntryList は visibleEntries と onRemove を受け取り、onRemove を EntryItem へそのまま渡す。EntryList の下に EntryItem があり、entry と onRemove を受け取り、「削除」を押すと onRemove を呼ぶ。下向きの矢印は props で渡す値、上向きの矢印は子が呼ぶ props の関数。](images/R05-props-flow.svg "図5-1 親から子へは値、子から親へは関数の呼び出し")
 
 ## 問題 1：操作が `App` に届くまで
 
@@ -112,7 +115,7 @@ npm run dev R05
       { kind, date, amount, category, source, memo },
 ```
 
-ページを開くと、分類の欄には、先頭の「食費」が表示されています。
+ページを開くと、分類の欄には、先頭の「食費」が表示されています。分類の欄の `value` と `onChange` は、完成版の `EntryForm.tsx` の 89 行目で読めます。
 
 1. 分類の欄には触らずに、日付と金額を入れて「追加」を押すと、何が起きますか。
 2. 分類の欄で「交通費」を選んでから、日付と金額を入れて「追加」を押すと、何が起きますか。
@@ -122,7 +125,7 @@ npm run dev R05
 <details>
 <summary>答えと解説</summary>
 
-1. **「分類を選んでください」と表示され、追加されません。** 画面には「食費」と表示されていますが、state の `category` は、最初の値の `""` のままです。`parseEntryForm` は、支出で分類が `""` のとき、このエラーを返します（実践編 第3章）。
+1. **「分類を選んでください」と表示され、追加されません。** 画面には「食費」と表示されていますが、state の `category` は、最初の値の `""` のままです。`parseEntryForm` は、支出で分類が `""` のとき、このエラーを返します（実践編）。
 2. **追加されます。** 選んだときに `onChange` が呼ばれ、`category` が `"交通費"` になっています。
 
 > **DOM 版では**
@@ -260,9 +263,9 @@ npm run dev R05
 #### 収入がないときは、見出しも出さない
 
 3. 収入が 1 件もないときは、見出しと一覧の両方を表示しないようにする
-   - `totalsBySource(entries)` の結果は、条件と一覧の両方で使うので、`return` の前で変数に入れます
-   - 条件は、`配列.length > 0` のように、`true` か `false` になる式にします。`配列.length &&` と書くと、`0` が表示されます（第2章の問題 3）
-   - 見出しと一覧の 2 つは、`<>` と `</>` で囲んでから、`条件 && (…)` の `( )` に入れます。`( )` の中に書けるのは、1 つの要素です
+   - `totalsBySource(entries)` の結果は、条件と一覧の両方で使うので、`return` の前で変数（たとえば `sourceTotals`）に入れます
+   - 条件は、`配列.length > 0` のように、`true` か `false` になる式にします（第2章の問題 3）
+   - 見出しと一覧の 2 つは、`<>` と `</>` で囲んで 1 つにまとめてから、`条件 && (…)` の `( )` に入れます
    ```sh
    npm test R05
    ```
@@ -286,6 +289,11 @@ npm run dev R05
    git diff react/exercises/R05-flow
    ```
    - **こうなれば OK**：`Summary.tsx` の 1 つのファイルだけが表示される
+   - 読んだら、コミットします
+   ```sh
+   git add react/exercises/R05-flow
+   git commit -m "React 編 第5章 改修: 入金元ごとの収入を足す"
+   ```
 
 **テストで確かめるもの**
 
@@ -338,7 +346,7 @@ npm run dev R05
 | 同じテストで、`+ '<h3>入金元ごとの収入</h3>'` が出る | 条件を付けずに、見出しと一覧を足しています（手順 3 がまだです） |
 | 同じテストで、`+ '<ul class="plain-list">'` と `+ '</ul>'` だけが出る | 見出しにだけ条件を付けています。一覧も、`<>` の中に入れます |
 | テストで、ファイルの名前の行（`Summary.test.ts` など）が `✖` になる。型チェックで `JSX expressions must have one parent element.` | `条件 && (…)` の `( )` の中に、`<h3>` と `<ul>` を並べています。`<>` と `</>` で囲みます |
-| テストで `ReferenceError [Error]: totalsBySource is not defined` が出て、`App` のテストも `✖` になる。型チェックで `Cannot find name 'totalsBySource'.` | `Summary.tsx` で `totalsBySource` を `import` していません |
+| 画面が真っ白になり、Console に `totalsBySource is not defined` と出る。テストで `ReferenceError [Error]: totalsBySource is not defined` が出て、`App` のテストも `✖` になる。型チェックで `Cannot find name 'totalsBySource'.` | `Summary.tsx` で `totalsBySource` を `import` していません |
 | Console に `Each child in a list should have a unique "key" prop.` | `<li>` に `key` を付けていません |
 
 表示の読み方は、[つまずき集](../../troubleshooting.md) にあります。
@@ -353,7 +361,7 @@ npm run dev R05
 
 - [ ] 明細の配列を、`EntryList` や `Summary` ではなく、`App` の state に置いている理由を説明できる
 - [ ] 支出の合計を state に持つと、どんな操作でずれるかを説明できる
-- [ ] 分類の欄に「食費」と表示されていても、state の `category` が `""` のことがある理由を説明できる
+- [ ] 分類の欄に表示する値と、送信するときに渡す値を、コードでたどれる
 
 ## 詳しく学ぶ
 

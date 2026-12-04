@@ -427,7 +427,7 @@ TypeScript の型は実行時に消えます。`elements.amount.value` に何が
    ```sh
    npm test P03
    ```
-   - **こうなれば OK**：テストの表示で、`isValidMemo` の行に `✔` が付く（`parseEntryForm` のメモのテストは、まだ失敗します）
+   - **こうなれば OK**：テストの表示で、`isValidMemo` の行に `✔` が付く（`parseEntryForm` のメモのテストは、まだ 4 つ失敗します）
 
 #### 入力の検査に組み込む
 

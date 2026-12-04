@@ -11,11 +11,13 @@
 
 完成版の `react/app/src/components/EntryItem.tsx` の「削除」ボタン、`EntryForm.tsx` の全体（DOM 版の `index.html` のフォームと `main.ts` の `submit`）、`validate.ts` の `parseEntryForm` を読みます。
 
+この章の行番号と型エラーの表示は、固定費の改修の前のものです。1 ページ版で固定費の改修を済ませた人は、問題 2〜4 で、金額の欄の `onChange` や `setDate("");` など、本文に載せたコードを目印に場所を探します。
+
 ## 4.2 イベントには、関数を渡す
 
 JSX では、`onClick` や `onSubmit` に、**呼んだ結果ではなく関数そのもの**を渡します。React は、イベントが起きたときにその関数を呼びます。
 
-DOM 版では、「削除」ボタンに `data-id` を付け、一覧の全体に `click` の処理を 1 つ登録していました（実践編 第4章の問題 1）。
+DOM 版では、「削除」ボタンに `data-id` を付け、一覧の全体に `click` の処理を 1 つ登録していました。
 
 `practice/app/src/main.ts`（81〜89行目）
 
@@ -134,7 +136,7 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 
 ## 4.3 入力欄の値は、state が持つ
 
-表示する値を state で決める入力欄を、**制御された入力欄**と呼びます。`value` にその state を渡し、`onChange` で入力に合わせて state を更新します。この 2 つは、必ず組で書きます。
+表示する値を state で決める入力欄を、**制御された入力欄**と呼びます。文字の入力欄では、`value` にその state を渡し、`onChange` で入力に合わせて state を更新します。この 2 つは、必ず組で書きます。
 
 1. 文字を打つと、`onChange` に渡した関数が呼ばれます。打った後の値は、`event.target.value` で読めます。
 2. その値で、state を更新します（`setAmount`）。
@@ -188,7 +190,7 @@ react/exercises/R04-form/src/components/EntryForm.tsx(83,44): error TS2345: Argu
 ```
 
 - `SetStateAction<number>` は、「`number` の state を更新する関数に渡せるもの」の型です。
-- `Number("")` は `0` です（本編第10章の 10.9）。
+- `Number("")` は `0` です（本編第10章の演習）。
 
 1. 83 行目のエラーで、`'string'` と言われているのは、どの式ですか。
 2. エラーを消すために次の 3 か所を直した状態で、画面の金額の欄に `500` と打ってから全部消すと、欄には何が表示されますか。
@@ -204,13 +206,13 @@ react/exercises/R04-form/src/components/EntryForm.tsx(83,44): error TS2345: Argu
 2. **`0`**。全部消したときの `event.target.value` は `""` で、`Number("")` は `0` です。state が `0` になり、欄に `0` と表示されます。欄を空にできません。
 3. **2 の書き換えも含めて、全部を元に戻します**（`git restore`）。27 行目は `useState("")` です。入力途中の値は、打ったとおりの文字列で持ちます。
 
-文字列を数に変えて正しい金額かを調べるのは、「追加」を押したときの `parseEntryForm` の役目です（実践編 第3章）。
+文字列を数に変えて正しい金額かを調べるのは、「追加」を押したときの `parseEntryForm` の役目です（実践編）。
 
 </details>
 
 ## 4.5 「追加」を押してから、明細ができるまで
 
-送信の処理は、`<form>` の `onSubmit` に渡します（`EntryForm.tsx` の 65 行目）。フォームの中のボタンを押すと、`submit` のイベントが起きます。これは DOM 版と同じです。
+送信の処理は、`<form>` の `onSubmit` に渡します（`EntryForm.tsx` の 65 行目）。フォームの中の、`type` を書いていないボタン（107 行目の「追加」）を押すと、`submit` のイベントが起きます。
 
 `react/app/src/components/EntryForm.tsx`（43〜61行目）
 
@@ -236,7 +238,7 @@ react/exercises/R04-form/src/components/EntryForm.tsx(83,44): error TS2345: Argu
   }
 ```
 
-- `kind`・`onErrors`・`onAdd` は、`App` から props で受け取ったものです。種別と入力エラーは `App` の state にあり、`EntryForm` は、関数を呼んで `App` に知らせます（第5章で読みます）。
+- `kind`・`onErrors`・`onAdd` は、`App` から props で受け取ったものです。種別と入力エラーは `App` の state にあり、`EntryForm` は、関数を呼んで `App` に知らせます（第5章で読みます）。`selectedCategory` は、分類の欄に表示する値です。選んだ値の `category` と、分類の一覧から求めます（第5章の 5.4）。
 
 ## 問題 4：DOM 版の送信と並べる
 
@@ -290,7 +292,7 @@ elements.form.addEventListener("submit", (event) => {
 
 支出の明細に、固定費（家賃や定期券など、毎月決まって出ていくお金）かどうかを入力できるようにします。チェックを入れて追加した支出は、一覧に「交通費（固定費）」のように表示されます。
 
-改修用フォルダでは、型・検証・保存・表示の側（`types.ts`・`validate.ts`・`storage.ts`・`format.ts`）に、固定費の項目 `fixed` を足してあります。実践編 第2章の改修を終えた状態です。足りないのは、フォームのチェック欄です。今は、`EntryForm.tsx` の 47 行目で、いつも `fixed: false` を渡しています。
+改修用フォルダでは、型・検証・保存・表示の側（`types.ts`・`validate.ts`・`storage.ts`・`format.ts`）に、固定費の項目 `fixed` を足してあります。実践編の固定費の改修を終えた状態です。足りないのは、フォームのチェック欄です。今は、`EntryForm.tsx` の 47 行目で、いつも `fixed: false` を渡しています。
 
 **進め方**
 
@@ -302,17 +304,17 @@ elements.form.addEventListener("submit", (event) => {
    ```
    - **こうなれば OK**：家計簿の画面が表示される
 2. `react/exercises/R04-form/src/components/EntryForm.tsx` に、固定費の state と、チェック欄を足す
-   - state は、`useState` の並びの最後に足します。最初の値は `false` です
-   - チェック欄は `<input type="checkbox" checked={state} onChange={…} />` の形にし、`onChange` で `event.target.checked` を読みます（4.3）
+   - state は、`useState` の並びの最後に足します。名前は `fixed`、最初の値は `false` です（更新する関数は `setFixed`）
+   - チェック欄は `<input type="checkbox" checked={fixed} onChange={…} />` の形にし、`onChange` で `event.target.checked` を読みます（4.3 の表）
    - チェック欄は `<label>` で囲み、`<label>` の中の最初に「固定費」と書きます。ほかの欄と同じ形です
    - 置く場所は、メモの `<label>` のすぐ上です。分類と入金元を出し分けている三項演算子の、外側に足します
-   - 支出のときだけ表示します。`条件 && (…)` の形を使います（第2章の 2.4）
+   - 支出のときだけ表示します。`{kind === "expense" && (…)}` の形を使います（JSX の中の式なので、全体を `{ }` で囲みます。`条件 && A` は第2章の 2.4。`kind` は、フォームの種別です）
    ```sh
    npm test R04
    ```
    - **こうなれば OK**：「テスト: OK」
 3. 画面で、チェック欄を押す
-   - チェックを入れたまま、フォームの種別を「収入」にし、「支出」に戻します
+   - チェックを入れたまま、フォームの種別を「収入」にし、「支出」に戻します（欄が画面から消えても、チェックの有無は `EntryForm` の state の `fixed` に残っています）
    - **こうなれば OK**：押すたびにチェックが付いたり外れたりし、収入にすると欄が消え、支出に戻した後もチェックが付いている
 
 #### 明細に反映する
@@ -322,7 +324,7 @@ elements.form.addEventListener("submit", (event) => {
    - 追加の後にチェックを外す処理は、まだありません（手順 5 で書きます）。2 件目の前に、自分でチェックを外します
    - **こうなれば OK**：「（固定費）」が付くのは、チェックを入れた支出だけ
 5. 追加の後、チェックを外した状態に戻す
-   - ほかの欄を空に戻している所に、1 行足します
+   - ほかの欄を空に戻している所（`setMemo("");` のすぐ下）に、1 行足します
    - **こうなれば OK**：チェックを入れて追加すると、追加の後、チェックが外れている
 6. この章の画面を読み込み直す
    - [ ] 手順 4 で付いた「（固定費）」の表示が残っている
@@ -339,6 +341,11 @@ elements.form.addEventListener("submit", (event) => {
    git diff react/exercises/R04-form
    ```
    - **こうなれば OK**：`EntryForm.tsx` の 1 つのファイルだけが表示され、変わった行が、固定費の state・チェック欄・送信のときに渡す値・送信の後に外す行だけ
+   - 読んだら、コミットします
+   ```sh
+   git add react/exercises/R04-form
+   git commit -m "React 編 第4章 改修: 固定費のチェック欄を足す"
+   ```
 
 **テストで確かめるもの**
 
@@ -372,9 +379,10 @@ elements.form.addEventListener("submit", (event) => {
 | --- | --- |
 | チェック欄を押しても、チェックが付かない。Console に ``You provided a `checked` prop to a form field without an `onChange` handler.`` | `checked` だけを書いて、`onChange` を書いていません |
 | チェックが付くが、もう一度押しても外れない（テストは合格する）。型チェックで `Argument of type 'string' is not assignable to parameter of type 'SetStateAction<boolean>'.` | `event.target.value` を渡しています。チェックボックスは `event.target.checked` を使います |
-| テストで、ファイルの名前の行（`EntryForm.test.ts` など）が `✖` になり、`'test failed'` とだけ出る。型チェックで `JSX expressions must have one parent element.` | 三項演算子の `( )` の中に、`<label>` を 2 つ並べています。`( )` の中に書けるのは、1 つの要素です。チェック欄は、三項演算子の外側（メモの `<label>` の上）に足します |
+| テストで、ファイルの名前の行（`EntryForm.test.ts` など）が `✖` になり、`'test failed'` とだけ出る。型チェックで `JSX expressions must have one parent element.` | 三項演算子の `( )` の中に、`<label>` を 2 つ並べています。隣り合うタグは、そのままでは 1 つの値になりません。チェック欄は、三項演算子の外側（メモの `<label>` の上）に足します |
 | テストで、`+` の行に `<input type="checkbox" value="false"/>` が出る。型チェックで `Type 'boolean' is not assignable to type 'string \| number \| readonly string[] \| undefined'.` | `value={fixed}` と書いています。チェックボックスは `checked={fixed}` です |
 | テスト「収入のとき、固定費のチェック欄を表示しない」が `✖` | 条件を付けずに、チェック欄を足しています。支出のときだけ表示します |
+| テストの `+` の行に `kind === &quot;expense&quot; &amp;&amp; (` と出る。画面にも、この式が文字のまま出る | 条件の式を `{ }` で囲んでいません。JSX の中の式は、`{kind === "expense" && (…)}` のように `{ }` の中に書きます |
 | テスト「分類の欄とメモの欄の間に、固定費のチェック欄を表示する」で、`+` の行と `-` の行に、同じ内容の行（メモの欄など）が出る | チェック欄を置く場所が違い、欄の並ぶ順番がずれています。分類・入金元の欄の後、メモの欄の前に置きます |
 | テストは合格するが、チェックを入れて追加しても「（固定費）」が付かない | `handleSubmit` の `fixed: false` を、state の値に変えていません |
 
@@ -388,7 +396,7 @@ elements.form.addEventListener("submit", (event) => {
 
 ## チェックリスト
 
-- [ ] `value` だけを書いて `onChange` を書かないと、文字が打てなくなる理由を説明できる
+- [ ] 金額の欄の `value` と `onChange` が、それぞれ何を受け持つかを説明できる
 - [ ] 金額の欄の state を、数ではなく文字列で持っている理由を説明できる
 - [ ] `<input type="checkbox">` で、`value` と `event.target.value` を使わない理由を説明できる
 

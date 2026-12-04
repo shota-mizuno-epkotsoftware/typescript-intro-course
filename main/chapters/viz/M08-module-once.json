@@ -57,8 +57,7 @@
     },
     {
       "lines": [
-        20,
-        12
+        20
       ],
       "phase": "読み込みの準備",
       "note": "次の import は start.ts です。start.ts が読み込む counter.ts は実行し終えているので、もう一度は実行しません。",
@@ -115,8 +114,7 @@
       "note": "import が全部終わったので、本体を実行します。",
       "modules": [
         "counter.ts",
-        "start.ts",
-        "problem-01.ts"
+        "start.ts"
       ],
       "count": [
         "1"
@@ -135,8 +133,7 @@
       "note": "increment() で、同じ count が 2 になり、2 を表示します。",
       "modules": [
         "counter.ts",
-        "start.ts",
-        "problem-01.ts"
+        "start.ts"
       ],
       "count": [
         "2"

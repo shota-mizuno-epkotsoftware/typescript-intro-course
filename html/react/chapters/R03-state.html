@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>React 編 第3章 状態と再描画 | TypeScript 入門</title>
+  <title>React 編 第3章 状態と再レンダー | TypeScript 入門</title>
   <script>
     // 保存した表示モード（ライト・ダーク）を、画面を描く前に反映する
     try {
@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mwydc4yf">
-  <script src="../../assets/app.js?v=mwydc4yf" defer></script>
-  <script src="../../assets/viz.js?v=mwydc4yf" defer></script>
-  <script src="../../assets/app-map.js?v=mwydc4yf" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
+  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
+  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
+  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
 </head>
 <body data-page-key="react/chapters/R03-state">
   <header class="topbar">
@@ -36,18 +36,17 @@
   </header>
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <nav aria-label="章の一覧"><ul><li><a href="../../index.html">はじめに</a></li><li class="nav-group" role="separator"></li><li><a href="../../overview.html">学ぶ技術の関係</a></li><li class="nav-group">基礎編</li><li><a href="../../basics/chapters/B00-setup.html">第0章 準備</a></li><li><a href="../../basics/chapters/B01-values.html">第1章 値と計算</a></li><li><a href="../../basics/chapters/B02-variables.html">第2章 変数</a></li><li><a href="../../basics/chapters/B03-errors.html">第3章 エラーを読む</a></li><li><a href="../../basics/chapters/B04-conditions.html">第4章 条件分岐</a></li><li><a href="../../basics/chapters/B05-arrays-loops.html">第5章 配列と繰り返し</a></li><li><a href="../../basics/chapters/B06-functions.html">第6章 関数</a></li><li><a href="../../basics/chapters/B07-combining.html">第7章 関数を組み合わせる</a></li><li><a href="../../basics/chapters/B08-objects.html">第8章 オブジェクト</a></li><li><a href="../../basics/chapters/B09-array-methods.html">第9章 配列のメソッド</a></li><li><a href="../../basics/chapters/B10-dom.html">第10章 画面を動かす</a></li><li><a href="../../basics/chapters/B11-final.html">第11章 まとめの演習</a></li><li class="nav-group">本編</li><li><a href="../../main/chapters/M00-setup.html">第0章 環境構築</a></li><li><a href="../../main/chapters/M01-syntax-table.html">第1章 基本文法の対応表</a></li><li><a href="../../main/chapters/M02-types.html">第2章 型の基本</a></li><li><a href="../../main/chapters/M03-functions.html">第3章 関数とコールバック</a></li><li><a href="../../main/chapters/M04-objects.html">第4章 オブジェクトと配列</a></li><li><a href="../../main/chapters/M05-data-types.html">第5章 データの型を書く</a></li><li><a href="../../main/chapters/M06-narrowing.html">第6章 null と型の絞り込み</a></li><li><a href="../../main/chapters/M07-array-methods.html">第7章 配列メソッド</a></li><li><a href="../../main/chapters/M08-modules.html">第8章 モジュールと型を読む</a></li><li><a href="../../main/chapters/M09-async.html">第9章 非同期</a></li><li><a href="../../main/chapters/M10-dom.html">第10章 ブラウザとDOM、イベント</a></li><li><a href="../../main/chapters/M11-next-steps.html">第11章 データの保存と通信</a></li><li class="nav-group">実践編</li><li><a href="../../practice/chapters/P00-digest.html">要点と改修（1 ページ）</a></li><li><details class="nav-fold"><summary>詳細版（7 章）</summary><ul><li><a href="../../practice/chapters/P01-overview.html">第1章 全体像と、画面が表示されるまで</a></li><li><a href="../../practice/chapters/P02-types.html">第2章 データの型</a></li><li><a href="../../practice/chapters/P03-form.html">第3章 フォームの入力と検証</a></li><li><a href="../../practice/chapters/P04-events.html">第4章 イベントから再描画まで</a></li><li><a href="../../practice/chapters/P05-summary.html">第5章 集計とテスト</a></li><li><a href="../../practice/chapters/P06-external.html">第6章 外から来るデータ</a></li><li><a href="../../practice/chapters/P07-changes.html">第7章 変更を読む・総合</a></li></ul></details></li><li class="nav-group">React 編</li><li><a href="R00-digest.html">要点と改修（1 ページ）</a></li><li><details class="nav-fold" open><summary>詳細版（7 章）</summary><ul><li><a href="R01-overview.html">第1章 全体像と JSX の入口</a></li><li><a href="R02-components.html">第2章 コンポーネントと props</a></li><li><a href="R03-state.html" aria-current="page">第3章 状態と再描画</a></li><li><a href="R04-form.html">第4章 イベントとフォーム</a></li><li><a href="R05-flow.html">第5章 データの流れと集計</a></li><li><a href="R06-effects.html">第6章 副作用</a></li><li><a href="R07-changes.html">第7章 変更を読む・総合</a></li></ul></details></li><li class="nav-group" role="separator"></li><li><a href="../../troubleshooting.html">つまずき集</a></li><li><a href="../../tools.html">ツール一覧</a></li><li><a href="../../references.html">参考資料との対応</a></li></ul></nav>
+      <nav aria-label="章の一覧"><ul><li><a href="../../index.html">はじめに</a></li><li class="nav-group" role="separator"></li><li><a href="../../overview.html">学ぶ技術の関係</a></li><li class="nav-group">基礎編</li><li><a href="../../basics/chapters/B00-setup.html">第0章 準備</a></li><li><a href="../../basics/chapters/B01-values.html">第1章 値と計算</a></li><li><a href="../../basics/chapters/B02-variables.html">第2章 変数</a></li><li><a href="../../basics/chapters/B03-errors.html">第3章 エラーを読む</a></li><li><a href="../../basics/chapters/B04-conditions.html">第4章 条件分岐</a></li><li><a href="../../basics/chapters/B05-arrays-loops.html">第5章 配列と繰り返し</a></li><li><a href="../../basics/chapters/B06-functions.html">第6章 関数</a></li><li><a href="../../basics/chapters/B07-combining.html">第7章 関数を組み合わせる</a></li><li><a href="../../basics/chapters/B08-objects.html">第8章 オブジェクト</a></li><li><a href="../../basics/chapters/B09-array-methods.html">第9章 配列のメソッド</a></li><li><a href="../../basics/chapters/B10-dom.html">第10章 画面を動かす</a></li><li><a href="../../basics/chapters/B11-final.html">第11章 まとめの演習</a></li><li class="nav-group">本編</li><li><a href="../../main/chapters/M00-setup.html">第0章 環境構築</a></li><li><a href="../../main/chapters/M01-syntax-table.html">第1章 基本文法の対応表</a></li><li><a href="../../main/chapters/M02-types.html">第2章 型の基本</a></li><li><a href="../../main/chapters/M03-functions.html">第3章 関数とコールバック</a></li><li><a href="../../main/chapters/M04-objects.html">第4章 オブジェクトと配列</a></li><li><a href="../../main/chapters/M05-data-types.html">第5章 データの型を書く</a></li><li><a href="../../main/chapters/M06-narrowing.html">第6章 null と型の絞り込み</a></li><li><a href="../../main/chapters/M07-array-methods.html">第7章 配列メソッド</a></li><li><a href="../../main/chapters/M08-modules.html">第8章 モジュールと型を読む</a></li><li><a href="../../main/chapters/M09-async.html">第9章 非同期</a></li><li><a href="../../main/chapters/M10-dom.html">第10章 ブラウザとDOM、イベント</a></li><li><a href="../../main/chapters/M11-next-steps.html">第11章 データの保存と通信</a></li><li class="nav-group">実践編</li><li><a href="../../practice/chapters/P00-digest.html">要点と改修（1 ページ）</a></li><li><details class="nav-fold"><summary>詳細版（7 章）</summary><ul><li><a href="../../practice/chapters/P01-overview.html">第1章 全体像と、画面が表示されるまで</a></li><li><a href="../../practice/chapters/P02-types.html">第2章 データの型</a></li><li><a href="../../practice/chapters/P03-form.html">第3章 フォームの入力と検証</a></li><li><a href="../../practice/chapters/P04-events.html">第4章 イベントから再描画まで</a></li><li><a href="../../practice/chapters/P05-summary.html">第5章 集計とテスト</a></li><li><a href="../../practice/chapters/P06-external.html">第6章 外から来るデータ</a></li><li><a href="../../practice/chapters/P07-changes.html">第7章 変更を読む・総合</a></li></ul></details></li><li class="nav-group">React 編</li><li><a href="R00-digest.html">要点と改修（1 ページ）</a></li><li><details class="nav-fold" open><summary>詳細版（7 章）</summary><ul><li><a href="R01-overview.html">第1章 全体像と JSX の入口</a></li><li><a href="R02-components.html">第2章 コンポーネントと props</a></li><li><a href="R03-state.html" aria-current="page">第3章 状態と再レンダー</a></li><li><a href="R04-form.html">第4章 イベントとフォーム</a></li><li><a href="R05-flow.html">第5章 データの流れと集計</a></li><li><a href="R06-effects.html">第6章 副作用</a></li><li><a href="R07-changes.html">第7章 変更を読む・総合</a></li></ul></details></li><li class="nav-group" role="separator"></li><li><a href="../../troubleshooting.html">つまずき集</a></li><li><a href="../../tools.html">ツール一覧</a></li><li><a href="../../references.html">参考資料との対応</a></li></ul></nav>
     </aside>
     <main class="content">
       <article>
-        <h1>React 編 第3章 状態と再描画</h1>
+        <h1>React 編 第3章 状態と再レンダー</h1>
 <section class="chapter-summary" aria-label="この章で学ぶこと"><p class="summary-title">この章で学ぶこと</p><ul>
 <li>state を更新してから画面が変わるまでと、更新した直後の state の値、フックを呼ぶ場所の決まり</li>
 </ul></section>
 <details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#31-読む範囲とこの章の決まり">3.1 読む範囲と、この章の決まり</a></li><li><a href="#32-state-を更新すると関数がもう一度呼ばれる">3.2 state を更新すると、関数がもう一度呼ばれる</a></li><li><a href="#問題-1app-は何回呼ばれるか">問題 1：App は何回呼ばれるか</a></li><li><a href="#問題-2更新の直後の値">問題 2：更新の直後の値</a></li><li><a href="#33-state-はその回の値のまま">3.3 state は、その回の値のまま</a></li><li><a href="#問題-3続けて-2-回更新する">問題 3：続けて 2 回更新する</a></li><li><a href="#34-前の-state-から次の-state-を作るときは関数を渡す">3.4 前の state から次の state を作るときは、関数を渡す</a></li><li><a href="#35-state-は書き換えず新しく作る">3.5 state は書き換えず、新しく作る</a></li><li><a href="#問題-4書き換えた-state-を渡す">問題 4：書き換えた state を渡す</a></li><li><a href="#36-フックはコンポーネントの一番上で呼ぶ">3.6 フックは、コンポーネントの一番上で呼ぶ</a></li><li><a href="#問題-5リンターの表示を読む">問題 5：リンターの表示を読む</a></li><li><a href="#問題-6削除の流れを-dom-版と並べる">問題 6：削除の流れを DOM 版と並べる</a></li><li><a href="#改修削除しても明細が消えない不具合を直す">改修：削除しても明細が消えない不具合を直す</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="31-読む範囲とこの章の決まり">3.1 読む範囲と、この章の決まり</h2>
-<p>完成版の <code>react/app/src/App.tsx</code> の <code>useState</code> と状態を更新する関数（27〜57行目の <code>useEffect</code> は第6章で読みます）、<code>state.ts</code> の <code>addEntry</code>・<code>removeEntry</code>、<code>components/EntryForm.tsx</code> の <code>useState</code> の並びを読みます。</p>
-<p>改修用フォルダ（<code>react/exercises/R03-state/</code>）の家計簿では、「削除」を押しても明細が消えません。章の最後の改修で直すので、それまでは追加と絞り込みで試します。画面は次のコマンドで起動します。</p>
+<p>完成版の <code>react/app/src/App.tsx</code> の <code>useState</code> と状態を更新する関数（27〜57行目の <code>useEffect</code> は第6章で読みます）、<code>state.ts</code> の <code>addEntry</code>・<code>removeEntry</code>、<code>components/EntryForm.tsx</code> の <code>useState</code> の並びを読みます。改修用フォルダ（<code>react/exercises/R03-state/</code>）の家計簿では、削除の改修をまだしていなければ、「削除」を押しても明細が消えません。章の最後の改修で直すので、それまでは追加と絞り込みで試します。画面は次のコマンドで起動します。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dev</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
 <h2 id="32-state-を更新すると関数がもう一度呼ばれる">3.2 state を更新すると、関数がもう一度呼ばれる</h2>
 <p><strong>state</strong>（状態）は、コンポーネントが覚えておく値です。state を更新すると、React がコンポーネントの関数をもう一度呼び、返ってきた JSX に合わせて画面を直します。DOM 版では、状態を変数に入れ、画面を作り直す <code>render</code> を自分で呼んでいました。</p>
@@ -68,11 +67,11 @@
 <span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    setState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">prev</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(prev, entry));</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span></code></pre>
 <ul>
-<li><code>useState(最初の値)</code> は、「今の値」と「更新する関数」の 2 つが入った配列を返します。25 行目は、それを分割代入（本編第4章）で <code>state</code> と <code>setState</code> に取り出しています。</li>
-<li><code>setState</code> を呼ぶと、React が新しい値を覚え、<code>App</code> をもう一度呼びます。このとき <code>useState</code> は、覚えている新しい値を返します。60 行目の、関数を渡す形は 3.4 で読みます。</li>
+<li><code>useState(最初の値)</code> は、呼ばれるたびに、「今の値」と「更新する関数」の 2 つが入った配列を返します。25 行目は、それを分割代入（本編第4章）で <code>state</code> と <code>setState</code> に取り出しています。</li>
+<li>関数の中の普通の変数は、呼ばれるたびに作り直されます。state は React が関数の外で覚えているので、関数がもう一度呼ばれても消えません。<code>useState</code> の引数（最初の値）が使われるのは、最初に呼ばれたときだけです。</li>
 </ul>
-<p>state の更新でコンポーネントの関数がもう一度呼ばれることを、<strong>再描画</strong>（再レンダー）と呼びます。もう一度呼ばれるのは、その state を持つコンポーネントと、その JSX の中に置いたコンポーネントです。このアプリでは、<code>App</code> が呼ばれると、<code>EntryForm</code> や <code>EntryList</code> も、<code>EntryList</code> の中の <code>EntryItem</code> も呼ばれます。</p>
-<p><strong>開発中は、React がコンポーネントの関数を 2 回ずつ呼びます。</strong> 原因は、<code>main.tsx</code> で <code>App</code> を <code>&lt;StrictMode&gt;</code> で囲んでいることです。間違いを見つけやすくするための仕組みです。</p>
+<p><code>setState</code> を呼ぶと、React が新しい値を覚え、<code>App</code> をもう一度呼びます（第1章の図1-1 の ②〜④）。このとき <code>useState</code> は、覚えている新しい値を返します（60 行目の、関数を渡す形は 3.4 で読みます）。React がコンポーネントの関数を呼んで JSX を受け取ることを<strong>レンダー</strong>、state の更新でもう一度呼ぶことを<strong>再レンダー</strong>と呼びます（英語の表示では <code>render</code>）。もう一度呼ばれるのは、その state を持つコンポーネントと、その JSX の中に置いたコンポーネントです。このアプリでは、<code>App</code> が呼ばれると、<code>EntryForm</code> や <code>EntryList</code> も、<code>EntryList</code> の中の <code>EntryItem</code> も呼ばれます。</p>
+<p><strong>開発中は、React がコンポーネントの関数を 2 回ずつ呼びます。</strong> 原因は、<code>main.tsx</code> で <code>App</code> を <code>&lt;StrictMode&gt;</code> で囲んでいることです。余分に 1 回呼んで、2 回呼ぶと結果が変わる書き方に気づきやすくするための仕組みです。ボタンを 1 回押したときの処理（<code>handleAdd</code> など）は、開発中でも 1 回です。<code>main.tsx</code> には、保存した明細を読み込んで（<code>loadEntries()</code>）、<code>App</code> に props の <code>initialEntries</code> で渡す役目もあります。</p>
 <p><code>react/app/src/main.tsx</code>（11〜15行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 10"><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">createRoot</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(root).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">render</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF">StrictMode</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
@@ -128,13 +127,11 @@
 </details></section>
 
 <h2 id="33-state-はその回の値のまま">3.3 state は、その回の値のまま</h2>
-<p><strong><code>setState</code> を呼んでも、その回の <code>state</code> は変わりません。</strong> <code>setState</code> は、「次はこの値で呼んでください」と React に頼むだけです。<code>state</code> は、<code>App</code> が呼ばれるたびに作られる別の変数です。新しい値が入るのは、次に呼ばれたときの <code>state</code> です。</p>
-<ul>
-<li><code>handleAdd</code> も、<code>App</code> が呼ばれるたびに作り直されます。関数は、作られた場所の変数を覚えていて、後で呼ばれたときもその変数を使います（<strong>クロージャ</strong>。本編第3章の 3.4）。前の回に作られた <code>handleAdd</code> が使うのは、前の回の <code>state</code> です。少し待っても、新しい値にはなりません。</li>
-</ul>
+<p><strong><code>setState</code> を呼んでも、その回の <code>state</code> は変わりません。</strong> <code>setState</code> は、「次はこの値で呼んでください」と React に頼むだけです。新しい値が入るのは、次の回の <code>state</code> です。</p>
+<p><code>App</code> が呼ばれる 1 回 1 回を、ここでは「回」と呼びます。<code>state</code> と <code>handleAdd</code> という変数は、回ごとに新しく作られます。関数は、作られた場所の変数を覚えています（<strong>クロージャ</strong>。本編第3章の 3.4）。ある回に作られた <code>handleAdd</code> が読むのは、その回の <code>state</code> です。少し待っても、新しい値にはなりません。<code>handleAdd</code> は、<code>EntryForm</code> に <code>onAdd</code> という名前の props で渡してあります。図3-1 は、問題 2 の 1 件目の追加です（図では、<code>&quot;追加の直後&quot;</code> の文字を省いています）。</p>
 <figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" aria-labelledby="fig1-t fig1-d">
   <title id="fig1-t">state は、その回の値のまま</title>
-  <desc id="fig1-d">左は前の回に呼ばれた App で、state.entries は明細 2 件。その回に作った handleAdd は、この state を覚えている。handleAdd の中で setState を呼ぶと、次はこの値で呼んでほしいと React に頼む。その後の console.log(state.entries.length) は、覚えている左の state を読むので 2 を出す。右は次に呼ばれた App で、state.entries は明細 3 件。handleAdd も新しく作られ、右の state を覚えている。EntryForm の onAdd は、右の新しい handleAdd を指している。次に「追加」を押すと動くのは、こちら。</desc>
+  <desc id="fig1-d">左は前の回に呼ばれた App で、state.entries は明細 2 件。その回に作った handleAdd は、この state を覚えている。handleAdd の中で setState を呼ぶと、次はこの値で呼んでほしいと React に頼む。その後の console.log(state.entries.length) は、覚えている左の state を読むので 2 を出す。右は次の回に呼ばれた App で、state.entries は明細 3 件。handleAdd も新しく作られ、右の state を覚えている。EntryForm の onAdd は、右の新しい handleAdd を指している。次に「追加」を押すと動くのは、こちら。</desc>
   <style>
 .fig1 .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
 .fig1 .sub { fill: #4b5563; font-size: 11.5px; }
@@ -184,7 +181,7 @@
   <text class="code" x="182" y="73" text-anchor="middle">state.entries：明細 2 件</text>
   <rect class="obj" x="22" y="124" width="321" height="108" rx="8"/>
   <text class="code head" x="34" y="146">handleAdd</text>
-  <text class="txt sub" x="114" y="146">この回に作った</text>
+  <text class="txt sub" x="114" y="146">この回に作った（今回の「追加」で動く）</text>
   <text class="code small" x="34" y="176">setState((prev) =&gt; addEntry(prev, entry));</text>
   <text class="code small" x="34" y="202">console.log(state.entries.length);</text>
   <text class="code small" x="34" y="220">// → 2</text>
@@ -193,7 +190,7 @@
 
   <!-- 次の回 -->
   <rect class="area" x="445" y="34" width="345" height="210" rx="10"/>
-  <text class="txt head" x="457" y="24">次に呼ばれた App</text>
+  <text class="txt head" x="457" y="24">次の回に呼ばれた App</text>
   <rect class="var" x="457" y="48" width="321" height="40" rx="8"/>
   <text class="code" x="617" y="73" text-anchor="middle">state.entries：明細 3 件</text>
   <rect class="var" x="457" y="124" width="321" height="108" rx="8"/>
@@ -245,12 +242,85 @@
 <span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    setState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">prev</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(prev, copy));</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // 画面: 明細が 2 件増える</span></span></code></pre>
 <h2 id="35-state-は書き換えず新しく作る">3.5 state は書き換えず、新しく作る</h2>
-<p><strong>配列やオブジェクトの state を更新するときは、元を変えずに、新しい配列やオブジェクトを作って渡します。</strong> React は前後の state を <code>===</code> で比べるので、同じオブジェクトを渡すと、中身を書き換えていても（本編第4章）画面は変わりません。元の配列を書き換える <code>push</code>・<code>splice</code> は使わず、新しい配列を作る <code>filter</code>・<code>[...配列]</code> を使います。</p>
-<p>実践編の <code>state.ts</code> の関数（<code>addEntry</code>・<code>setFilter</code> など）は、元の state を変えずに新しい state を返します。画面を変えるには、その戻り値を <code>setState</code> に渡します。</p>
+<p><strong>配列やオブジェクトの state を更新するときは、元を変えずに、新しい配列やオブジェクトを作って渡します。</strong> React は、前の state と、<code>setState</code> で渡された新しい state を <code>===</code> で比べて、変わったかを判断します。正確には <code>Object.is</code> という比べ方で、配列やオブジェクトでは <code>===</code> と同じ結果です。配列やオブジェクトの <code>===</code> は、中身ではなく、同じものかどうかを比べます（本編第4章）。<code>push</code> で中身を足しても、配列は同じもののままです。元の配列を書き換える <code>push</code>・<code>splice</code> は使わず、新しい配列を作る <code>filter</code>・<code>[...配列]</code> を使います。実践編の <code>state.ts</code> の関数（<code>addEntry</code>・<code>setFilter</code> など）は、元の state を変えずに新しい state を返します。画面を変えるには、その戻り値を <code>setState</code> に渡します。</p>
 <p><code>react/app/src/state.ts</code>（14〜16行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 13"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">state</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppState</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state, entries: [</span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state.entries, entry], formErrors: [] };</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p><strong>新しい state でも、上書きしなかったプロパティ（<code>filter</code> など）は、前と同じ配列やオブジェクトをそのまま使います。</strong> <code>addEntry</code> が返す state は、<code>entries</code> が新しい配列で、<code>filter</code> は前と同じオブジェクトです（図3-2）。</p>
+<figure><svg class="fig2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 286" width="840" height="286" role="img" aria-labelledby="fig2-t fig2-d">
+  <title id="fig2-t">新しい state と、前と同じまま使われるもの</title>
+  <desc id="fig2-d">左は前の state、右は addEntry が返した新しい state で、2 つは別のオブジェクト。前の state の entries は、明細 a・b の配列を指す。新しい state の entries は、明細 a・b・c の新しい配列を指す。=== で比べると、前の配列と違う。filter は、前の state も新しい state も、同じ 1 つのオブジェクトを指す。=== で比べると、同じ。</desc>
+  <style>
+.fig2 .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
+.fig2 .sub { fill: #4b5563; font-size: 11.5px; }
+.fig2 .head { font-weight: 700; }
+.fig2 .code { fill: #1f2937; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.fig2 .var { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+.fig2 .obj { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+.fig2 .new { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+.fig2 .line2 { fill: none; stroke: #64748b; stroke-width: 1.8; }
+.fig2 .tip2 { fill: #64748b; }
+
+    @media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .fig2 .txt, :root:not([data-theme="light"]) .fig2 .code { fill: #e5e7eb; }
+:root:not([data-theme="light"]) .fig2 .sub { fill: #9ca3af; }
+:root:not([data-theme="light"]) .fig2 .var { fill: #1e293b; stroke: #64748b; }
+:root:not([data-theme="light"]) .fig2 .obj { fill: #172554; stroke: #60a5fa; }
+:root:not([data-theme="light"]) .fig2 .new { fill: #052e2b; stroke: #34d399; }
+:root:not([data-theme="light"]) .fig2 .line2 { stroke: #94a3b8; }
+:root:not([data-theme="light"]) .fig2 .tip2 { fill: #94a3b8; }
+
+    }
+:root[data-theme="dark"] .fig2 .txt, :root[data-theme="dark"] .fig2 .code { fill: #e5e7eb; }
+:root[data-theme="dark"] .fig2 .sub { fill: #9ca3af; }
+:root[data-theme="dark"] .fig2 .var { fill: #1e293b; stroke: #64748b; }
+:root[data-theme="dark"] .fig2 .obj { fill: #172554; stroke: #60a5fa; }
+:root[data-theme="dark"] .fig2 .new { fill: #052e2b; stroke: #34d399; }
+:root[data-theme="dark"] .fig2 .line2 { stroke: #94a3b8; }
+:root[data-theme="dark"] .fig2 .tip2 { fill: #94a3b8; }
+
+    </style>
+  <defs>
+    <marker id="fig2-a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip2" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- 前の state -->
+  <text class="txt head" x="16" y="24">前の state</text>
+  <rect class="var" x="16" y="36" width="200" height="232" rx="10"/>
+  <rect class="obj" x="30" y="70" width="172" height="34" rx="8"/>
+  <text class="code" x="44" y="92">entries</text>
+  <rect class="obj" x="30" y="198" width="172" height="34" rx="8"/>
+  <text class="code" x="44" y="220">filter</text>
+
+  <!-- 新しい state -->
+  <text class="txt head" x="824" y="24" text-anchor="end">addEntry が返した、新しい state</text>
+  <rect class="new" x="624" y="36" width="200" height="232" rx="10"/>
+  <rect class="obj" x="638" y="134" width="172" height="34" rx="8"/>
+  <text class="code" x="652" y="156">entries</text>
+  <rect class="obj" x="638" y="198" width="172" height="34" rx="8"/>
+  <text class="code" x="652" y="220">filter</text>
+  <text class="txt sub" x="724" y="60" text-anchor="middle">前とは別のオブジェクト</text>
+
+  <!-- 配列とオブジェクト -->
+  <rect class="var" x="272" y="62" width="296" height="50" rx="8"/>
+  <text class="txt" x="286" y="84">明細の配列 <tspan class="code">[ a, b ]</tspan></text>
+  <text class="txt sub" x="286" y="102">前の配列。書き換えていない</text>
+
+  <rect class="new" x="272" y="126" width="296" height="50" rx="8"/>
+  <text class="txt" x="286" y="148">明細の配列 <tspan class="code">[ a, b, c ]</tspan></text>
+  <text class="txt sub" x="286" y="166">新しい配列。<tspan class="code">===</tspan> で比べると、前と違う</text>
+
+  <rect class="var" x="272" y="190" width="296" height="50" rx="8"/>
+  <text class="txt" x="286" y="212">絞り込みの条件 <tspan class="code">{ month, kind }</tspan></text>
+  <text class="txt sub" x="286" y="230">前と同じオブジェクト。<tspan class="code">===</tspan> で比べると、同じ</text>
+
+  <!-- 矢印 -->
+  <path class="line2" d="M202,87 L268,87" marker-end="url(#fig2-a4)"/>
+  <path class="line2" d="M202,215 L268,215" marker-end="url(#fig2-a4)"/>
+  <path class="line2" d="M638,151 L572,151" marker-end="url(#fig2-a4)"/>
+  <path class="line2" d="M638,215 L572,215" marker-end="url(#fig2-a4)"/>
+</svg><figcaption>図3-2 新しい state と、前と同じまま使われるもの</figcaption></figure>
 <section class="question"><h2 id="問題-4書き換えた-state-を渡す"><span class="question-kind">問題</span> <span class="question-number">4</span><span class="question-title">書き換えた state を渡す</span></h2>
 <p>改修用フォルダの <code>src/App.tsx</code> の <code>handleAdd</code> を、次のように書き換えます。フォームの種別は「支出」、「集計」の月と種別は「すべて」で始めます。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> handleAdd</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -271,13 +341,12 @@
 <ol>
 <li><strong>一覧は変わらず、日付・金額・メモの欄は空に戻ります。</strong> <code>setState</code> に渡した <code>state</code> は、前の state と同じオブジェクトです。React は変わっていないと判断し、一覧と集計を変えません。日付・金額・メモの欄は、<code>EntryForm</code> の state が空の文字列に更新されたので、空に戻ります。分類の欄も、先頭の分類に戻ります。</li>
 <li><strong>追加したはずの明細が、一覧に現れます。</strong> 種別を変えると、<code>setFilter</code> が新しい state を作るので、<code>App</code> がもう一度呼ばれます。<code>push</code> で足した明細は配列に入っているので、このときに表示されます。</li>
-<li><strong>残っていません。</strong> <code>push</code> では同じ配列のままなので、保存が動きません。2 の <code>setFilter</code> も <code>{ ...state, filter: … }</code> で新しい state を作りますが、<code>entries</code> には同じ配列がそのまま入ります（本編第4章の 4.6）。そのため、このときも保存は動きません。</li>
+<li><strong>残っていません。</strong> <code>push</code> では同じ配列のままなので、保存が動きません。2 の <code>setFilter</code> も <code>{ ...state, filter: … }</code> で新しい state を作りますが、<code>entries</code> には同じ配列がそのまま入ります（3.5）。そのため、このときも保存は動きません。</li>
 </ol>
 </details></section>
 
 <h2 id="36-フックはコンポーネントの一番上で呼ぶ">3.6 フックは、コンポーネントの一番上で呼ぶ</h2>
-<p><strong>フック</strong>（<code>useState</code> のように、<code>use</code> で始まる React の関数）は、<code>if</code> や <code>for</code> の中ではなく、コンポーネントの関数の一番上で、毎回同じ順番で呼びます。</p>
-<p>React は、state を「何番目の <code>useState</code> か」で見分けています。<code>EntryForm</code> には <code>useState</code> が 5 つ並んでいて、React は、1 番目が日付、2 番目が金額、という順番で値を覚えています。一覧の行のように同じコンポーネントを何か所かに表示すると、React は表示している場所ごとに、state を別に覚えます。呼ぶ回数や順番が回によって変わると、React はどの値を返せばよいか分からなくなります。</p>
+<p><strong>フック</strong>（<code>useState</code> のように、<code>use</code> で始まる React の関数）は、コンポーネントの関数の一番上の階層（<code>if</code>・<code>for</code> や、中に書いた関数の外側）で、毎回同じ順番で呼びます。React は、画面に置いたコンポーネントごとに state を覚え、その中で「何番目の <code>useState</code> か」で見分けています。<code>EntryForm</code> には <code>useState</code> が 5 つ並んでいて、React は、1 番目が日付、2 番目が金額、という順番で値を覚えています。呼ぶ回数や順番が回によって変わると、React はどの値を返せばよいか分からなくなります。</p>
 <p><code>react/app/src/components/EntryForm.tsx</code>（26〜30行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 25"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#005CC5;--shiki-dark:#79B8FF">date</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">setDate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">""</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#005CC5;--shiki-dark:#79B8FF">amount</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">setAmount</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">""</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -364,7 +433,7 @@
 <section class="exercise"><h2 id="改修削除しても明細が消えない不具合を直す">改修：削除しても明細が消えない不具合を直す</h2>
 <p>改修用フォルダの家計簿は、「削除」を押しても明細が消えません。原因を読み、直します。</p>
 <p><strong>進め方</strong></p>
-<ol class="phase-strip" aria-label="進め方の段階"><li>症状を見る<span class="range">手順 1〜2</span></li><li>原因を読む<span class="range">手順 3〜4</span></li><li>直す<span class="range">手順 5〜6</span></li><li>仕上げる<span class="range">手順 7〜8</span></li></ol>
+<ol class="phase-strip" aria-label="進め方の段階"><li>症状を見る<span class="range">手順 1〜2</span></li><li>原因を読む<span class="range">手順 3〜4</span></li><li>直す<span class="range">手順 5〜7</span></li><li>仕上げる<span class="range">手順 8〜9</span></li></ol>
 <h4 class="phase-head">症状を見る<span class="range">手順 1〜2</span></h4>
 <ol class="steps">
 <li class="step" data-no="1">
@@ -375,11 +444,11 @@
 </ul>
 </li>
 <li class="step" data-no="2">
-<p class="step-do">「集計」の月と種別を「すべて」にして明細を 2 件追加し、1 件の「削除」を押して、次を 1 つずつ見る</p>
+<p class="step-do">「集計」の月と種別を「すべて」にして、月の違う明細を 2 件追加し、1 件の「削除」を押して、次を 1 つずつ見る</p>
 <ul class="step-notes">
 <li class="task"><input type="checkbox"> 「削除」を押しても、行が消えない</li>
 <li class="task"><input type="checkbox"> 「集計」の種別を「支出」に変え、「すべて」に戻すと、その行が消えている</li>
-<li class="task"><input type="checkbox"> ページを読み込み直すと、その行が戻っている</li>
+<li class="task"><input type="checkbox"> ページを読み込み直すと、その行が戻っている（保存された明細は、削除の前のままです。保存の仕組みは、第6章で読みます）</li>
 </ul>
 </li>
 </ol>
@@ -387,9 +456,21 @@
 <ol start="3" class="steps">
 <li class="step" data-no="3">
 <p class="step-do"><code>react/exercises/R03-state/src/state.ts</code> の <code>removeEntry</code>（18〜29行目）を読み、3.5 の決まり（state は書き換えず、新しく作る）に合わない行を探す</p>
+<pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 17"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> removeEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">state</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">id</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppState</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> index</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.entries.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">findIndex</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> entry.id </span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> id);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (index </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#D73A49;--shiki-dark:#F97583"> -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    state.entries.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">splice</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(index, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">month</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.filter;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> monthRemains</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> month </span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "all"</span><span style="color:#D73A49;--shiki-dark:#F97583"> ||</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.entries.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">some</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> monthOf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(entry.date) </span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> month);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">!</span><span style="color:#24292E;--shiki-dark:#E1E4E8">monthRemains) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    state.filter.month </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "all"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
 <ul class="step-notes">
-<li class="step-note"><code>配列.findIndex(関数)</code> は、関数が <code>true</code> を返す最初の要素の位置を返します。見つからなければ <code>-1</code> です</li>
-<li class="step-note"><code>配列.splice(位置, 1)</code> は、その位置の要素を 1 つ取り除きます。元の配列を書き換えます</li>
+<li class="step-note"><code>配列.findIndex(関数)</code> は、関数が <code>true</code> を返す最初の要素の位置を返します（見つからなければ <code>-1</code>）。<code>配列.splice(位置, 1)</code> は、その位置の要素を 1 つ取り除きます。元の配列を書き換えます</li>
+<li class="step-note"><code>配列.some(関数)</code> は、関数が <code>true</code> を返す要素が 1 つでもあれば <code>true</code> を返します（本編第7章）</li>
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>元の配列やオブジェクトを書き換えている行と、受け取った <code>state</code> をそのまま返している行を見つけた</span></li>
 </ul>
 </li>
@@ -402,21 +483,32 @@
 </ul>
 </li>
 </ol>
-<h4 class="phase-head">直す<span class="range">手順 5〜6</span></h4>
+<h4 class="phase-head">直す<span class="range">手順 5〜7</span></h4>
 <ol start="5" class="steps">
 <li class="step" data-no="5">
-<p class="step-do"><code>removeEntry</code> を、受け取った <code>state</code> を変えずに、新しい状態を作って返す形に書き直す</p>
+<p class="step-do"><code>removeEntry</code> の、明細を除く所を書き直す</p>
 <ul class="step-notes">
-<li class="step-note">元の配列を変えずに要素を除くには、<code>filter</code> を使います（本編第7章）</li>
-<li class="step-note">月の絞り込みを外すときは、絞り込みの条件 <code>state.filter</code> も、<code>state.filter.month = &quot;all&quot;;</code> と書き換えずに、新しいオブジェクトを作ります。一部だけを変えた新しいオブジェクトは、<code>{ ...元のオブジェクト, 変える項目 }</code> で作ります（本編第4章）</li>
-<li class="step-note">その月の明細が残っているかは、新しく作った配列で調べます（<code>state.entries</code> は、除く前のままです）。月の絞り込みを外す条件そのもの（その月の明細がなくなったとき）は、変えません</li>
+<li class="step-note">19〜22 行目（<code>findIndex</code> と <code>splice</code> の 4 行）を、次の 1 行に置き換えます。<code>filter</code> は、元の配列を変えずに、条件に合う要素だけの新しい配列を作ります（本編第7章）。残すのは、<code>id</code> が違う明細です。最後の <code>return state;</code> は、<code>return { ...state, entries };</code> に替えます。間の行（月を調べる所）は、手順 6 で直します</li>
 </ul>
+<pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> entries</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.entries.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6A737D;--shiki-dark:#6A737D"> /* 残す条件 */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
+<ul class="step-notes">
+<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span><code>✖</code> が、テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」の 1 つだけになる（「失敗の内容」にも出ます）</span></li>
+</ul>
+</li>
+<li class="step" data-no="6">
+<p class="step-do">月の絞り込みを外す所を書き直す</p>
+<ul class="step-notes">
+<li class="step-note"><code>monthRemains</code> の行の <code>state.entries.some(…)</code> を、<code>entries.some(…)</code> に替えます。その月の明細が残っているかは、新しく作った配列で調べます（<code>state.entries</code> は、除く前のままです）</li>
+<li class="step-note"><code>if (!monthRemains) { … }</code> の 3 行を消し、代わりに、返す状態に <code>filter:</code> を足します。削除した後もその月の明細が残っていれば（<code>monthRemains</code> が <code>true</code>）、絞り込みはそのまま（<code>state.filter</code>）です。残っていなければ、月だけを <code>&quot;all&quot;</code> にした新しいオブジェクト（<code>{ ...元のオブジェクト, 変える項目 }</code> の形。本編第4章）を入れます</li>
+</ul>
+<pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state, entries, filter: monthRemains </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.filter </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6A737D;--shiki-dark:#6A737D"> /* 月だけを変えた新しいオブジェクト */</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span></code></pre>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
 <ul class="step-notes">
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>「テスト: OK」</span></li>
 </ul>
 </li>
-<li class="step" data-no="6">
+<li class="step" data-no="7">
 <p class="step-do">画面で次を 1 つずつ試す</p>
 <ul class="step-notes">
 <li class="task"><input type="checkbox"> 「削除」を押すと、その行がすぐに消える</li>
@@ -425,21 +517,24 @@
 </ul>
 </li>
 </ol>
-<h4 class="phase-head">仕上げる<span class="range">手順 7〜8</span></h4>
-<ol start="7" class="steps">
-<li class="step" data-no="7">
+<h4 class="phase-head">仕上げる<span class="range">手順 8〜9</span></h4>
+<ol start="8" class="steps">
+<li class="step" data-no="8">
 <p class="step-do">画面を <code>Ctrl</code> + <code>C</code> で止め、型チェックとテストを実行する</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> check</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
 <ul class="step-notes">
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>「型チェック: OK」「テスト: OK」</span></li>
 </ul>
 </li>
-<li class="step" data-no="8">
+<li class="step" data-no="9">
 <p class="step-do">自分の変更を差分で読む</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> diff</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> react/exercises/R03-state</span></span></code></pre>
 <ul class="step-notes">
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span><code>state.ts</code> の 1 つのファイルだけが表示される（問題で書き換えたファイルが出たら、<code>git restore ファイルのパス</code> で戻す）</span></li>
+<li class="step-note">読んだら、コミットします</li>
 </ul>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> react/exercises/R03-state</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> commit</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -m</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "React 編 第3章 改修: 削除の不具合を直す"</span></span></code></pre>
 </li>
 </ol>
 <p><strong>テストで確かめるもの</strong></p>
@@ -482,7 +577,7 @@
 <summary>ヒント 2：書き出し</summary>
 <ul>
 <li>明細を除く：<code>const entries = state.entries.filter((entry) =&gt; entry.id !== id);</code></li>
-<li>返す値：<code>return { ...state, entries, filter: 月が残っていれば state.filter、なければ { ...state.filter, month: &quot;all&quot; } };</code></li>
+<li>返す値：<code>return { ...state, entries, filter: monthRemains ? state.filter : { ...state.filter, month: &quot;all&quot; } };</code></li>
 </ul>
 </details>
 <details>
@@ -501,12 +596,24 @@
 <td><code>state.entries = state.entries.filter(...)</code> のように、受け取った <code>state</code> のプロパティに代入しています。新しい配列は、別の変数に入れます</td>
 </tr>
 <tr>
+<td>テスト「id が一致する明細だけを除く」で <code>+ 'b'</code> だけが出て、テスト「受け取った状態を変えず、新しい状態を返す」で <code>not to be reference-equal</code></td>
+<td>最後の <code>return state;</code> が残っていて、受け取った <code>state</code> をそのまま返しています。<code>return { ...state, entries };</code> に替えます（手順 5）</td>
+</tr>
+<tr>
+<td>テスト「id が一致する明細だけを除く」で <code>+ 'b'</code> と <code>- 'a'</code> <code>- 'c'</code> <code>- 'd'</code></td>
+<td><code>filter</code> の条件が逆（<code>entry.id === id</code>）で、削除する明細だけが残っています。残すのは、<code>id</code> が違う明細です</td>
+</tr>
+<tr>
 <td>テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」で <code>'all' !== '2026-10'</code></td>
 <td><code>state.filter.month = &quot;all&quot;;</code> が残っています。元の <code>filter</code> を書き換えずに、<code>{ ...state.filter, month: &quot;all&quot; }</code> で新しく作ります</td>
 </tr>
 <tr>
 <td>テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」で <code>'2026-10' !== 'all'</code></td>
-<td>その月の明細が残っているかを、除く前の <code>state.entries</code> で調べています。新しく作った配列で調べます</td>
+<td>その月の明細が残っているかを、除く前の <code>state.entries</code> で調べています。新しく作った配列で調べます（手順 5 を終えた時点では、この表示で合っています。手順 6 で直します）</td>
+</tr>
+<tr>
+<td>テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」で <code>+ undefined</code> と <code>- 'expense'</code>。型チェックで <code>Type 'Filter | { month: string; }' is not assignable to type 'Filter'.</code></td>
+<td><code>{ month: &quot;all&quot; }</code> とだけ書いて、種別が消えています。<code>{ ...state.filter, month: &quot;all&quot; }</code> と、元のプロパティを並べてから月を変えます</td>
 </tr>
 <tr>
 <td>テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」で <code>'all' !== 'expense'</code></td>
@@ -563,9 +670,9 @@
 <hr>
 <h2 id="チェックリスト">チェックリスト</h2>
 <ul>
-<li class="task"><input type="checkbox"> <code>setState</code> を呼んだ次の行で <code>state</code> を見ると、古い値のままである理由を説明できる</li>
-<li class="task"><input type="checkbox"> 配列に <code>push</code> してから <code>setState</code> に渡しても、画面が変わらない理由を説明できる</li>
-<li class="task"><input type="checkbox"> <code>setState(addEntry(state, entry))</code> を 2 回続けて書くと、1 件しか増えない理由を説明できる</li>
+<li class="task"><input type="checkbox"> <code>setState</code> を呼んだ後、その回の <code>state</code> と、次の回の <code>state</code> に、それぞれ何が入っているかを説明できる</li>
+<li class="task"><input type="checkbox"> <code>state.entries</code> を書き換えることと、新しい <code>state</code> を <code>setState</code> に渡すことの違いを説明できる</li>
+<li class="task"><input type="checkbox"> <code>setState</code> に値を渡す形と、関数を渡す形で、続けて 2 回呼んだときの結果の違いを説明できる</li>
 </ul>
 <h2 id="詳しく学ぶ">詳しく学ぶ</h2>
 <ul>

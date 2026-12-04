@@ -19,7 +19,10 @@
 
 - コマンドは、`npm run dev`（画面を起動）・`npm test`（テスト）・`npm run typecheck`（型チェック）・`npm run check`（テストと型チェック）の 4 つです。後ろに、完成版なら `app`、改修用フォルダなら章ID を付けます（`npm run dev app`、`npm test P02`）。
 - 画面を起動したターミナルでは、ほかのコマンドを打てません。先に `Ctrl` + `C` で画面を止めます。
-- 試しに書き換えた所は、`git restore ファイルのパス` で元に戻します。
+- 動きを見るために試しに書き換えたファイルは、見終えたら元に戻します。戻し方は、そのファイルの改修を始めているかで決まります。
+  - まだ始めていないファイル：`git restore ファイルのパス` で戻します。
+  - 改修の途中のファイル：試した行だけを手で戻します。`git restore` は、そのファイルのまだ `git add` していない変更を、改修の分も含めて全部消します。
+- 書き換えるのは改修用フォルダで、完成版は書き換えません。
 - 問題は、15 分ほど考えて分からなければ、答えを開いて読みます。
 - 後で詳細版（最後の「詳しく学ぶ」）を読むときは、第2・6・7章の改修を飛ばして構いません（このページの改修と同じものです）。
 
@@ -57,7 +60,7 @@ npm run dev app
 
 ### 操作から、画面が変わるまで
 
-イベントの処理は、`state.ts` の関数で新しい状態を作り、`update` に渡します。月の選択欄を変えたときの処理は、次の 3 行です。
+図0-2 の下の段（操作のたびに繰り返す流れ）を、コードでたどります。イベントの処理は、`state.ts` の関数で新しい状態を作り、`update` に渡します。月の選択欄を変えたときの処理は、次の 3 行です。
 
 `practice/app/src/main.ts`（70〜72行目）
 
@@ -67,7 +70,7 @@ elements.filterMonth.addEventListener("change", () => {
 });
 ```
 
-`update` が状態を入れ替え、`render` を呼びます。
+`update` が状態を入れ替え、`render` を呼びます。`next.entries !== state.entries` は、明細の配列が前と別のものかを調べています。`state.ts` の関数は、明細を足すときと除くときだけ新しい配列を作るので、別のものなら明細が変わっています（本編第4章）。
 
 `practice/app/src/main.ts`（20〜27行目）
 
@@ -124,7 +127,7 @@ export type Expense = {
 export type Entry = Income | Expense;
 ```
 
-`if` で `kind` を調べると、`entry` の型が絞り込まれます（本編第6章）。下の 14 行目の `entry` は `Income` 型、16 行目では `Expense` 型です。
+`if` で `kind` を調べると、`entry` の型が絞り込まれます（本編第6章）。下の `return entry.source;` の行の `entry` は `Income` 型、`return entry.category;` の行では `Expense` 型です。
 
 `practice/app/src/format.ts`（12〜17行目）
 
@@ -153,7 +156,19 @@ export function filterEntries(entries: Entry[], filter: Filter): Entry[] {
 }
 ```
 
-関数が何を返すべきかは、テストのファイル（`summary.test.ts`）に書いてあります。テストは仕様として読めます（問題 4）。
+**関数が何を返すべきかは、テストのファイル（`summary.test.ts`）に書いてあります。** テストの名前が、関数のするべきことを 1 文で言っています。`assert.deepEqual(実際の値, 期待する値)` の行は、その例です（本編第11章）。
+
+`practice/app/src/summary.test.ts`（10〜14行目）
+
+```ts
+test("filterEntries は月と種別で絞り込む", () => {
+  const ids = (month: string, kind: "all" | "income" | "expense") =>
+    filterEntries(sampleEntries, { month, kind }).map((entry) => entry.id);
+  assert.deepEqual(ids("all", "all"), ["a", "b", "c", "d"]);
+  assert.deepEqual(ids("2026-10", "all"), ["a", "b"]);
+```
+
+`ids(月, 種別)` は、このテストの中だけで使う関数です。テストデータ（`sampleEntries`。4 件）を月と種別で絞り込み、残った明細の ID の配列を返します。1 つ目の `assert.deepEqual` は、「月も種別もすべてなら、残る明細の ID は a・b・c・d のはず」と読めます。2 つ目は月だけを `"2026-10"` に変えた例で、残るのは a と b です。実際の値が違うと、テストは失敗します。
 
 ### 外から来るデータは、検査してから使う
 
@@ -181,9 +196,13 @@ export function parseStoredEntries(text: string | null): Entry[] {
 }
 ```
 
-`toEntry` は、1 件ずつ項目を調べ、正しい形なら明細を、そうでなければ `null` を返します。
+`toEntry` は、1 件ずつ項目を調べ、正しい形なら明細を、そうでなければ `null` を返します。全体を使えない場合と、1 件だけを除く場合があります。
 
-- `JSON.parse` が読めない文字列でエラーを投げると、`catch` へ移って `[]` を返します（本編第9章。中身を使わないので `(e)` を省いています）。最後の `.filter((entry) => entry !== null)` は、`toEntry` が `null` を返した要素を除きます。
+| 保存してあったもの | コードで見る場所 | 読み込んだ結果 |
+| --- | --- | --- |
+| JSON として読めない文字列 | `JSON.parse` がエラーを投げ、`catch` へ移る（本編第9章。中身を使わないので `(e)` を省いている） | 空の配列 |
+| 何も保存していない、または配列でない | `text === null`、`!Array.isArray(data)` | 空の配列 |
+| 配列の中に、明細の形でない要素がある | `toEntry` がその要素に `null` を返し、`.filter((entry) => entry !== null)` が除く | 正しい明細だけが残る |
 
 ### 変更は、必要な変更とついでの変更に分けて読む
 
@@ -213,7 +232,9 @@ export function parseStoredEntries(text: string | null): Entry[] {
 1. `Entry` 型の値を新しく作っている関数は、アプリの中に 2 つあります。1 つは `storage.ts` の `toEntry` で、保存されたデータから明細を作ります。もう 1 つは、どのファイルの、何という関数ですか。
    - 探し方：`types.ts` の `Entry` の上で「参照へ移動」を使います。参照は多く出るので、ファイルの役割の表から見当を付けて開きます。
    - 選ぶのは、明細のオブジェクトを書いて返している関数です。`Entry` を受け取るだけの関数は選びません。テストのファイルと `testdata.ts` は除きます。
-2. `toEntry` の次の抜粋を読み、`memo` のある支出のデータを読み込んだとき、26 行目で返す明細が持つプロパティを、すべて挙げてください。
+2. `toEntry` の次の抜粋を読み、メモ（文字列の `memo`）のある支出のデータを読み込んだとき、26 行目で返す明細が持つプロパティを、すべて挙げてください。
+   - `kind`・`memo`・`category` などの変数は、12 行目の `const { kind, id, date, amount, source, category, memo } = record;` で、保存されたデータから取り出した値です（分割代入。本編第4章）。型は `unknown` です。
+   - `...common` は、`common` の中身をコピーするスプレッド構文です（本編第4章）。
 
 `practice/app/src/storage.ts`（20〜27行目）
 
@@ -227,9 +248,6 @@ export function parseStoredEntries(text: string | null): Entry[] {
     return { kind, ...common, category };
   }
 ```
-
-- `kind`・`memo`・`category` などの変数は、12 行目の `const { kind, id, date, amount, source, category, memo } = record;` で、保存されたデータから取り出した値です（分割代入。本編第4章）。型は `unknown` です。
-- `...common` は、`common` の中身をコピーするスプレッド構文です（本編第4章）。
 
 <details>
 <summary>答えと解説</summary>
@@ -280,7 +298,7 @@ export function parseStoredEntries(text: string | null): Entry[] {
 
 3. `src/validate.ts` で、支出を作っている行に `fixed` を足す
    - チェック欄の値は `input.fixed`（`boolean` 型）です
-   - 型エラーは `const entry: Entry =` のすぐ下の行に出ます。直すのは、その下の支出の行です。収入には足しません
+   - 型エラーは `const entry: Entry =` の行（`entry` の所）に出ます。直すのは、その 3 行下の支出の行です。収入には足しません
    ```sh
    npm run typecheck P02
    ```
@@ -430,7 +448,7 @@ export async function fetchCategories(): Promise<string[]> {
 }
 ```
 
-- `fetch(URL)` は、サーバーにデータを取りに行くブラウザの機能で、Promise を返します（本編第9章）。`response.ok` は、返事が「成功」なら `true` です。
+- `fetch(URL)` は、サーバーにデータを取りに行くブラウザの機能で、Promise を返します（`fetch` は本編第11章、Promise は本編第9章）。`response.ok` は、返事が「成功」なら `true` です。
 - `await response.json()` は、返事の中身を JSON として読みます。取り出した値の型は `any`（型チェックをしない型。本編第2章）です。
 
 1. 18 行目で、`const data: unknown` と型を書いているのは、なぜですか。
@@ -459,6 +477,7 @@ export async function fetchCategories(): Promise<string[]> {
 3. 返ってきたデータが選択欄に入るまでに通る関数を、改修用フォルダの `src/` でたどり、原因の場所を見つける
    - 問題 2 で読んだ関数を、改修用フォルダの同じファイルで開き、完成版と見比べます
    - 15 分ほど探して見つからなければ、解答例のリンクの下の折りたたみ「手順 3 の答え」を開きます
+   - 見つかった人も、改修を終えたら開いて、型チェックに通った理由を読みます
    - **こうなれば OK**：`100` や `""` を取り除く検査が、どの関数にないかを言える
 
 #### 読み込む側を直す
@@ -610,7 +629,7 @@ npm run dev P07
  
 ```
 
-`removeEntry` は、月の絞り込みを外すことがあります。外すのは、絞り込んでいる月の最後の明細を削除したとき（`monthRemains` が `false` のとき）です。
+`removeEntry` は、月の絞り込みを外すことがあります。外すのは、絞り込んでいる月の明細が、削除で 1 件もなくなったとき（`monthRemains` が `false` のとき）です。
 
 この差分には、検索語を足すのに必要な変更と、「ついでに」行われたコードの整理が入っています。
 
@@ -623,13 +642,21 @@ npm run dev P07
 1. 必要な変更は、最初の状態の `filter` に `keyword: ""` を足すことです（`noFilter` を作って、`createInitialState` で使っている部分）。「ついで」の変更は `removeEntry` の `filter:` の行です。
 2. 月で絞り込んでいて、その月の最後の明細を削除したときです。変更の前は、月の絞り込みだけが外れていました。変更の後は、種別の絞り込みと検索語まで外れます。
 
-| | `month` | `kind` | `keyword` |
+`{ ...state.filter, month: "all" }` は、今の絞り込みをコピーして、月だけを `"all"` にします。`noFilter` は、絞り込みを全部なくします。2027 年 1 月の明細が、メモが「テスト」の支出 1 件だけのときに、その明細を削除すると、画面の欄は次のようになります。
+
+| | 月の欄 | 種別の欄 | 検索の欄 |
 | --- | --- | --- | --- |
-| 削除の前の `state.filter` | `"2027-01"` | `"expense"` | `"テスト"` |
-| 変更の前 `{ ...state.filter, month: "all" }` | `"all"` | `"expense"` | `"テスト"` |
-| 変更の後 `noFilter` | `"all"` | `"all"` | `""` |
+| 削除の前 | 2027年1月 | 支出 | テスト |
+| 同僚の版で削除した後（`noFilter`） | すべて | すべて | 空 |
+| 直した版で削除した後（`{ ...state.filter, month: "all" }`） | すべて | 支出 | テスト |
 
 ついでの変更は、動きが変わらないはずのものです。本当に変わらないかは、変更の前と後の式を比べると分かります。
+
+同僚の版の動きは、`npm run dev P07` の画面で試せます。
+
+1. 月の選択欄にまだない月（2027 年 1 月など）の日付で、メモが「テスト」の支出を 1 件追加する
+2. 月をその月、種別を「支出」にし、検索の欄に「テスト」と入れる
+3. その支出を削除する。種別が「すべて」に戻り、検索の欄も空になります
 
 </details>
 
@@ -664,8 +691,6 @@ test("filterEntries は、月・種別・検索語のすべてに合う明細だ
 });
 ```
 
-- `assert.deepEqual(実際の値, 期待する値)` は、2 つの中身が同じかを調べます（本編第11章）。
-
 テストデータ（`src/testdata.ts` の `sampleEntries`）は、次の 4 件です。
 
 | ID | 種別 | 日付 | 入金元（収入） | 分類（支出） | メモ |
@@ -675,49 +700,63 @@ test("filterEntries は、月・種別・検索語のすべてに合う明細だ
 | c | 支出 | 2026-11-02 | — | 交通費 | — |
 | d | 支出 | 2026-11-05 | — | 食費 | — |
 
-1. 検索の仕様を、言葉で 4 つ挙げてください。
+テストの名前を上から読むと、検索の仕様が 4 つ分かります。一方、同僚は `filterEntries` を変えていません。改修用フォルダの `src/summary.ts` の `filterEntries` は完成版と同じで、月と種別の 2 つの `filter` だけです。
+
+1. 最後のテストは、11 月の支出を「食費」で検索しています。b と c は、それぞれ、どの条件に合わないので残らないのですか。
 2. `search("食")` で b と d が残るのは、それぞれ、どの項目に「食」が含まれるからですか。
-3. 改修用フォルダの `filterEntries` は、要点の「絞り込みと集計は、配列のメソッドをつなぐ」の抜粋から変わっていません。1 つ目のテストの `search("昼")` は、今は何を返しますか。
+3. 抜粋の最初の 2 行の `search` は、月と種別に何を渡していますか。同僚の版で `search("昼")` を実行すると、実際には何を返しますか。
 
 <details>
 <summary>答えと解説</summary>
 
-1. メモに検索語が含まれる明細を残す。分類（支出）や入金元（収入）に検索語が含まれる明細も残す。種別や日付など、ほかの項目は調べない。月・種別の絞り込みと組み合わせて使える。
+1. b は、月が合いません（分類は「食費」ですが、10 月の明細です）。c は、検索語が合いません（11 月の支出ですが、分類は「交通費」で、メモもありません）。月・種別・検索語のすべてに合うのは d だけです。
 2. b は、分類の「食費」とメモの「昼食」の両方です。d は、分類の「食費」です。
-3. `["a", "b", "c", "d"]`（4 件すべて）です。今の `filterEntries` は検索語を無視しています。改修の手順 1 でテストを実行すると、`+ 'a'` `+ 'c'` `+ 'd'` の差分が見えます。
+3. 月も種別も `"all"` を渡しています。返すのは `["a", "b", "c", "d"]`（4 件すべて）です。2 つの `filter` は `"all"` なら全部を通し、今の `filterEntries` は検索語を使っていません。改修の手順 1 でテストを実行すると、`+ 'a'` `+ 'c'` `+ 'd'` の差分が見えます。
 
 </details>
 
 ### 問題 5
 
-画面では、検索すると一覧が絞り込まれました。ところが、問題 4 の 3 のとおり、`filterEntries` は検索語を使っていません。
+画面では、検索すると一覧が絞り込まれました。ところが、問題 4 の 3 のとおり、`filterEntries` は検索語を使っていません。一覧を絞り込んでいる処理は、別の場所にあるはずです。
 
-検索語で明細を選んでいる行は、どのファイルの、どの関数にありますか。改修用フォルダの `src/` で `keyword` を全文検索して探してください。何行か見つかりますが、明細を選んでいるのは 1 行です。
+1. 検索語で明細を選んでいる行は、どのファイルの、どの関数にありますか。改修用フォルダの `src/` で `keyword` を全文検索して探してください。何行か見つかりますが、明細を選んでいるのは 1 行です。
+2. 見つけた行と、その下の 2 行を読みます。一覧の行を作っているのは、`entries` と `matched` のどちらですか。「明細はまだありません。」を隠すかどうかは、どちらの件数で決めていますか。
+
+- `文字列.includes(検索語)` は、検索語が含まれていれば `true` を返します。`entry.memo ?? ""` は、メモがなければ `""` にする式です。
+- `classList.toggle("hidden", 条件)` は、条件が `true` なら、その要素に `hidden` のクラスを付けます。このアプリでは、`hidden` のクラスが付いた要素は、CSS で隠れます。
 
 <details>
 <summary>答えと解説</summary>
 
-**`render.ts` の `renderList` です。** 一覧を描く関数の中で、メモに検索語が含まれる明細だけを選んでいます。
+1. **`render.ts` の `renderList` です。** 一覧を描く関数の中で、メモに検索語が含まれる明細だけを選んでいます。
+2. **一覧の行は `matched`、「明細はまだありません。」は `entries` の件数です。** `matched` は検索した後の明細、`entries` は検索する前の明細です。検索して 1 件も見つからなくても、`entries` が 1 件以上あれば、文は隠れたままです。
 
-`practice/exercises/P07-changes/src/render.ts`（103〜104行目）
+`practice/exercises/P07-changes/src/render.ts`（103〜107行目）
 
 ```ts
 function renderList(entries: Entry[], keyword: string, elements: Elements): void {
   const matched = entries.filter((entry) => (entry.memo ?? "").includes(keyword));
+  elements.entryList.replaceChildren(...sortByDate(matched).map(createEntryItem));
+  elements.emptyMessage.classList.toggle("hidden", entries.length > 0);
+}
 ```
+
+検索した結果の `matched` は、この関数の中でしか使われていません。集計が変わらない理由は、改修の手順 3 で考えます。
 
 </details>
 
 改修では、同僚の変更について、次の 3 つを行います。
 
-**削除の不具合**（差分で入ったもの）：問題 3 で見つけた、`removeEntry` の不具合を直します。
+| すること | 分かったきっかけ | 進め方の手順 |
+| --- | --- | --- |
+| 削除の不具合を直す（`removeEntry`） | 差分（問題 3） | 2 |
+| 検索の不具合を直す | 利用者からの報告（下の 2 つ） | 3〜5 |
+| 検索の対象を広げる（メモに加えて、分類と入金元も検索する） | 小さな機能の追加 | 6 |
 
-**検索の不具合**（利用者からの報告）：次の報告が届いています。
+利用者からの報告は、次の 2 つです。
 
-- メモで検索すると、一覧は絞り込まれるのに、上の集計（収入・支出・収支）の金額が変わりません。月や種別で絞り込んだときは、集計も変わるのに。
-- それと、検索して 1 件も見つからなかったとき、一覧が空になるだけで、何も表示されません。
-
-**検索の対象を広げる**（小さな機能）：メモだけでなく、分類（支出）と入金元（収入）も検索します。
+- メモで検索すると、一覧は絞り込まれるのに、上の集計（収入・支出・収支）の金額が変わりません。月や種別で絞り込んだときは、集計も変わるのに。（最初に画面で見た症状です）
+- 検索して 1 件も見つからなかったとき、一覧が空になるだけで、何も表示されません。
 
 **進め方**
 
@@ -741,22 +780,28 @@ function renderList(entries: Entry[], keyword: string, elements: Elements): void
 #### 検索の不具合を直す
 
 3. 報告の 2 つの症状が起きる理由を考える
-   - 問題 5 で見つけた行と、要点の「操作から、画面が変わるまで」の `render` を見比べます
+   - 要点の「操作から、画面が変わるまで」の `render` を読み、集計を描く `renderSummary` に渡している配列が、問題 5 の `matched` と同じものかを見ます
    - 15 分ほど考えて分からなければ、解答例のリンクの下の折りたたみ「手順 3 の答え」を開きます
-   - **こうなれば OK**：集計の金額が変わらない理由を説明できる
+   - 説明できた人も、改修を終えたら開いて、自分の説明と比べます
+   - **こうなれば OK**：集計の金額が変わらない理由と、1 件も見つからないときに何も表示されない理由を、それぞれ説明できる
 4. 検索の条件を、集計と一覧の両方に効く場所に書く
    - 書く場所は、手順 3 で考えた理由から決めます
    - `filterEntries` の `.filter(...)` の並びに、3 つ目の `.filter((entry) => 条件)` を足す形で書けます（この手順では、メモだけを調べます）
-   - メモは `(entry.memo ?? "").includes(filter.keyword)` で調べます。`includes` は、検索語が含まれていれば `true` を返します（検索語が `""` なら必ず `true`）
-   - `entry.memo ?? ""` は、メモがなければ `""` にする式です。かっこで囲んでから `.includes` を付けます
+   - 足す行は、今の最後の `.filter(...)` の次の行です。前の行の末尾の `;` を消し、足した行の末尾に `;` を付けます
+   - メモは `(entry.memo ?? "").includes(filter.keyword)` で調べます（問題 5 の行と同じ形。`entry.memo ?? ""` は、かっこで囲みます）。検索語が `""` なら、必ず `true` です
    - 「…分類か入金元に含まれる明細も残す」と「…すべてに合う明細だけを残す」のテストは、手順 6 まで失敗します
    ```sh
    npm test P07
    ```
    - **こうなれば OK**：テスト「filterEntries は、検索語がメモに含まれる明細だけを残す」が合格する
 5. `src/render.ts` の `renderList` から検索の処理（問題 5）を消し、変更の前の形に戻す
-   - 下の 2 つ目のコマンドは、完成版（`-` の行）と改修用（`+` の行）の `render.ts` を比べます。`renderList` と、`render` の中の呼び出しを、`-` の行の形に戻します
+   - 先に、完成版（`-` の行）と改修用（`+` の行）の `render.ts` を比べます
+   ```sh
+   git diff --no-index practice/app/src/render.ts practice/exercises/P07-changes/src/render.ts
+   ```
+   - `renderList` と、`render` の中の呼び出しを、`-` の行の形に戻します
    - `renderFilter` の `+` の行（検索の欄に検索語を入れる部分）は、検索の機能に必要なので残します
+   - 直したら、型チェックを実行し、同じ差分をもう一度見ます
    ```sh
    npm run typecheck P07
    git diff --no-index practice/app/src/render.ts practice/exercises/P07-changes/src/render.ts
@@ -851,11 +896,12 @@ function renderList(entries: Entry[], keyword: string, elements: Elements): void
 | 型チェックで `'\|\|' and '??' operations cannot be mixed without parentheses.`（テストでは、ファイルの名前の行だけが `✖` になる） | `entry.memo ?? ""` を、かっこで囲んでいません |
 | テスト「検索語がメモに含まれる明細だけを残す」で `+ 'b'`、または（戻り値に `boolean` と書いた関数に分けたとき）型チェックで `Type 'string \| boolean' is not assignable to type 'boolean'.` | `entry.memo ?? "".includes(...)` と書いています。`(entry.memo ?? "").includes(...)` と、かっこで囲みます |
 | テスト「検索語がメモに含まれる明細だけを残す」で `+ []` | 2 つの条件を `&&`（かつ）でつないでいます。メモと `entryLabel(entry)` のどちらかに含まれていれば残すので、`\|\|` でつなぎます |
+| 型チェックで `Declaration or statement expected.`（`summary.ts`。テストでは、ファイルの名前の行だけが `✖` になる） | 前の `.filter(...)` の行の末尾に `;` が残っています。`;` は、最後の `.filter(...)` の行にだけ付けます |
 | 型チェックで `Cannot find name 'entryLabel'.` | `summary.ts` で `entryLabel` を `import` していません |
 | 型チェックで `Expected 2 arguments, but got 3.`（`render.ts`） | `renderList` の引数は戻しましたが、`render` 関数の中の呼び出しを戻していません |
 | テスト「…ほかの項目（種別や日付など）は調べない」が失敗する | 明細の全部の項目を調べています。調べるのは、メモと `entryLabel(entry)` です |
 | テストは合格するが、「食費」で検索すると、集計は変わるのに一覧が空になる | `render.ts` の `renderList` に、メモだけを調べる検索の処理が残っています。`renderList` を元に戻します |
-| テストは合格するが、検索しても何も変わらない | 完成版（`npm run dev app`）を起動しています |
+| テストは合格するが、画面に検索の欄がない | 完成版（`npm run dev app`）を起動しています。`npm run dev P07` で起動します |
 
 表示の読み方は、[つまずき集](../../troubleshooting.md) にあります。
 
@@ -870,9 +916,10 @@ function renderList(entries: Entry[], keyword: string, elements: Elements): void
 
 ```text
 同僚の版  filterEntries（月・種別）         ─┬→ renderSummary（検索する前の明細）
-                                             └→ renderList → メモで検索 → 一覧
+                                             └→ renderList ─┬→ 「明細はまだありません。」を出すか（検索する前の件数）
+                                                            └→ メモで検索 → 一覧の行
 直した版  filterEntries（月・種別・検索語） ─┬→ renderSummary
-                                             └→ renderList
+                                             └→ renderList（一覧の行も、文を出すかも、同じ明細で決める）
 ```
 
 このアプリでは、「どの明細を表示するか」を `filterEntries` の 1 か所で決め、その結果を集計と一覧の両方に渡しています。同じ決まりを 2 か所に分けて書くと、片方だけが古いまま残ります。機能を足すときは、新しい場所を作る前に、**同じ種類の処理がすでにどこにあるか**を探します。

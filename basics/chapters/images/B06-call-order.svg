@@ -51,7 +51,7 @@
   <path class="line2" d="M68,110 L230,110 Q238,110 238,118 L238,182 Q238,190 230,190 L186,190" marker-end="url(#a2)"/>
   <text class="txt sub" x="232" y="146" text-anchor="end">戻る</text>
   <text class="txt" x="300" y="34">① A を表示</text>
-  <text class="txt" x="300" y="94">② 関数を作るだけ。中は、まだ実行されない</text>
+  <text class="txt" x="300" y="94">② 関数の宣言。中は、まだ実行されない</text>
   <text class="txt" x="300" y="154">③ C を表示</text>
   <text class="txt" x="300" y="174">④ show を呼ぶ。4 行目を実行して、B を表示</text>
   <text class="txt" x="300" y="194">⑤ 呼び出した行の次に戻り、D を表示</text>

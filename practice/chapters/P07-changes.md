@@ -236,11 +236,13 @@ Property 'keyword' is missing in type '{ month: string; kind: "all"; }' but requ
 
 変更の前の `{ ...state.filter, month: "all" }` は、今の絞り込みをコピーして、月だけを `"all"` にします。変更の後の `noFilter` は、絞り込みを全部なくします。
 
-| | `month` | `kind` | `keyword` |
+2027 年 1 月の明細が、メモが「テスト」の支出 1 件だけのときに、その明細を削除すると、画面の欄は次のようになります。
+
+| | 月の欄 | 種別の欄 | 検索の欄 |
 | --- | --- | --- | --- |
-| 削除の前の `state.filter` | `"2027-01"` | `"expense"` | `"テスト"` |
-| 変更の前 `{ ...state.filter, month: "all" }` | `"all"` | `"expense"` | `"テスト"` |
-| 変更の後 `noFilter` | `"all"` | `"all"` | `""` |
+| 削除の前 | 2027年1月 | 支出 | テスト |
+| 同僚の版で削除した後（`noFilter`） | すべて | すべて | 空 |
+| 直した版で削除した後（`{ ...state.filter, month: "all" }`） | すべて | 支出 | テスト |
 
 差分を読むときは、**機能に必要な変更と、ついでの変更を分けて**読みます。ついでの変更は、動きが変わらないはずのものです。本当に変わらないかは、変更の前と後の式を言葉にして比べると分かります。
 
@@ -521,11 +523,12 @@ test("filterEntries は、月・種別・検索語のすべてに合う明細だ
 | 型チェックで `'\|\|' and '??' operations cannot be mixed without parentheses.`（テストでは、ファイルの名前の行だけが `✖` になる） | `entry.memo ?? ""` を、かっこで囲んでいません |
 | テスト「検索語がメモに含まれる明細だけを残す」で `+ 'b'`、または（戻り値に `boolean` と書いた関数に分けたとき）型チェックで `Type 'string \| boolean' is not assignable to type 'boolean'.` | `entry.memo ?? "".includes(...)` と書いています。`(entry.memo ?? "").includes(...)` と、かっこで囲みます |
 | テスト「検索語がメモに含まれる明細だけを残す」で `+ []` | 2 つの条件を `&&`（かつ）でつないでいます。メモと `entryLabel(entry)` のどちらかに含まれていれば残すので、`\|\|` でつなぎます |
+| 型チェックで `Declaration or statement expected.`（`summary.ts`。テストでは、ファイルの名前の行だけが `✖` になる） | 前の `.filter(...)` の行の末尾に `;` が残っています。`;` は、最後の `.filter(...)` の行にだけ付けます |
 | 型チェックで `Cannot find name 'entryLabel'.` | `summary.ts` で `entryLabel` を `import` していません |
 | 型チェックで `Expected 2 arguments, but got 3.`（`render.ts`） | `renderList` の引数は戻しましたが、`render` 関数の中の呼び出しを戻していません |
 | テスト「…ほかの項目（種別や日付など）は調べない」が失敗する | 明細の全部の項目を調べています。調べるのは、メモと `entryLabel(entry)` です |
 | テストは合格するが、「食費」で検索すると、集計は変わるのに一覧が空になる | `render.ts` の `renderList` に、メモだけを調べる検索の処理が残っています。`renderList` を元に戻します |
-| テストは合格するが、検索しても何も変わらない | 完成版（`npm run dev app`）を起動しています |
+| テストは合格するが、画面に検索の欄がない | 完成版（`npm run dev app`）を起動しています。`npm run dev P07` で起動します |
 
 表示の読み方は、[つまずき集](../../troubleshooting.md) にあります。
 

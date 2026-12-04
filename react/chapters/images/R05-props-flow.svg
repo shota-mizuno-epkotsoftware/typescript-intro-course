@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 414" width="840" height="414" role="img" aria-labelledby="t d">
   <title id="t">親から子へは値、子から親へは関数の呼び出し</title>
-  <desc id="d">上に App があり、state として明細・絞り込みの条件・分類の一覧・フォームの種別・入力エラーを持つ。visibleEntries は絞り込んだ後の明細。その下に 4 つの子がある。EntryForm は state.formKind・state.categories・state.formErrors を受け取り、onKindChange・onAdd・onErrors を呼ぶ。EntryForm は、入力途中の値を自分の state に持つ。FilterBar は state.entries と state.filter を受け取り、onFilterChange を呼ぶ。onFilterChange は App の handleFilterChange。Summary は visibleEntries を受け取る。EntryList は visibleEntries と onRemove を受け取り、onRemove を EntryItem へそのまま渡す。EntryList の下に EntryItem があり、entry と onRemove を受け取り、「削除」を押すと onRemove を呼ぶ。下向きの矢印は props で渡す値、上向きの矢印は子が呼ぶ props の関数。</desc>
+  <desc id="d">上に App があり、state として明細・絞り込みの条件・分類の一覧・フォームの種別・入力エラーを持つ。visibleEntries は絞り込んだ後の明細。その下に 4 つの子がある。EntryForm は state.formKind・state.categories・state.formErrors を受け取り、onKindChange・onAdd・onErrors を呼ぶ。EntryForm は、入力途中の値を自分の state に持つ。FilterBar は state.entries と state.filter を受け取り、onFilterChange を呼ぶ。onFilterChange は App の handleFilterChange。青い線は、月の絞り込みを変えたときの道。① 月を選ぶと、FilterBar が onFilterChange を呼ぶ。② handleFilterChange が state を更新する。③ 新しい state.filter が、props で FilterBar に届く。Summary は visibleEntries を受け取る。EntryList は visibleEntries と onRemove を受け取り、onRemove を EntryItem へそのまま渡す。EntryList の下に EntryItem があり、entry と onRemove を受け取り、「削除」を押すと onRemove を呼ぶ。下向きの矢印は props で渡す値、上向きの矢印は子が呼ぶ props の関数。</desc>
   <style>
     .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
     .sub { fill: #4b5563; font-size: 11.5px; }
@@ -11,6 +11,9 @@
     .obj { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
     .line2 { fill: none; stroke: #64748b; stroke-width: 1.8; }
     .tip2 { fill: #64748b; }
+    .hot { fill: none; stroke: #2563eb; stroke-width: 2.6; }
+    .tiph { fill: #2563eb; }
+    .note { fill: #1d4ed8; font-size: 11.5px; }
     @media (prefers-color-scheme: dark) {
       .txt, .code { fill: #e5e7eb; }
       .sub { fill: #9ca3af; }
@@ -18,10 +21,14 @@
       .obj { fill: #172554; stroke: #60a5fa; }
       .line2 { stroke: #94a3b8; }
       .tip2 { fill: #94a3b8; }
+      .hot { stroke: #60a5fa; }
+      .tiph { fill: #60a5fa; }
+      .note { fill: #93c5fd; }
     }
   </style>
   <defs>
     <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip2" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="a2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tiph" d="M0,0 L10,5 L0,10 z"/></marker>
   </defs>
 
   <!-- App -->
@@ -33,6 +40,7 @@
   <text class="code small" x="548" y="68">visibleEntries</text>
   <text class="txt sub" x="548" y="86">絞り込んだ後の明細</text>
   <text class="code small" x="410" y="112" text-anchor="middle">handleFilterChange</text>
+  <text class="txt note" x="478" y="112">② state を更新する</text>
 
   <!-- EntryForm -->
   <path class="line2" d="M32,126 L32,230" marker-end="url(#a2)"/>
@@ -48,11 +56,14 @@
   <text class="txt sub" x="139" y="274" text-anchor="middle">state：入力途中の値</text>
 
   <!-- FilterBar -->
-  <path class="line2" d="M294,126 L294,230" marker-end="url(#a2)"/>
+  <path class="hot" d="M294,126 L294,230" marker-end="url(#a2h)"/>
   <text class="code small" x="302" y="164">state.entries</text>
   <text class="code small" x="302" y="180">state.filter</text>
-  <path class="line2" d="M410,232 L410,128" marker-end="url(#a2)"/>
+  <text class="txt note" x="302" y="198">③ 新しい filter</text>
+  <text class="txt note" x="316" y="213">が届く</text>
+  <path class="hot" d="M410,232 L410,128" marker-end="url(#a2h)"/>
   <text class="code small" x="418" y="164">onFilterChange</text>
+  <text class="txt note" x="418" y="182">① 月を選ぶと呼ぶ</text>
   <rect class="var" x="278" y="234" width="230" height="52" rx="8"/>
   <text class="code head" x="393" y="255" text-anchor="middle">FilterBar</text>
   <text class="txt sub" x="393" y="274" text-anchor="middle">月・種別の選択欄</text>
@@ -88,4 +99,6 @@
   <text class="txt sub" x="34" y="347">props で渡す値（親から子へ）</text>
   <path class="line2" d="M24,398 L24,370" marker-end="url(#a2)"/>
   <text class="txt sub" x="34" y="389">子が呼ぶ props の関数（子から親へ知らせる）</text>
+  <path class="hot" d="M300,372 L300,398"/>
+  <text class="txt sub" x="310" y="389">青い線と ①〜③ は、月の絞り込みを変えたときの道</text>
 </svg>

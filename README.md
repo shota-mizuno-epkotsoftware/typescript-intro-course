@@ -204,7 +204,7 @@ echo $base . " / " . $result;
 | --- | --- | --- |
 | 1 | [全体像と JSX の入口](react/chapters/R01-overview.md) | |
 | 2 | [コンポーネントと props](react/chapters/R02-components.md) | |
-| 3 | [状態と再描画](react/chapters/R03-state.md) | 改修 2 |
+| 3 | [状態と再レンダー](react/chapters/R03-state.md) | 改修 2 |
 | 4 | [イベントとフォーム](react/chapters/R04-form.md) | 改修 3 |
 | 5 | [データの流れと集計](react/chapters/R05-flow.md) | 改修 1 |
 | 6 | [副作用](react/chapters/R06-effects.md) | 改修 4 |

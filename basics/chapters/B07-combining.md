@@ -250,7 +250,7 @@ console.log(receiptLine("ノート", 120)); // → ノート: 120円
 | `(引数) => 式` | `=>` の右の式の値 | 書かない | 付ける |
 | `(引数) => { ... }` | `return` で返した値 | 書く。なければ、戻り値は `undefined` | `}` の後ろに付ける |
 
-アロー関数は、全体が `const 名前 = ...;` という 1 つの宣言です。そのため、最後に `;` が付きます。
+この書き方は、アロー関数を変数に入れる、`const 名前 = ...;` という 1 つの宣言です。そのため、最後に `;` が付きます。
 
 ### 試す
 
@@ -385,7 +385,7 @@ console.log(calc(5)); // → 10
 | `ReferenceError: amount is not defined` | `payment` の中で、`subtotal` の中の変数 `amount` を使っています。`subtotal` の戻り値を、`payment` の中の変数に入れます（7.2） |
 | `payment(120, 3)` の「実際の値」に、関数のコードが出る | `subtotal` に `( )` と引数を付けていません（7.4） |
 | `payment(120, 3)` の「実際の値」が `NaN` | `subtotal()` と、引数を渡さずに呼んでいます |
-| 「payment の中で subtotal を呼ぶ」か「小計をもう一度計算しない」が不合格 | `payment` の中で、`price * count` をもう一度計算しています。`subtotal` の戻り値を使います |
+| 「payment の中で subtotal を呼ぶ」か「payment の中で、小計をもう一度計算しない」が不合格 | `payment` の中で、`price * count` をもう一度計算しています。`subtotal` の戻り値を使います |
 
 </details>
 

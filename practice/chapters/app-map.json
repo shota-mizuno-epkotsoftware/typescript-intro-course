@@ -5,7 +5,7 @@
     { "id": "index.html", "path": "index.html", "kind": "html", "x": 0, "y": 1, "role": "画面の骨組み", "ch": [1, 3, 4] },
     { "id": "main.ts", "path": "src/main.ts", "kind": "ts", "x": 0, "y": 2.5, "role": "入口。起動の流れと update", "ch": [1, 3, 4, 6], "fns": ["update", "loadCategories"] },
     { "id": "types.ts", "path": "src/types.ts", "kind": "ts", "x": 0, "y": 4.5, "role": "型の定義。実行時には消える", "ch": [2], "fns": ["Entry", "AppState", "Filter"] },
-    { "id": "elements.ts", "path": "src/elements.ts", "kind": "ts", "x": 1, "y": 0, "role": "画面の要素を取得する", "ch": [4], "fns": ["getElements"] },
+    { "id": "elements.ts", "path": "src/elements.ts", "kind": "ts", "x": 1, "y": 0, "role": "画面の要素を取得する", "ch": [1, 4], "fns": ["getElements"] },
     { "id": "render.ts", "path": "src/render.ts", "kind": "ts", "x": 1, "y": 1, "role": "状態から画面を作り直す", "ch": [1, 4], "fns": ["render"] },
     { "id": "state.ts", "path": "src/state.ts", "kind": "ts", "x": 1, "y": 2, "role": "状態を新しくする関数", "ch": [1, 4], "fns": ["createInitialState", "addEntry", "removeEntry", "setFilter"] },
     { "id": "validate.ts", "path": "src/validate.ts", "kind": "ts", "x": 1, "y": 3, "role": "入力を確かめて明細を作る", "ch": [3], "fns": ["parseEntryForm", "isValidDate"] },

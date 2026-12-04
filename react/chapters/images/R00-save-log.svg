@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 124" width="890" height="124" role="img" aria-labelledby="t d">
   <title id="t">操作ごとの、Console の「保存した」の行数</title>
-  <desc id="d">開発者ツールの Console を 3 つ並べた図。ページを開いたときは「保存した」が 2 行。明細を 1 件追加したときは 1 行。「集計」の種別を変えたときは、何も出ない。</desc>
+  <desc id="d">開発者ツールの Console を 3 つ並べた図。ページを開いたときは「保存した」が 1 行にまとまり、左に回数の 2 が付く。明細を 1 件追加したときは 1 行。「集計」の種別を変えたときは、何も出ない。</desc>
   <style>
     .pg { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; font-size: 12.8px; fill: #1f2328; }
     .h1 { font-size: 20.5px; font-weight: 700; }
@@ -26,6 +26,8 @@
     .con-txt { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 10.5px; fill: #1f2328; }
     .con-red { fill: #b42318; }
     .con-ui { font-family: -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 10.5px; fill: #5f6368; }
+    .con-count { fill: #e8eaed; }
+    .con-count-txt { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 9.5px; font-weight: 700; fill: #5f6368; }
     .con-on { fill: #0b57d0; font-weight: 700; }
     .codebox { fill: #f6f8fa; stroke: #d8dee4; stroke-width: 0.8; }
     .code { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 11px; fill: #1f2328; }
@@ -48,13 +50,14 @@
     }
   </style>
   <text class="cap" x="10" y="22">1. ページを開いた</text>
-  <rect class="con" x="10" y="34" width="280" height="72" rx="5"/>
+  <rect class="con" x="10" y="34" width="280" height="52" rx="5"/>
   <path class="con-bar" d="M15,34.5 H285 A4.5,4.5 0 0 1 289.5,39 V58 H10.5 V39 A4.5,4.5 0 0 1 15,34.5 Z"/>
   <text class="con-ui" x="22" y="50">Elements</text>
   <text class="con-ui con-on" x="80" y="50">Console</text>
   <text class="con-ui" x="134" y="50">Network</text>
-  <text class="con-txt" x="22" y="74">保存した</text>
-  <text class="con-txt" x="22" y="94">保存した</text>
+  <rect class="con-count" x="20" y="64" width="16" height="14" rx="7"/>
+  <text class="con-count-txt" x="28" y="74.5" text-anchor="middle">2</text>
+  <text class="con-txt" x="44" y="74">保存した</text>
   <text class="cap" x="306" y="22">2. 明細を 1 件追加した</text>
   <rect class="con" x="306" y="34" width="280" height="52" rx="5"/>
   <path class="con-bar" d="M311,34.5 H581 A4.5,4.5 0 0 1 585.5,39 V58 H306.5 V39 A4.5,4.5 0 0 1 311,34.5 Z"/>
@@ -69,5 +72,5 @@
   <text class="con-ui con-on" x="672" y="50">Console</text>
   <text class="con-ui" x="726" y="50">Network</text>
   <text class="con-txt" x="614" y="74"></text>
-  <text class="con-ui" x="614" y="74">（何も出ない）</text>
+  <text class="cap" x="602" y="106">新しい行は出ない</text>
 </svg>

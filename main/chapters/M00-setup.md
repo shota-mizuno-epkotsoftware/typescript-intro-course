@@ -124,7 +124,7 @@ Hello, TypeScript!
 ### 決まり
 
 - 本編で書き換えてよいのは、演習のファイル（`problem-*.ts`・`practice-*.ts`）、`main/exercises/try.ts`、自分で作ったファイルだけです。ほかを書き換えると、`git pull` で競合することがあります。
-- 本文のコード例（第10・11章の画面の例を除く）は、`main/exercises/try.ts` に貼って `node main/exercises/try.ts` で試せます。この 1 つのファイルを全章で使い回します（基礎編の `try.js` は章ごとでした）。前のコード例は消してから貼ります（同じ名前の変数を 2 回宣言すると、エラーになります）。
+- 本文のコード例（第10・11章の画面の例と、第8章のファイルを分ける例を除く）は、`main/exercises/try.ts` に貼って `node main/exercises/try.ts` で試せます。この 1 つのファイルを全章で使い回します（基礎編の `try.js` は章ごとでした）。前のコード例は消してから貼ります（同じ名前の変数を 2 回宣言すると、エラーになります）。
 - `try.ts` に貼ったコードの型エラーは、エディタの赤い波線で見ます。
 - 解答例は `main/solutions/` にあります。
 - 問題の番号は章ごとに 1 からです。ほかの章の問題は「第3章の問題 1」と呼びます。
@@ -226,7 +226,7 @@ console.log(price * 2);
 | 型だけを調べる（型チェック） | `npm run typecheck 章ID` |
 | 演習の最後とコミットの前に、両方を調べる | `npm run check 章ID` |
 
-章ID の後ろに拡張子を除いたファイル名を足すと、`npm test` はそのファイルのテストだけを実行し、`npm run typecheck` はそのファイルの型エラーだけを表示します（`npm test M02 practice-01`）。`npm run check` は、いつも章全体を調べます。
+章ID の後ろに、問題や演習のファイル名（拡張子を除いた `problem-02`・`practice-01` の形）を足すと、`npm test` はそのファイルのテストだけを実行し、`npm run typecheck` はそのファイルの型エラーだけを表示します（`npm test M02 practice-01`）。`npm run check` は、いつも章全体を調べます。
 
 0.5 で `problem-01.ts` を直した後に `npm run check M00` を実行すると、次のように表示されます。見出しの `tsc` は型チェックをするプログラム、`node --test` はテストを動かす仕組みです。
 

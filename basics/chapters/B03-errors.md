@@ -413,7 +413,7 @@ console.log(`合計: ${total}円`);
 | 種類 | 説明 | 意味 | 見直す所 |
 | --- | --- | --- | --- |
 | `SyntaxError` | `Invalid or unexpected token` | 使えない文字がある | 全角の記号、`"` の閉じ忘れ |
-| `SyntaxError` | `missing ) after argument list` | `)` が足りない | `(` と `)` の数、全角の `）`、`+` の書き忘れ |
+| `SyntaxError` | `missing ) after argument list` | `( )` の中を最後まで読めなかった（`)` が足りないことが多い） | `(` と `)` の数、全角の `）`、`+` の書き忘れ |
 | `SyntaxError` | `Unexpected end of input` | 閉じる記号がないまま、ファイルが終わった | 上の行の `` ` `` の閉じ忘れ。第4章からは `{` の閉じ忘れも |
 | `SyntaxError` | `Identifier 'price' has already been declared` | 同じ名前を 2 回宣言した | `const` や `let` を付けた行 |
 | `ReferenceError` | `price is not defined` | その名前のものがない | つづり、大文字と小文字、`"` の書き忘れ |

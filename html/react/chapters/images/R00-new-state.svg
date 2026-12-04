@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 286" width="840" height="286" role="img" aria-labelledby="t d">
+  <title id="t">新しい state と、前と同じまま使われるもの</title>
+  <desc id="d">左は前の state、右は addEntry が返した新しい state で、2 つは別のオブジェクト。前の state の entries は、明細 a・b の配列を指す。新しい state の entries は、明細 a・b・c の新しい配列を指す。=== で比べると、前の配列と違う。filter は、前の state も新しい state も、同じ 1 つのオブジェクトを指す。=== で比べると、同じ。</desc>
+  <style>
+    .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
+    .sub { fill: #4b5563; font-size: 11.5px; }
+    .head { font-weight: 700; }
+    .code { fill: #1f2937; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .var { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+    .obj { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .new { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+    .line2 { fill: none; stroke: #64748b; stroke-width: 1.8; }
+    .tip2 { fill: #64748b; }
+    @media (prefers-color-scheme: dark) {
+      .txt, .code { fill: #e5e7eb; }
+      .sub { fill: #9ca3af; }
+      .var { fill: #1e293b; stroke: #64748b; }
+      .obj { fill: #172554; stroke: #60a5fa; }
+      .new { fill: #052e2b; stroke: #34d399; }
+      .line2 { stroke: #94a3b8; }
+      .tip2 { fill: #94a3b8; }
+    }
+  </style>
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip2" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- 前の state -->
+  <text class="txt head" x="16" y="24">前の state</text>
+  <rect class="var" x="16" y="36" width="200" height="232" rx="10"/>
+  <rect class="obj" x="30" y="70" width="172" height="34" rx="8"/>
+  <text class="code" x="44" y="92">entries</text>
+  <rect class="obj" x="30" y="198" width="172" height="34" rx="8"/>
+  <text class="code" x="44" y="220">filter</text>
+
+  <!-- 新しい state -->
+  <text class="txt head" x="824" y="24" text-anchor="end">addEntry が返した、新しい state</text>
+  <rect class="new" x="624" y="36" width="200" height="232" rx="10"/>
+  <rect class="obj" x="638" y="134" width="172" height="34" rx="8"/>
+  <text class="code" x="652" y="156">entries</text>
+  <rect class="obj" x="638" y="198" width="172" height="34" rx="8"/>
+  <text class="code" x="652" y="220">filter</text>
+  <text class="txt sub" x="724" y="60" text-anchor="middle">前とは別のオブジェクト</text>
+
+  <!-- 配列とオブジェクト -->
+  <rect class="var" x="272" y="62" width="296" height="50" rx="8"/>
+  <text class="txt" x="286" y="84">明細の配列 <tspan class="code">[ a, b ]</tspan></text>
+  <text class="txt sub" x="286" y="102">前の配列。書き換えていない</text>
+
+  <rect class="new" x="272" y="126" width="296" height="50" rx="8"/>
+  <text class="txt" x="286" y="148">明細の配列 <tspan class="code">[ a, b, c ]</tspan></text>
+  <text class="txt sub" x="286" y="166">新しい配列。<tspan class="code">===</tspan> で比べると、前と違う</text>
+
+  <rect class="var" x="272" y="190" width="296" height="50" rx="8"/>
+  <text class="txt" x="286" y="212">絞り込みの条件 <tspan class="code">{ month, kind }</tspan></text>
+  <text class="txt sub" x="286" y="230">前と同じオブジェクト。<tspan class="code">===</tspan> で比べると、同じ</text>
+
+  <!-- 矢印 -->
+  <path class="line2" d="M202,87 L268,87" marker-end="url(#a4)"/>
+  <path class="line2" d="M202,215 L268,215" marker-end="url(#a4)"/>
+  <path class="line2" d="M638,151 L572,151" marker-end="url(#a4)"/>
+  <path class="line2" d="M638,215 L572,215" marker-end="url(#a4)"/>
+</svg>

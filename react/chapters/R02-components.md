@@ -26,7 +26,7 @@ npm run dev R02
 
 ## 2.2 コンポーネントは、JSX を返す関数
 
-コンポーネントは、JSX を返す関数です（第1章の 1.3）。JSX の中に大文字で始まるタグを書くと、React がその名前の関数を呼び、返ってきた JSX をその場所に入れます。
+コンポーネントは、JSX を返す関数です（第1章の 1.3）。JSX の中に大文字で始まるタグを書くと、React がその名前の関数を呼び、返ってきた JSX をその場所に入れます。JSX の中に別のコンポーネントを置く側が**親**、置かれる側が**子**です。次の例では、`App` が親、`EntryList` が子です。
 
 `react/app/src/App.tsx`（103〜106行目）
 
@@ -49,11 +49,11 @@ export function EntryList({ entries, onRemove }: EntryListProps) {
   return (
 ```
 
-- タグに書いた属性は、1 つのオブジェクトにまとまって、関数の引数に渡ります。このオブジェクトを **props** と呼びます。105 行目では、`EntryList` に、`entries` と `onRemove` の 2 つのプロパティを持つオブジェクトが渡ります。
+- タグに書いた属性は、1 つのオブジェクトにまとまって、関数の引数に渡ります。このオブジェクトを **props** と呼びます。`App.tsx` の 105 行目では、`EntryList` に、`entries` と `onRemove` の 2 つのプロパティを持つオブジェクトが渡ります。
 - 受け取る側は、引数の props から `entries` と `onRemove` を分割代入（本編第4章）で取り出しています。この例では、props の型を `type` で書いています。
-- 小文字で始まるタグ（`<section>`・`<h2>`）は、HTML の要素です。大文字で始まるタグは、自分で書いたコンポーネントです。コンポーネントの名前は、必ず大文字で始めます。
+- 小文字で始まるタグ（`<section>`・`<h2>`）は、HTML の要素です。大文字で始まるタグは、コンポーネントです。コンポーネントの名前は、必ず大文字で始めます。
 - props の名前は、自分で決めます。`onRemove` は、`EntryList` の作者が決めた名前で、HTML の決まった属性ではありません。値には、関数も渡せます。
-- props は書き換えません。受け取った値を使って、JSX を作るだけにします（書き換えても再描画は起きず、画面と値がずれます。同じ種類の不具合を、第3章の 3.5 で読みます）。
+- props は書き換えません。受け取った値から JSX を作るだけにします。子に届く配列やオブジェクトは、コピーではなく、親が渡したものそのものです（本編第4章）。書き換えると、親の配列やオブジェクトを書き換えることになります（何が起きるかは、第3章の 3.5 と問題 4）。
 
 > **DOM 版では**
 > 画面の部分ごとに、`renderList(entries, elements)` のような関数を作り、`render` から呼んでいました。React 版では、関数を自分では呼ばず、タグの形で書きます。
@@ -178,10 +178,16 @@ Check the render method of `EntryList`. See https://react.dev/link/warning-keys 
 
 条件で表示を変えるには、`{ }` の中に、三項演算子か `&&` を書きます。
 
-- `条件 ? A : B` は、条件が `true` なら A を、`false` なら B を表示します。
+- `条件 ? A : B` は、条件が `true` なら A を、`false` なら B を表示します（`EntryForm.tsx` の 86〜102 行目。種別が支出なら分類の欄、収入なら入金元の欄）。
 - `条件 && A` は、条件が `true` のときだけ A を表示します。
-- **`true`・`false`・`null`・`undefined` は、画面に何も表示されません。**
-- 数は、`0` も含めて、そのまま表示されます。
+
+`左 && 右` の値は、左が `false` として扱われる値（`false`・`0`・`""` など）なら、左そのものです。そうでなければ、右です。たとえば、`false && <p>A</p>` の値は `false`、`true && <p>A</p>` の値は `<p>A</p>` です。
+
+| `{ }` の中の式の値 | 画面 |
+| --- | --- |
+| タグ（JSX） | そのタグの要素が表示される |
+| 文字列、数 | その文字・数字が表示される |
+| `true`・`false`・`null`・`undefined` | 何も表示されない |
 
 `EntryList.tsx` の 18 行目は、明細が 0 件のときだけ `<p>` を表示します。0 件でないときは、式の値が `false` なので、何も表示されません。
 
@@ -194,8 +200,6 @@ DOM 版では、要素を HTML に置いておき、`hidden` のクラスを付�
 ```tsx
       {totalsByCategory(entries).length && <h3>分類ごとの支出</h3>}
 ```
-
-`A && B` の値は、A が `false` として扱われる値（`false`・`0`・`""` など）なら、A そのものです。そうでなければ、B です。
 
 1. 支出が 1 件以上あるとき、この行は何を表示しますか。
 2. 支出が 1 件もないとき、この行は何を表示しますか。
@@ -217,11 +221,11 @@ DOM 版では、要素を HTML に置いておき、`hidden` のクラスを付�
 
 ## 問題 4：props をたどる
 
-エディタの「参照へ移動」（名前の上で `Shift` + `F12`。実践編 第2章）を使うと、たどりやすくなります。`EntryItem.tsx` の 9 行目の `EntryItem` の上で使うと、`<EntryItem … />` と書いた場所が開きます。そこで `onRemove={…}` の右辺を読み、その名前の出どころを同じようにたどります。
-
 `EntryItem.tsx` の「削除」ボタンは、押されると `onRemove(entry.id)` を呼びます（18 行目）。
 
 「削除」を押すと、どのファイルの何という関数に、何が渡りますか。`EntryList` がすることも含めて、コードをたどって答えてください。
+
+- たどるには、エディタの「参照へ移動」（名前の上で `Shift` + `F12`。実践編）を使います。`EntryItem.tsx` の 9 行目の `EntryItem` の上で使うと、`<EntryItem … />` と書いた場所が開きます。そこで `onRemove={…}` の右辺を読み、その名前の出どころを同じようにたどります。
 
 <details>
 <summary>答えと解説</summary>
@@ -276,6 +280,11 @@ DOM 版では、要素を HTML に置いておき、`hidden` のクラスを付�
    git diff react/exercises/R02-components
    ```
    - **こうなれば OK**：差分に出るのは `format.ts` と `EntryItem.tsx` の 2 つだけ
+   - 読んだら、コミットします
+   ```sh
+   git add react/exercises/R02-components
+   git commit -m "React 編 第2章 改修: 大きな支出を目立たせる"
+   ```
 
 **テストで確かめるもの**
 
@@ -310,7 +319,7 @@ DOM 版では、要素を HTML に置いておき、`hidden` のクラスを付�
 | --- | --- |
 | テスト「収入なら金額にかかわらず false を返す」で `true !== false` | 種別を調べていません。支出のときだけ `true` にします |
 | テスト「10,000 円以上の支出なら true を返す」で `false !== true` | 10,000 円ちょうどを `false` にしています。`>` ではなく `>=` を使います |
-| 型チェックで `Cannot find name 'isLargeExpense'.` | `EntryItem.tsx` で `isLargeExpense` を `import` していません |
+| 型チェックで `Cannot find name 'isLargeExpense'.`。明細が 1 件以上あると画面が真っ白になり、Console とテストに `isLargeExpense is not defined` と出る | `EntryItem.tsx` で `isLargeExpense` を `import` していません |
 | 型チェックで `Type 'boolean' is not assignable to type 'string'.` | `className={isLargeExpense(entry)}` と、結果をそのまま渡しています。三項演算子で、クラスの名前の文字列にします |
 | 型チェックの 1 行目に `Type '"large" \| false' is not assignable to type 'string \| undefined'.` | `className={isLargeExpense(entry) && "large"}` と書いています。条件が `false` のとき、`className` に `false` が渡ります。三項演算子で、`"large"` か `undefined` にします |
 | `EntryList` のテストで `+ '<li class="">'` と `- '<li>'`（`App` のテストは `undefined !== 4`） | クラスを付けないときに、空の文字列 `""` を渡しています。`undefined` を渡します |
@@ -328,8 +337,8 @@ DOM 版では、要素を HTML に置いておき、`hidden` のクラスを付�
 ## チェックリスト
 
 - [ ] `<EntryList entries={…} onRemove={…} />` と書いたとき、`EntryList` の関数に何が渡るかを説明できる
-- [ ] `key` を付けなくても型エラーにならないのに、付ける必要がある理由を説明できる
-- [ ] `{配列.length && <タグ>}` と書くと、`0` が表示されることがある理由を説明できる
+- [ ] `key` について、props の型チェックと React の警告が、それぞれ何を調べるかを説明できる
+- [ ] `&&` を使った JSX で、式の値から、画面に出るものを判断できる
 
 ## 詳しく学ぶ
 

@@ -59,6 +59,6 @@
   <text class="txt sub" x="485" y="232" text-anchor="middle">（<tspan class="code small">&lt;select&gt;</tspan> なら <tspan class="code small">HTMLSelectElement</tspan>）</text>
 
   <!-- 説明 -->
-  <text class="txt" x="10" y="308">内側の型は、外側の型で使えるものをすべて使える。<tspan class="code">＋</tspan> は、その型から増えるもの（この章で使うものだけを書いた）。</text>
+  <text class="txt" x="10" y="308">内側の型は、外側の型で使えるものをすべて使える。<tspan class="code">＋</tspan> は、外側の枠に比べて増えるもの（この章で使うものだけを書いた）。</text>
   <text class="txt sub" x="10" y="330"><tspan class="code small">event.target</tspan> と <tspan class="code small">querySelector</tspan> の実際の型には、どれも <tspan class="code small">| null</tspan> が付く（例 <tspan class="code small">Element | null</tspan>）。</text>
 </svg>

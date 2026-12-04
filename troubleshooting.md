@@ -61,7 +61,7 @@ React の警告は、開発者ツールの「コンソール」に赤い字で�
 | 症状 | 対処 |
 | --- | --- |
 | シークレットウィンドウで開くアドレスが分からない | `npm run dev` を実行したターミナルの `Local:` の行のアドレスを開きます |
-| 改修 3（詳細版では第4章の改修）で付けた「（固定費）」の表示が消えた | 同じアドレスで完成版やほかの章の画面を開くと、明細が保存し直され、固定費の情報が消えます（開いたときにも保存する仕組みは React 編 第6章）。改修の画面（`npm run dev R04`）で、もう一度追加します |
+| 改修 3（詳細版では第4章の改修）で付けた「（固定費）」の表示が消えた | 同じアドレスで完成版やほかの章の画面を開くと、明細が保存し直され、固定費の情報が消えます（開いたときにも保存する仕組みは React 編 第6章）。付け直すときは、改修の画面（`npm run dev R04`）で、その支出を削除してから、固定費にチェックを入れて追加し直します |
 | Console の行の右端が、ファイル名ではなく `installHook.js` になる | React Developer Tools（ブラウザの拡張機能）を入れていると、そう表示されます。表示の中身は同じなので、そのまま読みます |
 | `console.log` の表示が 2 行ずつ出る | 開発中は、React がコンポーネントの関数を 2 回ずつ呼びます（React 編 第3章 3.2）。間違いではありません |
 | `Each child in a list should have a unique "key" prop.` | `map` で作った要素に `key` がありません。明細の `id` のように、変わらない値を `key={…}` で渡します（React 編 第2章 2.3） |
@@ -70,7 +70,7 @@ React の警告は、開発者ツールの「コンソール」に赤い字で�
 | `Cannot update a component (…) while rendering a different component (…)` | `onClick={f()}` のように、関数を呼んだ結果を渡しています。押したときに呼ぶには、`onClick={() => f()}` と書きます（React 編 第4章 4.2） |
 | イベントの型にカーソルを合わせると、`ChangeEvent<HTMLInputElement, HTMLInputElement>` のように `< >` の中が 2 つ並ぶ | 読むのは 1 つ目（`onChange` を書いた要素の型）です。型を書くときも、1 つ目だけを書きます（React 編 第4章 4.4） |
 | `npm run lint` で `rules-of-hooks` と出る | フック（`useState` など）を、`if` の中やイベントの処理の中で呼んでいます。コンポーネントの一番上で、毎回同じ順番で呼びます（React 編 第3章 3.6） |
-| `npm run lint` で `exhaustive-deps` と `missing dependency` が出る | エフェクトの中で使っている props や state が、依存配列にありません。後ろに出た名前を依存配列に書きます（React 編 第6章 6.2） |
+| `npm run lint` で `exhaustive-deps` と `missing dependency` が出る | エフェクトの中で使っている props や state が、依存配列にありません。後ろに出た名前を依存配列に書きます（React 編 第6章 6.2）。出た名前が `state` で、`setState` に渡すために読んでいるだけのときは、足さずに `setState((prev) => …)` の形にします（第6章の問題 4） |
 
 ## やり直し
 
