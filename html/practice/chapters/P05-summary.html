@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P05-summary">
   <header class="topbar">
@@ -232,7 +232,11 @@
 <li>失敗します。22 行目の検査で、<code>sampleEntries</code> の順番が変わってしまったことが見つかります（表示の <code>test at</code> の行に出るのは、テストが始まる 19 行目です）。</li>
 <li>日付の古い順になります。</li>
 </ol>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/summary.ts</code> で書き換えて、<code>npm test P05</code> を実行します。<code>sortByDate</code> の行を見ます。</p>
+<p><strong>確かめ方</strong>：改修用フォルダの <code>src/summary.ts</code> で、次の順で行います。どちらも <code>npm test P05</code> を実行し、<code>sortByDate</code> の行を見ます。</p>
+<ol>
+<li>2 のとおりに書き換えて試し、戻す</li>
+<li>3 のとおりに書き換えて試し、戻す（戻さないと、章末の改修の手順 1 でテストが失敗します）</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-5"><span class="question-kind">問題</span> <span class="question-number">5</span></h3>
@@ -246,6 +250,7 @@
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> balanceOf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">entries</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> totalOf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(entries, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"income"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> totalOf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(entries, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"expense"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p><code>配列.reduce(関数, 最初の値)</code> は、<code>sum</code> を最初の値から始め、要素 1 つごとに関数を呼びます。関数が返した値が、次の回の <code>sum</code> になります（本編第7章）。</p>
 <ol>
 <li><code>totalOf(sampleEntries, &quot;expense&quot;)</code> で、<code>reduce</code> に渡した関数は 3 回呼ばれます。それぞれの回の <code>sum</code> と、関数が返す値を書いてください。</li>
 <li><code>balanceOf([])</code> は、何を返しますか。エラーになりませんか。</li>
@@ -290,7 +295,7 @@
 <p><code>0</code> を返します。エラーになりません。</p>
 </li>
 </ol>
-<p><code>reduce</code> の 2 つ目の引数 <code>0</code> が、<code>sum</code> の最初の値です（本編第7章）。配列が空なら、関数は 1 回も呼ばれず、最初の値の <code>0</code> がそのまま返ります。<code>balanceOf([])</code> は <code>0 - 0</code> で <code>0</code> です。</p>
+<p>配列が空なら、関数は 1 回も呼ばれず、最初の値の <code>0</code> がそのまま返ります。<code>balanceOf([])</code> は <code>0 - 0</code> で <code>0</code> です。</p>
 <p><strong>確かめ方</strong>：<code>summary.test.ts</code> の「totalOf と balanceOf は合計と収支を返す」のテストに同じ値が書かれています。</p>
 </details></section>
 
@@ -418,7 +423,12 @@
 </ol>
 <p><code>b.total - a.total</code> も <code>a.total - b.total</code> も結果は数値です。型はどちらも正しいので、型チェックは通ります。<strong>型チェックが見るのは、値の種類が合っているかどうかまで</strong>です。並び順や計算の結果が正しいかどうかはテストで確かめます。</p>
 <p>小さい順に変えるのが目的なら、テストの名前と期待する値も一緒に直します。差分にテストの変更が入っていなければ、「意図せずに変わったのでは」と疑えます。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/summary.ts</code> で書き換えて、<code>npm test P05</code> を実行します。<code>totalsByCategory</code> の行を見ます。続けて <code>npm run dev P05</code> で起動し、「分類ごとの支出」の並び順を見ます。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>src/summary.ts</code> で書き換えて、<code>npm test P05</code> を実行する。<code>totalsByCategory</code> の行を見ます（2 の答え）</li>
+<li><code>npm run dev P05</code> で起動し、食費 1,000 円と交通費 500 円の支出を追加して、「分類ごとの支出」の並び順を見る（1 の答え）</li>
+<li>書き換えた式を <code>b.total - a.total</code> に戻す（戻さないと、章末の改修の手順 1 でテストが失敗します）</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-8"><span class="question-kind">問題</span> <span class="question-number">8</span></h3>
@@ -454,12 +464,16 @@
 </li>
 </ol>
 <p><code>balanceOf</code> は <code>totalOf(entries, &quot;income&quot;)</code> を呼びます。収入が 1 件もないので、<code>filter</code> の結果が空の配列になり、<code>reduce</code> がエラーを投げます。収入の側でエラーが投げられた時点で処理が止まるので、支出の側の <code>totalOf</code> は呼ばれません。収入が 1 件以上あっても、<code>sum</code> の最初の値が明細（<code>Entry</code>）になるので、合計は数値になりません。集計の関数では、空の配列を渡したときにどうなるかをテストします。テストの <code>balanceOf([])</code> の行がそれに当たります。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/summary.ts</code> で書き換えると、<code>return</code> と <code>sum + entry.amount</code> に赤い波線が出ます。2 は、<code>try.ts</code> に次の内容を書いて実行します。<code>node</code> は型チェックをしないので、型エラーがあっても実行できます。</p>
-<pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { balanceOf } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "./summary.ts"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>src/summary.ts</code> で <code>, 0</code> を消す。<code>return</code> と <code>sum + entry.amount</code> に赤い波線が出る（1 の答え）</li>
+<li>書き換えたまま、<code>try.ts</code> に次の内容を書いて実行する（2 の答え）。<code>node</code> は型チェックをしないので、型エラーがあっても実行できます<pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { balanceOf } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "./summary.ts"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { sampleEntries } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "./testdata.ts"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">balanceOf</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(sampleEntries.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">slice</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))); </span><span style="color:#6A737D;--shiki-dark:#6A737D">// 支出の 3 件だけ</span></span></code></pre>
-<p><code>TypeError: Reduce of empty array with no initial value</code> と表示され、その下に <code>at Array.reduce</code>・<code>at totalOf</code>・<code>at balanceOf</code> の行が並びます。</p>
+<code>TypeError: Reduce of empty array with no initial value</code> と表示され、その下に <code>at Array.reduce</code>・<code>at totalOf</code>・<code>at balanceOf</code> の行が並びます</li>
+<li><code>src/summary.ts</code> の書き換えた行を戻す（残すと、章末の改修でテストが失敗します）</li>
+</ol>
 </details></section>
 
 <h2 id="まとめ">まとめ</h2>
@@ -506,11 +520,12 @@
 </ul>
 </li>
 <li class="step" data-no="3">
-<p class="step-do">収入を 3 件、次の順に追加する</p>
+<p class="step-do">収入を 4 件、次の順に追加する</p>
 <ul class="step-notes">
-<li class="step-note">日付は、どれも月の選択欄にまだない同じ月（2027 年 3 月など）にします</li>
+<li class="step-note">最初の 3 件の日付は、どれも月の選択欄にまだない同じ月（2027 年 3 月など）にします</li>
 <li class="step-note">副業 30,000 円、給料 200,000 円、給料 180,000 円の順です</li>
-<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>追加した 3 件が一覧に表示される</span></li>
+<li class="step-note">4 件目は、同じく月の選択欄にまだない別の月（2027 年 4 月など）の日付で、給料 100,000 円にします</li>
+<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>追加した 4 件が一覧に表示される</span></li>
 </ul>
 </li>
 <li class="step" data-no="4">
@@ -525,8 +540,8 @@
 <li class="step" data-no="5">
 <p class="step-do">画面で次を 1 つずつ試す</p>
 <ul class="step-notes">
-<li class="task"><input type="checkbox"> 月を手順 3 の月にすると、「入金元ごとの収入」の下に <code>給料: 380,000円</code>、<code>副業: 30,000円</code> の順に表示される</li>
-<li class="task"><input type="checkbox"> 月をほかの月にすると、その月の収入だけの合計に変わる</li>
+<li class="task"><input type="checkbox"> 月を最初の 3 件の月にすると、「入金元ごとの収入」の下に <code>給料: 380,000円</code>、<code>副業: 30,000円</code> の順に表示される</li>
+<li class="task"><input type="checkbox"> 月を 4 件目の月にすると、<code>給料: 100,000円</code> だけになる</li>
 <li class="task"><input type="checkbox"> 種別を「支出」にすると、「入金元ごとの収入」の下に何も表示されない</li>
 </ul>
 </li>

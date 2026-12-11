@@ -9,9 +9,11 @@
 
 ## 1.1 実践編の進め方
 
-**この章からは、実践編の詳細版です。** 標準の道は 1 ページの [実践編](P00-digest.md) で、詳細版は、その要点を詳しく読みたい人が読みます。そこで済ませた改修（第2・6・7章）は、飛ばして構いません。実践編では、家計簿のアプリのコードを読みます。本編と違い、**コードが教材の本体**です。本文は、どこをどの順で読み、何を考えるかの案内です。
+**この章からは、実践編の詳細版です。** 標準の道は 1 ページの [実践編](P00-digest.md) で、詳細版は、その要点を詳しく読みたい人が読みます。そこで済ませた改修（第2・6・7章）は、飛ばして構いません。
 
-コマンドでは、実践編の章を `P01`〜`P07` という章ID で表します。第1章のコマンドは `npm run dev P01`・`npm test P01`・`npm run check P01` です。実践編で実行する npm のコマンドは、`npm run dev`・`npm test`・`npm run typecheck`・`npm run check` の 4 つです（役割は 1.3 のコラム）。`package.json` のほかのコマンドは、実践編では実行しません。
+実践編では、家計簿のアプリのコードを読みます。本編と違い、**コードが教材の本体**です。本文は、どこをどの順で読み、何を考えるかの案内です。
+
+コマンドは、`npm run dev`（画面を起動）・`npm test`（テスト）・`npm run typecheck`（型チェック）・`npm run check`（テストと型チェック）の 4 つです。後ろに、完成版なら `app`、改修用フォルダなら章ID（`P01`〜`P07`）を付けます（`npm run dev app`、`npm test P01`）。`package.json` のほかのコマンドは、実践編では実行しません。
 
 ### 1 章の流れ
 
@@ -43,7 +45,10 @@
 | `practice/solutions/P01-overview/` | 改修の解答例。`npm run dev P01 answer` のように `answer` を付けると、解答例を当てはめた版を起動して見比べられます |
 
 - 完成版（`practice/app/`）は書き換えません。本文が行番号で場所を示すためです。
-- 試しに書き換えるときは、改修用フォルダを使います。試した後は `git restore ファイルのパス` で元に戻します。そのファイルで改修を始めているときは、`git restore` を使わずに、試した行だけを手で戻します（`git restore` は、まだ `git add` していない変更を、改修の分も含めて全部消します）。「確かめ方」には、この手順を書いていません。
+- 試しに書き換えるときは、改修用フォルダを使います。
+- 動きを見るために試しに書き換えたファイルは、見終えたら元に戻します（「確かめ方」に戻す手順がなくても、戻します）。戻し方は、そのファイルの改修を始めているかで決まります。
+  - まだ始めていないファイル：`git restore ファイルのパス` で戻します。
+  - 改修の途中のファイル：試した行だけを手で戻します。`git restore` は、そのファイルのまだ `git add` していない変更を、改修の分も含めて全部消します。
 - 明細のデータは、画面のアドレスごとに保存されます。同じアドレスなら、完成版・改修用フォルダ・解答例のどの版で追加・削除した明細も、ほかの版を開き直すと画面に出ます。2 つの版を同時に起動すると、後の版のアドレスは `5174` などに変わり、データは別になります。
 - 問題の番号は章ごとに 1 からです。実践編の本文では、実践編の章を「第3章」、本編の章を「本編第10章」と呼びます。
 
@@ -96,7 +101,7 @@ npm run dev app
 <summary>答えと解説</summary>
 
 1. ブラウザの中（localStorage）です。サーバーには送っていません。本編第11章で使った仕組みと同じです。
-2. `kakeibo:entries` です。「Application」タブの左の木で「Local storage」の下の `http://localhost:5173` を選ぶと、右の表に出ます。`kakeibo:` は、同じサイトのほかの保存と名前がぶつからないように付けた前置きです。明細は JSON の文字列として保存されています。別のブラウザやシークレットウィンドウで開くと明細が空になることでも、ブラウザの中にあると分かります。
+2. `kakeibo:entries` です。「Application」タブの左の木で「Local storage」の下の `http://localhost:5173`（画面を開いているアドレス）を選ぶと、右の表に出ます。`kakeibo:` は、同じサイトのほかの保存と名前がぶつからないように付けた前置きです。明細は JSON の文字列として保存されています。別のブラウザやシークレットウィンドウで開くと明細が空になることでも、ブラウザの中にあると分かります。
 
 ![Chrome の開発者ツールで、Application のタブを選び、左の木の Local storage の下の http://localhost:5173 を選んだところ。右の Key と Value の表に、kakeibo:entries の行があり、Value に明細の JSON の文字列が入っている。](images/P01-local-storage.svg "図1-2 開発者ツールで localStorage を見る場所")
 
@@ -165,6 +170,20 @@ practice/app/
 <!-- app-map: stage=2 -->
 
 </details>
+
+`practice/app/src/` の主なファイルの役割は、次のとおりです（`.test.ts` で終わるファイルはテスト）。後の章で迷ったら、この表に戻ってください。
+
+| ファイル | 役割 |
+| --- | --- |
+| `main.ts` | 入口。状態を持ち、イベントの処理を登録する |
+| `state.ts` | 今の状態から、新しい状態を作る関数（`addEntry`・`removeEntry`・`setFilter` など） |
+| `render.ts` | 状態から画面を作り直す |
+| `types.ts` | 型の定義 |
+| `validate.ts` | フォームの入力を検証して、明細を作る |
+| `storage.ts` | 明細を localStorage（ブラウザの保存場所）に保存し、読み込む |
+| `categories.ts` | 分類の一覧を `public/categories.json` から取ってきて、検査する |
+| `summary.ts` | 絞り込み・並べ替え・集計 |
+| `format.ts` | 金額や分類を、表示用の文字にする |
 
 ### 問題 3
 
@@ -296,7 +315,13 @@ export function createInitialState(entries: Entry[]): AppState {
 
 `let` で宣言されているのは、後で別の状態に入れ替えるためです（問題 9）。
 
-**確かめ方**：1 は、改修用フォルダの `index.html`（`practice/exercises/P01-overview/index.html`）で `id="entry-list"` を `id="entry-list2"` に変え、`npm run dev P01` で起動してコンソールを見ます。2 は、改修用フォルダの `src/main.ts` の 18 行目の後に `console.log(state);` を入れます。`npm run dev P01` で起動して、開発者ツールのコンソールを見ます。1.2 で追加した明細が残っていれば、`entries` にその明細が入っています。
+**確かめ方**：次の順で行います。
+
+1. 改修用フォルダの `index.html`（`practice/exercises/P01-overview/index.html`）で `id="entry-list"` を `id="entry-list2"` に変え、`npm run dev P01` で起動してコンソールを見る（1 の答え）
+   - 同じエラーは、起動したターミナルにも `[Unhandled error]` の形で出ます
+2. `id` を `entry-list` に戻す。分類の選択肢が表示されたら、戻せています
+3. 改修用フォルダの `src/main.ts` の 18 行目の後に `console.log(state);` を入れ、コンソールを見る（2 の答え）。1.2 で追加した明細が残っていれば、`entries` にその明細が入っています
+4. 手順 3 で入れた `console.log(state);` を消す
 
 </details>
 
@@ -391,7 +416,11 @@ export function render(state: AppState, elements: Elements): void {
 
 `render` は、状態を受け取って画面を作ります。状態は書き換えません。
 
-**確かめ方**：改修用フォルダの `render.ts` で、`renderList(visibleEntries, elements)` を `renderList(state.entries, elements)` に変え、`npm run dev P01` で起動します。月の違う明細が 2 件以上ある状態で、月を 1 つ選びます。集計はその月の分に変わり、一覧は全部の明細のままです。
+**確かめ方**：次の順で行います。
+
+1. 改修用フォルダの `render.ts` で、`renderList(visibleEntries, elements)` を `renderList(state.entries, elements)` に変え、`npm run dev P01` で起動する
+2. 月の違う明細が 2 件以上ある状態で、月を 1 つ選ぶ。集計はその月の分に変わり、一覧は全部の明細のままです（2 の答え）
+3. 引数を `visibleEntries` に戻す（戻さないと、章末の改修で、絞り込んでも件数が変わりません）
 
 </details>
 
@@ -425,7 +454,11 @@ function renderList(entries: Entry[], elements: Elements): void {
 
 その次の行は、明細が 1 件以上あるときに、「明細はまだありません。」の文を隠しています（`classList.toggle` は問題 6）。
 
-**確かめ方**：書き換える前に、今の画面で明細をすべて削除しておきます。それから改修用フォルダの `render.ts` で書き換えて、`npm run dev P01` で起動し、種別を変えずに支出を 2 件続けて追加します。
+**確かめ方**：次の順で行います。
+
+1. 今の画面で、明細をすべて削除する（残っていると、書き換えた後にページが読み込み直されたとき、行が増えて予測と合いません）
+2. 改修用フォルダの `render.ts` で書き換えて、`npm run dev P01` で起動し、種別を変えずに支出を 2 件続けて追加する
+3. `render.ts` の書き換えた行を戻す
 
 </details>
 
@@ -486,7 +519,11 @@ export function setFilter(state: AppState, changes: Partial<Filter>): AppState {
 
 どちらの場合も、**状態は変わっているのに画面が古いまま**です。状態を変えることと、画面を作り直すことは、別の作業です。`update` にまとめておけば、作り直し忘れが起きません。
 
-**確かめ方**：1 は、改修用フォルダの `main.ts` で、`saveEntries(next.entries);` の上に `console.log("保存します");` を入れます。明細を追加したときと、絞り込みを変えたときで、コンソールの表示を比べます。2 は、同じファイルの `update` の中の `render(state, elements);` の行を消して、画面を見ます。`render` の行を消したままだと、章末の改修で画面が更新されません。
+**確かめ方**：次の順で行います。
+
+1. 改修用フォルダの `main.ts` で、`saveEntries(next.entries);` の上に `console.log("保存します");` を入れる。明細を追加したときと、絞り込みを変えたときで、コンソールの表示を比べる（1 の答え）
+2. 同じファイルの `update` の中の `render(state, elements);` の行を消して、画面を見る（2 の答え）
+3. 消した `render` の行を戻し、手順 1 で入れた `console.log` も消す（`render` を消したままだと、章末の改修で画面が更新されません）
 
 </details>
 
@@ -551,11 +588,11 @@ form.addEventListener("submit", (event) => {
 
 その後は、操作のたびに「`update` で状態を新しくする → `render` で画面を作り直す」を繰り返す。
 
-![上の段は起動の流れで、1 回だけ通る。index.html の script から main.ts が実行され、getElements で要素を取得し、loadEntries で localStorage から明細を読み、createInitialState で最初の状態を作る。イベントの処理を登録してから、render で最初の画面を作る（分類は読み込み中）。loadCategories が分類を読み込み終わると、setCategories で新しい状態を作って update を呼ぶ。下の段は操作のたびに繰り返す流れ。update が状態を入れ替え、render が画面を作り直す。画面で操作すると、登録したイベントの処理が state.ts の関数で新しい状態を作り、また update を呼ぶ。update は、明細が変わったときだけ saveEntries で localStorage に保存する。](images/P01-app-flow.svg "図1-3 起動の流れと、操作のたびに繰り返す流れ")
-
-後の章で読むファイルも、この図のどこかに当たります。迷ったら、この図に戻ってください。
-
 </details>
+
+後の章で読むファイルも、次の図のどこかに当たります。迷ったら、この図に戻ってください。
+
+![上の段は起動の流れで、1 回だけ通る。index.html の script から main.ts が実行され、getElements で要素を取得し、loadEntries で localStorage から明細を読み、createInitialState で最初の状態を作る。イベントの処理を登録してから、render で最初の画面を作る（分類は読み込み中）。loadCategories が分類を読み込み終わると、setCategories で新しい状態を作って update を呼ぶ。下の段は操作のたびに繰り返す流れ。update が状態を入れ替え、render が画面を作り直す。画面で操作すると、登録したイベントの処理が state.ts の関数で新しい状態を作り、また update を呼ぶ。update は、明細が変わったときだけ saveEntries で localStorage に保存する。](images/P01-app-flow.svg "図1-3 起動の流れと、操作のたびに繰り返す流れ")
 
 ---
 

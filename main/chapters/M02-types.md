@@ -232,6 +232,16 @@ console.log(Number(""));      // → 0
 
 ---
 
+## 2.7 よく出る型エラーの言い回し
+
+**型エラーの説明は、決まった言い回しで書かれます。** 次の 3 つを覚えておくと、この後の問題 3 や後の章の型エラーも読めます。`X` と `Y` の所に、実際の型の名前が入ります。
+
+| メッセージ | 意味 |
+| --- | --- |
+| `Variable 'x' is used before being assigned.` | 変数 x に値を入れる前に使っている |
+| `Argument of type 'X' is not assignable to parameter of type 'Y'.` | X 型の値を、Y 型の引数に渡せない |
+| `Type 'X' is not assignable to type 'Y'.` | X 型の値を、Y 型の変数などに入れられない |
+
 ## 問題 3：型エラーを読む
 
 `main/exercises/M02-types/problem-03.ts` には、次のコードが書かれています。
@@ -266,14 +276,6 @@ console.log(total);
 
 <details>
 <summary>言い換えの例と修正例</summary>
-
-よく出る型エラーの言い回しです。
-
-| メッセージ | 意味 |
-| --- | --- |
-| `Variable 'x' is used before being assigned.` | 変数 x に値を入れる前に使っている |
-| `Argument of type 'X' is not assignable to parameter of type 'Y'.` | X 型の値を、Y 型の引数に渡せない |
-| `Type 'X' is not assignable to type 'Y'.` | X 型の値を、Y 型の変数などに入れられない |
 
 - **エラー 1（TS2322）**：「`message` は最初に文字列を入れたので `string` 型と推論された。そこに数値は入れられない」
 - **エラー 2（TS2345）**：「`square` の引数は `number` 型なのに、文字列 `"3"` を渡している」

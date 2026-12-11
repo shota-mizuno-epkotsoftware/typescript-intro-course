@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="main/chapters/M08-modules">
   <header class="topbar">
@@ -218,7 +218,7 @@ PHP の <code>require</code> は、ファイルの中身をその場で読み込
 </details></section>
 
 <h2 id="83--に型を渡すジェネリクス">8.3 <code>&lt;&gt;</code> に型を渡す（ジェネリクス）</h2>
-<p><code>Array&lt;string&gt;</code> は「文字列の配列」で、<code>string[]</code> と同じ意味です。<code>&lt;&gt;</code> の中に型を渡す仕組みを<strong>ジェネリクス</strong>と呼びます。この教材では自分では定義せず、読むだけにします。</p>
+<p><code>Array&lt;string&gt;</code> は「文字列の配列」で、<code>string[]</code> と同じ意味です。<code>&lt;&gt;</code> の中に型を渡す仕組みを<strong>ジェネリクス</strong>と呼びます。<code>&lt;&gt;</code> の中に渡す型を<strong>型引数</strong>と呼びます。この教材では自分では定義せず、読むだけにします。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> names</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Array</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF">string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">> </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"ノート"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"ペン"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]; </span><span style="color:#6A737D;--shiki-dark:#6A737D">// string[] と同じ</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> scores</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Record</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF">string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">number</span><span style="color:#24292E;--shiki-dark:#E1E4E8">> </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { math: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">80</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }; </span><span style="color:#6A737D;--shiki-dark:#6A737D">// キーが string、値が number</span></span>
 <span class="line"></span>
@@ -371,7 +371,7 @@ PHP の <code>require</code> は、ファイルの中身をその場で読み込
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(draft.name);  </span><span class="result-comment" style="color:#6A737D;--shiki-dark:#6A737D">// → ノート</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(draft.price); </span><span class="result-comment" style="color:#6A737D;--shiki-dark:#6A737D">// → undefined</span></span></code></pre>
 <p><code>Partial&lt;Item&gt;</code> の <code>price</code> は省略できるので、型は <code>number | undefined</code> です。</p>
-<p>「一部だけを変更する」関数の引数に、<code>Partial</code> がよく使われます。スプレッド構文（第4章 4.3）を 2 つ並べると、同じプロパティは後ろに書いたほうが残ります。</p>
+<p>「一部だけを変更する」関数の引数に、<code>Partial</code> がよく使われます。スプレッド構文（第4章 4.3）を 2 つ並べると、同じプロパティは後ろに書いたほうが残ります。そのため、<code>Partial</code> の値で上書きするときは、すべてのプロパティがそろった値を先に書き、<code>Partial</code> の値を後ろに置きます。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">type</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Profile</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#E36209;--shiki-dark:#FFAB70">name</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">age</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> updateProfile</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -434,7 +434,7 @@ PHP の <code>require</code> は、ファイルの中身をその場で読み込
 <ul>
 <li><strong>エラー 1（TS1361）</strong>：「<code>formatPrice</code> を <code>import type</code> で読み込んだので、実行時には消える。関数として呼べない」</li>
 <li><strong>エラー 2（TS2345）</strong>：「<code>Map</code> の <code>get</code> の戻り値は <code>number | undefined</code>。<code>number</code> しか受け取らない <code>formatPrice</code> には渡せない」</li>
-<li><strong>エラー 3（TS2322）</strong>：「<code>Partial&lt;Item&gt;</code> の <code>name</code> は <code>string | undefined</code>。<code>name</code> が必ず <code>string</code> の <code>Item</code> には入れられない」</li>
+<li><strong>エラー 3（TS2322）</strong>：「<code>Partial&lt;Item&gt;</code> の <code>name</code> は <code>string | undefined</code>。<code>name</code> が必ず <code>string</code> の <code>Item</code> には入れられない」。<code>price</code> も同じ理由で合いませんが、表示されるのは最初に見つかった <code>name</code> だけです。</li>
 </ul>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> type</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { Item } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "./shop.ts"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { formatPrice } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "./shop.ts"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>

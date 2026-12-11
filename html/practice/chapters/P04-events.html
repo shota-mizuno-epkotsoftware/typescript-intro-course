@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P04-events">
   <header class="topbar">
@@ -255,7 +255,12 @@
 </li>
 </ol>
 <p><strong>確かめ方</strong>：1 は、<code>state.test.ts</code> の「removeEntry は、絞り込み中の月の明細がなくなったら、月の絞り込みを外す」のテストが検査しています。画面では、月の選択欄にまだない月（たとえば 2025 年 10 月）の明細を 1 件追加し、その月を選んでから、その明細を削除します。月の選択欄が「すべて」に戻ります。</p>
-<p>2 は、その月の明細を足し直してから、改修用フォルダの <code>src/state.ts</code> の 25 行目を消し、同じ操作を試します。</p>
+<p>2 は、次の順で行います。</p>
+<ol>
+<li>その月の明細を足し直す</li>
+<li>改修用フォルダの <code>src/state.ts</code> の 25 行目を消し、同じ操作を試す</li>
+<li>消した 25 行目を戻す（戻さないと、章末の改修の手順 1 でテストが失敗します）</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-4"><span class="question-kind">問題</span> <span class="question-number">4</span></h3>
@@ -289,7 +294,7 @@
 <li><code>renderFilter</code> は、<code>render</code> のたびに、選択欄の値を状態の <code>filter</code> に合わせ直します。選択欄の表示も、状態から作っています。</li>
 </ul>
 <p><code>setFilter</code> に変えたい項目だけを渡せるのは、2 つ目の引数の型が <code>Partial&lt;Filter&gt;</code>（<code>Filter</code> の項目の一部だけを持つ型。第1章の問題 9）だからです。種別の処理にだけ <code>if</code> があるのは、<code>string</code> を <code>&quot;all&quot; | EntryKind</code> に絞るためです（第2章の問題 8）。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/main.ts</code> の <code>update</code> の先頭に <code>console.log(next.filter);</code> を入れ、画面で同じ順に選びます。</p>
+<p><strong>確かめ方</strong>：改修用フォルダの <code>src/main.ts</code> の <code>update</code> の先頭に <code>console.log(next.filter);</code> を入れます。2026 年 11 月の日付の支出を 1 件用意してから、「集計」の種別を「支出」、月を「2026年11月」の順に選びます。</p>
 </details></section>
 
 <h2 id="43-条件で見た目を変える">4.3 条件で見た目を変える</h2>
@@ -331,7 +336,7 @@
 </li>
 </ol>
 <p>TypeScript のコードは、色を直接決めていません。条件に合わせてクラスの名前を付け替えるだけで、色は CSS が決めています。見た目を直すときは、「クラスを付けているコード」と「そのクラスの CSS」の両方を見ます。</p>
-<p><strong>確かめ方</strong>：画面で、まだ明細のない月に収入 1,000 円と支出 1,500 円を追加し、その月で絞り込みます。収支の金額の上で右クリックして「検証」を選びます。Elements のタブで <code>&lt;dd id=&quot;balance&quot; class=&quot;negative&quot;&gt;</code> が見え、右の Styles に <code>.negative</code> の <code>color</code> が表示されます。明細を足して収支をプラスにすると、クラスが <code>positive</code> に変わります。</p>
+<p><strong>確かめ方</strong>：画面で、「集計」の種別を「すべて」にします。まだ明細のない月に収入 1,000 円と支出 1,500 円を追加し、その月で絞り込みます。収支の金額の上で右クリックして「検証」を選びます。Elements のタブで <code>&lt;dd id=&quot;balance&quot; class=&quot;negative&quot;&gt;</code> が見え、右の Styles に <code>.negative</code> の <code>color</code> が表示されます。明細を足して収支をプラスにすると、クラスが <code>positive</code> に変わります。</p>
 </details></section>
 
 <section class="question"><h3 id="問題-6"><span class="question-kind">問題</span> <span class="question-number">6</span></h3>
@@ -357,7 +362,7 @@
 <p><code>textContent</code> は、渡した文字列を、ただの文字として入れます。<code>innerHTML</code> は、HTML として解釈して入れます。</p>
 <p>保存されたデータやサーバーから来たデータに、ほかの人の入力が混ざっていれば、その人の書いたプログラムが自分の画面で動きます。</p>
 <p>このアプリでは、画面に文字を入れるときは、どこでも <code>textContent</code> を使っています（本編第10章）。</p>
-<p><strong>確かめ方</strong>：画面で、メモに <code>&lt;b&gt;太字&lt;/b&gt;</code> と入れて追加します。</p>
+<p><strong>確かめ方</strong>：画面で、「集計」の月を「すべて」に戻してから、メモに <code>&lt;b&gt;太字&lt;/b&gt;</code> と入れて追加します。</p>
 </details></section>
 
 <h2 id="44-実行時のエラーを読む">4.4 実行時のエラーを読む</h2>
@@ -368,7 +373,12 @@
 <span class="line"><span>    at findElement (elements.ts:26:11)</span></span>
 <span class="line"><span>    at getElements (elements.ts:68:14)</span></span>
 <span class="line"><span>    at main.ts:17:18</span></span></code></pre>
-<p>これを<strong>スタックトレース</strong>と呼びます。エラーが起きた場所と、そこに来るまでに、どの関数から呼ばれたかを示しています。</p>
+<p>これを<strong>スタックトレース</strong>と呼びます。エラーが起きた場所と、そこに来るまでに、どの関数から呼ばれたかを示しています。読み方は次のとおりです。</p>
+<ul>
+<li>1 行目は、エラーのメッセージです。</li>
+<li><code>at</code> の行は、<strong>一番上がエラーを投げた場所で、下に行くほど呼び出しの元</strong>です。<code>at</code> の行だけを数えると、2 つ目は 1 つ目を呼び出した場所、3 つ目は 2 つ目を呼び出した場所です。</li>
+<li><code>main.ts:17:18</code> は、「<code>main.ts</code> の 17 行目の 18 文字目」です。</li>
+</ul>
 <ol>
 <li>エラー（例外）を投げたのは、どのファイルの、何行目ですか。</li>
 <li>その関数は、どこから呼ばれましたか。下の 2 行を、ファイルを開いて確かめてください。</li>
@@ -392,12 +402,12 @@
 <p>型チェックは、HTML の中身を知りません。<code>findElement(&quot;#balance&quot;)</code> に渡した文字列が HTML にある <code>id</code> と合っているかは、実行して初めて分かります。そこで <code>findElement</code> は、要素が見つからなければ、どの要素かが分かるメッセージを付けてすぐにエラーを投げています。<code>null</code> のまま先に進むと、後で別の場所でエラーになり、原因を探しにくくなります。</p>
 </li>
 </ol>
-<p>スタックトレースは、<strong>一番上の行がエラーを投げた場所で、下に行くほど呼び出しの元</strong>です。2 行目は 1 行目を呼び出した場所、3 行目は 2 行目を呼び出した場所です。<code>elements.ts:26:11</code> は、「<code>elements.ts</code> の 26 行目の 11 文字目」です。</p>
 <p><strong>確かめ方</strong>：次の順で行います。</p>
 <ol>
 <li>改修用フォルダの <code>index.html</code> で <code>id=&quot;balance&quot;</code> を <code>id=&quot;balanse&quot;</code> に変える</li>
 <li><code>npm run dev P04</code> で開き、コンソールを見る。スタックトレースの中のファイルの名前をクリックすると、その行が開きます（表示の細かな形は、ブラウザによって少し違います）</li>
 <li>画面を <code>Ctrl</code> + <code>C</code> で止め、<code>index.html</code> は変えたまま <code>npm run typecheck P04</code> を実行する。「型チェック: OK」と表示されます</li>
+<li><code>balanse</code> を <code>balance</code> に戻す。戻さないと、次の問題で画面が動きません</li>
 </ol>
 </details></section>
 
@@ -432,6 +442,7 @@
 <li>改修用フォルダの <code>src/main.ts</code> に <code>debugger;</code> を書いて、保存する。ページが読み込み直されます。分類の読み込みが終わると <code>update</code> が呼ばれ、そこで 1 回止まります</li>
 <li><code>▶</code> のボタンで、続きを実行する</li>
 <li>「削除」を押す。止まったら、<code>state.entries</code> と <code>next.entries</code> の件数を見る</li>
+<li><code>▶</code> で続きを実行し、足した <code>debugger;</code> を消す（残すと、開発者ツールを開いている間、操作のたびに止まります）</li>
 </ol>
 </details></section>
 

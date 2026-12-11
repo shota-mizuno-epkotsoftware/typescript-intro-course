@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R04-form">
   <header class="topbar">
@@ -49,9 +49,11 @@
 <details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#41-読む範囲">4.1 読む範囲</a></li><li><a href="#42-イベントには関数を渡す">4.2 イベントには、関数を渡す</a></li><li><a href="#問題-1型エラーを読む">問題 1：型エラーを読む</a></li><li><a href="#問題-2onchange-を消した入力欄">問題 2：onChange を消した入力欄</a></li><li><a href="#43-入力欄の値はstate-が持つ">4.3 入力欄の値は、state が持つ</a></li><li><a href="#44-イベントの型">4.4 イベントの型</a></li><li><a href="#問題-3金額を数で持つ">問題 3：金額を数で持つ</a></li><li><a href="#45-追加を押してから明細ができるまで">4.5 「追加」を押してから、明細ができるまで</a></li><li><a href="#問題-4dom-版の送信と並べる">問題 4：DOM 版の送信と並べる</a></li><li><a href="#改修フォームに固定費のチェック欄を足す">改修：フォームに「固定費」のチェック欄を足す</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="41-読む範囲">4.1 読む範囲</h2>
 <p>完成版の <code>react/app/src/components/EntryItem.tsx</code> の「削除」ボタン、<code>EntryForm.tsx</code> の全体（DOM 版の <code>index.html</code> のフォームと <code>main.ts</code> の <code>submit</code>）、<code>validate.ts</code> の <code>parseEntryForm</code> を読みます。</p>
-<p>この章の行番号と型エラーの表示は、固定費の改修の前のものです。1 ページ版で固定費の改修を済ませた人は、問題 2〜4 で、金額の欄の <code>onChange</code> や <code>setDate(&quot;&quot;);</code> など、本文に載せたコードを目印に場所を探します。</p>
+<blockquote class="note">
+<p><strong>1 ページ版で改修 3 を済ませた人</strong>：章末の改修は飛ばします。問題 2 は、1 ページ版の問題 3 と同じなので、飛ばしてかまいません。本文の行番号と型エラーの表示は、改修の前のものです。問題 2〜4 では、金額の欄の <code>onChange</code> や <code>setDate(&quot;&quot;);</code> など、本文に載せたコードを目印に場所を探します。問題 4 の 2 は、改修の後では、5 つの state に加えて <code>fixed</code> も <code>false</code> に戻しています。</p>
+</blockquote>
 <h2 id="42-イベントには関数を渡す">4.2 イベントには、関数を渡す</h2>
-<p>JSX では、<code>onClick</code> や <code>onSubmit</code> に、<strong>呼んだ結果ではなく関数そのもの</strong>を渡します。React は、イベントが起きたときにその関数を呼びます。</p>
+<p>JSX では、<code>onClick</code> や <code>onSubmit</code> に、<strong>呼んだ結果ではなく関数そのもの</strong>を渡します。React は、イベントが起きたときにその関数を呼びます。この関数を<strong>イベントハンドラ</strong>と呼びます（この講座では「イベントの処理」とも書きます）。</p>
 <p>DOM 版では、「削除」ボタンに <code>data-id</code> を付け、一覧の全体に <code>click</code> の処理を 1 つ登録していました。</p>
 <p><code>practice/app/src/main.ts</code>（81〜89行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 80"><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">elements.entryList.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"click"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, (</span><span style="color:#E36209;--shiki-dark:#FFAB70">event</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -95,6 +97,11 @@
 <li><strong><code>onRemove(entry.id)</code></strong>。<code>onRemove</code> を呼んだ結果です。<code>onRemove</code> は何も返さないので、型は <code>void</code> です。<code>onClick</code> に渡せるのは関数（か <code>undefined</code>）なので、型が合いません。</li>
 <li><strong><code>EntryItem</code> が呼ばれたとき</strong>。<code>{ }</code> の中の式は、JSX を作るときに計算されます。ボタンを押す前に、表示しただけで、全部の明細の <code>onRemove</code> が呼ばれます。画面を開くと、明細が全部消え、保存からも消えます。そのため、この問題では画面を止めました。</li>
 </ol>
+<p><strong>答えを読んだら、画面を起動する前に、次の順で戻します。</strong></p>
+<ol>
+<li>18 行目を、元の <code>onClick={() =&gt; onRemove(entry.id)}</code> に戻す</li>
+<li><code>npm run typecheck R04</code> を実行する。18 行目の型エラーが消えたら、戻せています</li>
+</ol>
 </details></section>
 
 <section class="question"><h2 id="問題-2onchange-を消した入力欄"><span class="question-kind">問題</span> <span class="question-number">2</span><span class="question-title"><code>onChange</code> を消した入力欄</span></h2>
@@ -111,7 +118,7 @@
 <span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            onChange</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{(</span><span style="color:#E36209;--shiki-dark:#FFAB70">event</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> setAmount</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(event.target.value)}</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          /></span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">label</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
-<p>問題 1 で書き換えた <code>EntryItem.tsx</code> の 18 行目を元の <code>onClick={() =&gt; onRemove(entry.id)}</code> に戻し、改修用フォルダの <code>EntryForm.tsx</code> から 83 行目（<code>onChange</code> の行）を消します。</p>
+<p>改修用フォルダの <code>EntryForm.tsx</code> から 83 行目（<code>onChange</code> の行）を消します（問題 1 で書き換えた <code>EntryItem.tsx</code> の 18 行目は、戻してあることを確かめます）。</p>
 <ol>
 <li>画面で、金額の欄に <code>500</code> と打つと、欄には何が表示されますか。</li>
 <li>日付を入れ、金額の欄に <code>500</code> と打ってから「追加」を押すと、明細は追加されますか。</li>
@@ -124,7 +131,7 @@
 <li><strong>追加されません。</strong> 「金額は 1 以上の整数で入力してください」と表示されます。<code>amount</code> が <code>&quot;&quot;</code> のままなので、<code>parseEntryForm</code> には空の文字列が渡ります。</li>
 </ol>
 <p><code>value={amount}</code> は、最初の値ではありません。「この欄には、いつも <code>amount</code> の値を表示してください」という注文です。<code>value</code> を書いた入力欄では、React は打つたびに欄の文字を <code>value</code> と比べ、違えば <code>value</code> に戻します。第1章の 1.5 の働き（前の JSX との違いだけを画面に反映する）とは別の働きです。<code>amount</code> は <code>&quot;&quot;</code> のまま変わらないので、打った文字は消えて <code>&quot;&quot;</code> に戻ります。</p>
-<p>Console には、赤い字で次の表示が出ています。<code>without an onChange handler</code> は「<code>onChange</code> がない」、<code>read-only field</code> は「書き換えられない欄」という意味です。<code>defaultValue</code> は、最初の値だけを決める書き方です（この講座では使いません）。</p>
+<p>Console には、赤い字で次の警告が出ています。<code>without an onChange handler</code> は「<code>onChange</code> がない」、<code>read-only field</code> は「書き換えられない欄」という意味です。<code>defaultValue</code> は、最初の値だけを決める書き方です（この講座では使いません）。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span>You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.</span></span></code></pre>
 <blockquote class="note">
 <p><strong>HTML では</strong>
@@ -140,6 +147,63 @@
 <li>その値で、state を更新します（<code>setAmount</code>）。</li>
 <li><code>EntryForm</code> がもう一度呼ばれ（第3章）、新しい <code>amount</code> が <code>value</code> に入り、欄に表示されます。</li>
 </ol>
+<figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-labelledby="fig1-t fig1-d">
+  <title id="fig1-t">打った文字は、state を通って欄に表示される</title>
+  <desc id="fig1-d">左に画面の金額の欄、右に EntryForm の state の amount。上の矢印は左から右へ。① 文字を打つと、onChange に渡した関数が呼ばれる。② その関数が setAmount(event.target.value) で state を更新する。下の矢印は右から左へ。③ EntryForm がもう一度呼ばれ、value={amount} で、新しい amount が欄に表示される。</desc>
+  <style>
+.fig1 .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
+.fig1 .sub { fill: #4b5563; font-size: 11.5px; }
+.fig1 .head { font-weight: 700; }
+.fig1 .code { fill: #1f2937; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.fig1 .var { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+.fig1 .obj { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+.fig1 .field { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+.fig1 .line2 { fill: none; stroke: #64748b; stroke-width: 1.8; }
+.fig1 .tip2 { fill: #64748b; }
+
+    @media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .fig1 .txt, :root:not([data-theme="light"]) .fig1 .code { fill: #e5e7eb; }
+:root:not([data-theme="light"]) .fig1 .sub { fill: #9ca3af; }
+:root:not([data-theme="light"]) .fig1 .var { fill: #1e293b; stroke: #64748b; }
+:root:not([data-theme="light"]) .fig1 .obj { fill: #172554; stroke: #60a5fa; }
+:root:not([data-theme="light"]) .fig1 .field { fill: #0f172a; stroke: #64748b; }
+:root:not([data-theme="light"]) .fig1 .line2 { stroke: #94a3b8; }
+:root:not([data-theme="light"]) .fig1 .tip2 { fill: #94a3b8; }
+
+    }
+:root[data-theme="dark"] .fig1 .txt, :root[data-theme="dark"] .fig1 .code { fill: #e5e7eb; }
+:root[data-theme="dark"] .fig1 .sub { fill: #9ca3af; }
+:root[data-theme="dark"] .fig1 .var { fill: #1e293b; stroke: #64748b; }
+:root[data-theme="dark"] .fig1 .obj { fill: #172554; stroke: #60a5fa; }
+:root[data-theme="dark"] .fig1 .field { fill: #0f172a; stroke: #64748b; }
+:root[data-theme="dark"] .fig1 .line2 { stroke: #94a3b8; }
+:root[data-theme="dark"] .fig1 .tip2 { fill: #94a3b8; }
+
+    </style>
+  <defs>
+    <marker id="fig1-a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip2" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- 画面の欄 -->
+  <rect class="var" x="16" y="62" width="180" height="86" rx="10"/>
+  <text class="txt head" x="106" y="86" text-anchor="middle">画面の金額の欄</text>
+  <rect class="field" x="36" y="100" width="140" height="30" rx="5"/>
+  <text class="code" x="48" y="120">500</text>
+
+  <!-- state -->
+  <rect class="obj" x="644" y="62" width="180" height="86" rx="10"/>
+  <text class="txt head" x="734" y="86" text-anchor="middle">EntryForm の state</text>
+  <text class="code" x="734" y="120" text-anchor="middle">amount = "500"</text>
+
+  <!-- 行き -->
+  <path class="line2" d="M200,84 L640,84" marker-end="url(#fig1-a5)"/>
+  <text class="txt" x="420" y="30" text-anchor="middle">① 文字を打つと、<tspan class="code">onChange</tspan> に渡した関数が呼ばれる</text>
+  <text class="txt" x="420" y="56" text-anchor="middle">② その関数が <tspan class="code">setAmount(event.target.value)</tspan> で、state を更新する</text>
+
+  <!-- 帰り -->
+  <path class="line2" d="M640,128 L200,128" marker-end="url(#fig1-a5)"/>
+  <text class="txt" x="420" y="164" text-anchor="middle">③ <tspan class="code">EntryForm</tspan> がもう一度呼ばれ、<tspan class="code">value={amount}</tspan> で、新しい <tspan class="code">amount</tspan> が欄に表示される</text>
+</svg><figcaption>図4-1 打った文字は、state を通って欄に表示される</figcaption></figure>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -203,12 +267,13 @@
 </li>
 <li>型エラーを出さずに、金額の欄を空にもできるようにするには、どう直しますか。</li>
 </ol>
+<p>予測を書いたら、2 の 3 か所を直して画面で試します。</p>
 <details>
 <summary>答えと解説</summary>
 <ol>
 <li><strong><code>event.target.value</code></strong>。入力欄の値は、数を打っても文字列です。<code>number</code> の state には入れられません。</li>
 <li><strong><code>0</code></strong>。全部消したときの <code>event.target.value</code> は <code>&quot;&quot;</code> で、<code>Number(&quot;&quot;)</code> は <code>0</code> です。state が <code>0</code> になり、欄に <code>0</code> と表示されます。欄を空にできません。</li>
-<li><strong>2 の書き換えも含めて、全部を元に戻します</strong>（<code>git restore</code>）。27 行目は <code>useState(&quot;&quot;)</code> です。入力途中の値は、打ったとおりの文字列で持ちます。</li>
+<li><strong>2 の書き換えも含めて、試した行を全部元に戻します。</strong> 固定費の改修の途中でなければ（始める前か、コミットした後）、<code>git restore react/exercises/R04-form/src/components/EntryForm.tsx</code> で戻せます。途中なら、試した行だけを手で戻します。27 行目は <code>useState(&quot;&quot;)</code> です。入力途中の値は、打ったとおりの文字列で持ちます。</li>
 </ol>
 <p>文字列を数に変えて正しい金額かを調べるのは、「追加」を押したときの <code>parseEntryForm</code> の役目です（実践編）。</p>
 </details></section>
@@ -236,7 +301,10 @@
 <span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    onAdd</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(result.entry);</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span></code></pre>
 <ul>
-<li><code>kind</code>・<code>onErrors</code>・<code>onAdd</code> は、<code>App</code> から props で受け取ったものです。種別と入力エラーは <code>App</code> の state にあり、<code>EntryForm</code> は、関数を呼んで <code>App</code> に知らせます（第5章で読みます）。<code>selectedCategory</code> は、分類の欄に表示する値です。選んだ値の <code>category</code> と、分類の一覧から求めます（第5章の 5.4）。</li>
+<li>46〜49 行目：入力欄を読み直さず、state の値をそのまま <code>parseEntryForm</code> に渡します。<code>selectedCategory</code> は、分類の欄に表示している値です（選んだ値の <code>category</code> と、分類の一覧から求めます。第5章の 5.4）。</li>
+<li>50〜53 行目：入力が正しくなければ、<code>onErrors</code> で <code>App</code> に知らせて、ここで終わります。</li>
+<li>55〜60 行目：入力が正しければ、5 つの state を最初の値に戻し、できた明細を <code>onAdd</code> で <code>App</code> に渡します。</li>
+<li><code>kind</code>・<code>onErrors</code>・<code>onAdd</code> は、<code>App</code> から props で受け取ったものです。種別と入力エラーは <code>App</code> の state にあります（第5章で読みます）。</li>
 </ul>
 <section class="question"><h2 id="問題-4dom-版の送信と並べる"><span class="question-kind">問題</span> <span class="question-number">4</span><span class="question-title">DOM 版の送信と並べる</span></h2>
 <p><code>practice/app/src/main.ts</code>（40〜61行目）</p>
@@ -267,7 +335,7 @@
 <li><code>date: elements.date.value,</code>（46 行目）</li>
 <li><code>elements.form.reset();</code>（59 行目）</li>
 <li><code>update(addEntry(state, result.entry));</code>（60 行目）</li>
-<li>改修用フォルダの <code>src/components/EntryForm.tsx</code> の <code>setDate(&quot;&quot;);</code>（55 行目）のすぐ下に <code>console.log(date);</code> を書き、日付に <code>2026-11-05</code>、金額に <code>500</code> を入れて「追加」を押すと、Console に何が出ますか。種別は「支出」で、分類が表示されています。日付を空に戻した直後の <code>date</code> の値を考える問いです。</li>
+<li>改修用フォルダの <code>src/components/EntryForm.tsx</code> の <code>setDate(&quot;&quot;);</code>（55 行目）のすぐ下に <code>console.log(date);</code> を書き、日付に <code>2026-11-05</code>、金額に <code>500</code> を入れて「追加」を押すと、Console に何が出ますか。種別は「支出」で、分類が表示されています。日付を空に戻した直後の <code>date</code> の値を考える問いです。予測を書いたら、画面で試します。</li>
 </ol>
 <details>
 <summary>答えと解説</summary>
@@ -305,6 +373,7 @@
 </ul>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R04</span></span></code></pre>
 <ul class="step-notes">
+<li class="step-note">ここで合格に変わるテストは、欄の表示だけを調べます。追加した明細に反映されるかは、手順 4 から画面で見ます</li>
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>「テスト: OK」</span></li>
 </ul>
 </li>

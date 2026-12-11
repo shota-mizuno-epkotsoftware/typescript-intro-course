@@ -11,11 +11,11 @@
 
 完成版の `react/app/src/components/EntryItem.tsx` の「削除」ボタン、`EntryForm.tsx` の全体（DOM 版の `index.html` のフォームと `main.ts` の `submit`）、`validate.ts` の `parseEntryForm` を読みます。
 
-この章の行番号と型エラーの表示は、固定費の改修の前のものです。1 ページ版で固定費の改修を済ませた人は、問題 2〜4 で、金額の欄の `onChange` や `setDate("");` など、本文に載せたコードを目印に場所を探します。
+> **1 ページ版で改修 3 を済ませた人**：章末の改修は飛ばします。問題 2 は、1 ページ版の問題 3 と同じなので、飛ばしてかまいません。本文の行番号と型エラーの表示は、改修の前のものです。問題 2〜4 では、金額の欄の `onChange` や `setDate("");` など、本文に載せたコードを目印に場所を探します。問題 4 の 2 は、改修の後では、5 つの state に加えて `fixed` も `false` に戻しています。
 
 ## 4.2 イベントには、関数を渡す
 
-JSX では、`onClick` や `onSubmit` に、**呼んだ結果ではなく関数そのもの**を渡します。React は、イベントが起きたときにその関数を呼びます。
+JSX では、`onClick` や `onSubmit` に、**呼んだ結果ではなく関数そのもの**を渡します。React は、イベントが起きたときにその関数を呼びます。この関数を**イベントハンドラ**と呼びます（この講座では「イベントの処理」とも書きます）。
 
 DOM 版では、「削除」ボタンに `data-id` を付け、一覧の全体に `click` の処理を 1 つ登録していました。
 
@@ -80,6 +80,11 @@ react/exercises/R04-form/src/components/EntryItem.tsx(18,34): error TS2322: Type
 1. **`onRemove(entry.id)`**。`onRemove` を呼んだ結果です。`onRemove` は何も返さないので、型は `void` です。`onClick` に渡せるのは関数（か `undefined`）なので、型が合いません。
 2. **`EntryItem` が呼ばれたとき**。`{ }` の中の式は、JSX を作るときに計算されます。ボタンを押す前に、表示しただけで、全部の明細の `onRemove` が呼ばれます。画面を開くと、明細が全部消え、保存からも消えます。そのため、この問題では画面を止めました。
 
+**答えを読んだら、画面を起動する前に、次の順で戻します。**
+
+1. 18 行目を、元の `onClick={() => onRemove(entry.id)}` に戻す
+2. `npm run typecheck R04` を実行する。18 行目の型エラーが消えたら、戻せています
+
 </details>
 
 ## 問題 2：`onChange` を消した入力欄
@@ -106,7 +111,7 @@ HTML の `<input value="…">` を思い出して、説明の前に予測しま�
         </label>
 ```
 
-問題 1 で書き換えた `EntryItem.tsx` の 18 行目を元の `onClick={() => onRemove(entry.id)}` に戻し、改修用フォルダの `EntryForm.tsx` から 83 行目（`onChange` の行）を消します。
+改修用フォルダの `EntryForm.tsx` から 83 行目（`onChange` の行）を消します（問題 1 で書き換えた `EntryItem.tsx` の 18 行目は、戻してあることを確かめます）。
 
 1. 画面で、金額の欄に `500` と打つと、欄には何が表示されますか。
 2. 日付を入れ、金額の欄に `500` と打ってから「追加」を押すと、明細は追加されますか。
@@ -121,7 +126,7 @@ HTML の `<input value="…">` を思い出して、説明の前に予測しま�
 
 `value={amount}` は、最初の値ではありません。「この欄には、いつも `amount` の値を表示してください」という注文です。`value` を書いた入力欄では、React は打つたびに欄の文字を `value` と比べ、違えば `value` に戻します。第1章の 1.5 の働き（前の JSX との違いだけを画面に反映する）とは別の働きです。`amount` は `""` のまま変わらないので、打った文字は消えて `""` に戻ります。
 
-Console には、赤い字で次の表示が出ています。`without an onChange handler` は「`onChange` がない」、`read-only field` は「書き換えられない欄」という意味です。`defaultValue` は、最初の値だけを決める書き方です（この講座では使いません）。
+Console には、赤い字で次の警告が出ています。`without an onChange handler` は「`onChange` がない」、`read-only field` は「書き換えられない欄」という意味です。`defaultValue` は、最初の値だけを決める書き方です（この講座では使いません）。
 
 ```text
 You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.
@@ -141,6 +146,8 @@ You provided a `value` prop to a form field without an `onChange` handler. This 
 1. 文字を打つと、`onChange` に渡した関数が呼ばれます。打った後の値は、`event.target.value` で読めます。
 2. その値で、state を更新します（`setAmount`）。
 3. `EntryForm` がもう一度呼ばれ（第3章）、新しい `amount` が `value` に入り、欄に表示されます。
+
+![左に画面の金額の欄、右に EntryForm の state の amount。上の矢印は左から右へ。① 文字を打つと、onChange に渡した関数が呼ばれる。② その関数が setAmount(event.target.value) で state を更新する。下の矢印は右から左へ。③ EntryForm がもう一度呼ばれ、value={amount} で、新しい amount が欄に表示される。](images/R00-controlled.svg "図4-1 打った文字は、state を通って欄に表示される")
 
 | 入力欄 | 表示を決める属性 | `onChange` で読む値 | state の型（最初の値） |
 | --- | --- | --- | --- |
@@ -199,12 +206,14 @@ react/exercises/R04-form/src/components/EntryForm.tsx(83,44): error TS2345: Argu
    - 47 行目：`amount,` を `amount: String(amount),` に
 3. 型エラーを出さずに、金額の欄を空にもできるようにするには、どう直しますか。
 
+予測を書いたら、2 の 3 か所を直して画面で試します。
+
 <details>
 <summary>答えと解説</summary>
 
 1. **`event.target.value`**。入力欄の値は、数を打っても文字列です。`number` の state には入れられません。
 2. **`0`**。全部消したときの `event.target.value` は `""` で、`Number("")` は `0` です。state が `0` になり、欄に `0` と表示されます。欄を空にできません。
-3. **2 の書き換えも含めて、全部を元に戻します**（`git restore`）。27 行目は `useState("")` です。入力途中の値は、打ったとおりの文字列で持ちます。
+3. **2 の書き換えも含めて、試した行を全部元に戻します。** 固定費の改修の途中でなければ（始める前か、コミットした後）、`git restore react/exercises/R04-form/src/components/EntryForm.tsx` で戻せます。途中なら、試した行だけを手で戻します。27 行目は `useState("")` です。入力途中の値は、打ったとおりの文字列で持ちます。
 
 文字列を数に変えて正しい金額かを調べるのは、「追加」を押したときの `parseEntryForm` の役目です（実践編）。
 
@@ -238,7 +247,10 @@ react/exercises/R04-form/src/components/EntryForm.tsx(83,44): error TS2345: Argu
   }
 ```
 
-- `kind`・`onErrors`・`onAdd` は、`App` から props で受け取ったものです。種別と入力エラーは `App` の state にあり、`EntryForm` は、関数を呼んで `App` に知らせます（第5章で読みます）。`selectedCategory` は、分類の欄に表示する値です。選んだ値の `category` と、分類の一覧から求めます（第5章の 5.4）。
+- 46〜49 行目：入力欄を読み直さず、state の値をそのまま `parseEntryForm` に渡します。`selectedCategory` は、分類の欄に表示している値です（選んだ値の `category` と、分類の一覧から求めます。第5章の 5.4）。
+- 50〜53 行目：入力が正しくなければ、`onErrors` で `App` に知らせて、ここで終わります。
+- 55〜60 行目：入力が正しければ、5 つの state を最初の値に戻し、できた明細を `onAdd` で `App` に渡します。
+- `kind`・`onErrors`・`onAdd` は、`App` から props で受け取ったものです。種別と入力エラーは `App` の state にあります（第5章で読みます）。
 
 ## 問題 4：DOM 版の送信と並べる
 
@@ -274,7 +286,7 @@ elements.form.addEventListener("submit", (event) => {
 1. `date: elements.date.value,`（46 行目）
 2. `elements.form.reset();`（59 行目）
 3. `update(addEntry(state, result.entry));`（60 行目）
-4. 改修用フォルダの `src/components/EntryForm.tsx` の `setDate("");`（55 行目）のすぐ下に `console.log(date);` を書き、日付に `2026-11-05`、金額に `500` を入れて「追加」を押すと、Console に何が出ますか。種別は「支出」で、分類が表示されています。日付を空に戻した直後の `date` の値を考える問いです。
+4. 改修用フォルダの `src/components/EntryForm.tsx` の `setDate("");`（55 行目）のすぐ下に `console.log(date);` を書き、日付に `2026-11-05`、金額に `500` を入れて「追加」を押すと、Console に何が出ますか。種別は「支出」で、分類が表示されています。日付を空に戻した直後の `date` の値を考える問いです。予測を書いたら、画面で試します。
 
 <details>
 <summary>答えと解説</summary>
@@ -312,6 +324,7 @@ elements.form.addEventListener("submit", (event) => {
    ```sh
    npm test R04
    ```
+   - ここで合格に変わるテストは、欄の表示だけを調べます。追加した明細に反映されるかは、手順 4 から画面で見ます
    - **こうなれば OK**：「テスト: OK」
 3. 画面で、チェック欄を押す
    - チェックを入れたまま、フォームの種別を「収入」にし、「支出」に戻します（欄が画面から消えても、チェックの有無は `EntryForm` の state の `fixed` に残っています）

@@ -238,7 +238,7 @@ ref で欄の `value` を書き換えても、state（`date` など）は変わ�
 3. 原因の場所を探す
    - 「追加」を押してから、state が変わるまでの道をたどります（`EntryForm` の `onAdd` → `App` の `handleAdd` → `state.ts` の関数。第5章の問題 1 と同じたどり方）
    - 手順 1 で `✖` になったテストの名前も、手がかりになります
-   - 同僚の変更の差分は、次のコマンドで読めます（実践編の改修 3）。`-U1` は、変わった行の前後を 1 行ずつ表示する指定です。`state.test.ts`、`FilterBar.test.ts`、`tsconfig.json` は読み飛ばします。表示が長いので、読み終えたら `q` キーで終わります
+   - 同僚の変更の差分は、次のコマンドで読めます（実践編の改修 3、詳細版では実践編 第7章）。`-U1` は、変わった行の前後を 1 行ずつ表示する指定です。`state.test.ts`、`FilterBar.test.ts`、`tsconfig.json` は読み飛ばします。表示が長いときは、読み終えたら `q` キーで終わります
    ```sh
    git diff --no-index -U1 react/app react/exercises/R07-changes
    ```
@@ -262,7 +262,8 @@ ref で欄の `value` を書き換えても、state（`date` など）は変わ�
    - **こうなれば OK**：残った行のボタンが、問題 4 の 2 の答えと合っている
 7. `src/components/EntryList.tsx` の `key` を直す
    - `map` に渡す関数の 2 つ目の引数の `index` は、使わなくなるので消します
-   - **こうなれば OK**：手順 6 と同じ操作をすると、残った行のボタンが、問題 4 の 3 の答えと合っている
+   - 明細を 1 件足して、もう一度 2 件にしてから、手順 6 と同じ操作（1 行目の「削除」→「削除する」）をします
+   - **こうなれば OK**：残った行のボタンが、問題 4 の 3 の答えと合っている
 
 #### 絞り込みを解除するボタンを足す
 
@@ -367,6 +368,18 @@ ref で欄の `value` を書き換えても、state（`date` など）は変わ�
 
 </details>
 
+同僚の変更を、機能の本体とついでの変更に分けると、次のとおりです。
+
+| ファイル | 変更 | 本体か、ついでか | 不具合 |
+| --- | --- | --- | --- |
+| `EntryItem.tsx` | 確認の表示（`confirming`） | 本体 | なし |
+| `EntryList.tsx` | `key` を `index` に | ついで | あり（確認の表示が隣の行に移る） |
+| `state.ts` | `addEntry` を `push` に | ついで | あり（同じ明細が 2 行出て、保存されない） |
+| `App.tsx`・`useSaveEntries.ts` | 保存をカスタムフックに | ついで | なし |
+| `EntryForm.tsx` | 追加の後に、日付の欄へフォーカス | ついで | なし |
+
+2 つの不具合は、どちらも「ついでの変更」に入っていました。ついでの変更は「動きは変わらないはず」と読み飛ばしやすいので、機能の本体と分けて、変更の前と後で動きが同じかを 1 つずつ調べます。
+
 ---
 
 ## チェックリスト
@@ -387,4 +400,4 @@ DOM 版で自分で書いていた「状態を入れ替える」「画面を作�
 
 ## 詳しく学ぶ
 
-- React 公式ドキュメント：[state の保持とリセット](https://ja.react.dev/learn/preserving-and-resetting-state)（`key` と、行の state の関係）、[カスタムフックでロジックを再利用する](https://ja.react.dev/learn/reusing-logic-with-custom-hooks)、[ref で DOM を操作する](https://ja.react.dev/learn/manipulating-the-dom-with-refs)、[React のルール](https://ja.react.dev/reference/rules)
+- React 公式ドキュメント：[state の保持とリセット](https://ja.react.dev/learn/preserving-and-resetting-state)（`key` と、行の state の関係）、[エフェクトから依存値を取り除く](https://ja.react.dev/learn/removing-effect-dependencies)、[カスタムフックでロジックを再利用する](https://ja.react.dev/learn/reusing-logic-with-custom-hooks)、[ref で DOM を操作する](https://ja.react.dev/learn/manipulating-the-dom-with-refs)、[React のルール](https://ja.react.dev/reference/rules)

@@ -112,5 +112,5 @@
 
   <!-- 説明 -->
   <text class="note" x="10" y="484"><tspan class="note-acc">①</tspan> 左の一覧に node_modules が増える　<tspan class="note-acc">②</tspan> added で始まる行が出る（数は違ってよい）</text>
-  <text class="note" x="10" y="505"><tspan class="note-acc">③</tspan> npm warn で始まる行は、気にしなくてよい</text>
+  <text class="note" x="10" y="505"><tspan class="note-acc">③</tspan> npm warn で始まる行は、気にしなくてよい（書いてあるコマンドも打たない）</text>
 </svg>

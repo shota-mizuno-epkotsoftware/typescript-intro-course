@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="main/chapters/M00-setup">
   <header class="topbar">
@@ -73,6 +73,10 @@
 <td>Git</td>
 <td>教材をダウンロードする・演習の進み具合を残す</td>
 </tr>
+<tr>
+<td>Chrome（ブラウザ）</td>
+<td>第10章から、画面を見る</td>
+</tr>
 </tbody>
 </table></div>
 <blockquote class="note">
@@ -91,8 +95,8 @@ Node.js は <code>php</code> コマンドにあたります。</p>
 <p><strong>この教材のコマンドは、すべて <code>TSLecture</code> フォルダで実行します。</strong></p>
 <ol>
 <li>
-<p>ターミナルで教材をダウンロードする（<code>&lt;このリポジトリのURL&gt;</code> には、研修で案内された URL を入れます。<code>TSLecture</code> フォルダができます）</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">このリポジトリのUR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">L</span><span style="color:#D73A49;--shiki-dark:#F97583">></span></span></code></pre>
+<p>ターミナルで教材をダウンロードする（<code>&lt;このリポジトリのURL&gt;</code> には、研修で案内された URL を入れます。最後の <code>TSLecture</code> は、できるフォルダの名前です）</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">このリポジトリのUR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">L</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF"> TSLecture</span></span></code></pre>
 </li>
 <li>
 <p>VS Code のメニュー「ファイル」→「フォルダーを開く」で <code>TSLecture</code> フォルダを開く。「このフォルダー内のファイルの作成者を信頼しますか?」と聞かれたら、「はい、作成者を信頼します」を選ぶ</p>
@@ -100,6 +104,16 @@ Node.js は <code>php</code> コマンドにあたります。</p>
 <li>
 <p>メニュー「ターミナル」→「新しいターミナル」を開き、パッケージを入れる（このターミナルは、最初から <code>TSLecture</code> フォルダにいます）</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span></code></pre>
+<p>Windows で「スクリプトの実行が無効になっている」と表示されて実行できない場合は、次のどちらかを行ってから、もう一度 <code>npm install</code> を打ちます。</p>
+<ul>
+<li>
+<p>方法 1：ターミナルに次のコマンドを打つ。一度打てば、次からは要りません</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">Set-ExecutionPolicy</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -Scope</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> CurrentUser</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> RemoteSigned</span></span></code></pre>
+</li>
+<li>
+<p>方法 2：ターミナルの右上の「＋」の横の「∨」を押し、「Command Prompt」を選ぶ。コマンドは、開いたターミナルに打ちます。ターミナルを新しく開くたびに選びます</p>
+</li>
+</ul>
 </li>
 </ol>
 <p><code>npm install</code> は、<code>package.json</code> に書かれたパッケージを <code>node_modules/</code> フォルダに入れるコマンドです。次の図の ① と ② のようになれば、準備は完了です。</p>
@@ -225,7 +239,7 @@ Node.js は <code>php</code> コマンドにあたります。</p>
 
   <!-- 説明 -->
   <text class="note" x="10" y="484"><tspan class="note-acc">①</tspan> 左の一覧に node_modules が増える　<tspan class="note-acc">②</tspan> added で始まる行が出る（数は違ってよい）</text>
-  <text class="note" x="10" y="505"><tspan class="note-acc">③</tspan> npm warn で始まる行は、気にしなくてよい</text>
+  <text class="note" x="10" y="505"><tspan class="note-acc">③</tspan> npm warn で始まる行は、気にしなくてよい（書いてあるコマンドも打たない）</text>
 </svg><figcaption>図0-1 npm install が終わった VS Code の画面</figcaption></figure>
 <blockquote class="note">
 <p><strong>PHPでは</strong>
@@ -592,7 +606,7 @@ PHP では、種類を書いた引数に合わない値を渡すと、エラー�
 </tr>
 </tbody>
 </table></div>
-<p>エディタのエラーは、英語で表示する設定にしてあります。日本語で表示されても意味は同じで、末尾の <code>ts(2322)</code> で対応を取れます。</p>
+<p>エディタのエラーは、英語で表示する設定にしてあります。日本語で表示されるときは、VS Code で <code>TSLecture</code> フォルダそのものを開いているかを見ます（1 つ上のフォルダを開くと、この設定が効きません）。日本語でも意味は同じで、末尾の <code>ts(2322)</code> で対応を取れます。</p>
 <p>波線を見たら、次の手順で直します。</p>
 <ol>
 <li><code>problem-01.ts</code> の <code>&quot;100&quot;</code> を <code>100</code> に書き換えて保存する</li>

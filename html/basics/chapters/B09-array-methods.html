@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="basics/chapters/B09-array-methods">
   <header class="topbar">
@@ -69,7 +69,7 @@
 <p>1 つ目の呼び出しを <code>apply(double(), 5)</code> に変えて、実行してください。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span>TypeError: fn is not a function</span></span></code></pre>
 <p><code>double()</code> と <code>( )</code> を付けると、その場で <code>double</code> を呼び、戻り値を渡します。<code>fn</code> に入るのは関数ではないので、<code>fn(value)</code> で呼べません。エラーは、受け取った側の 2 行目（<code>fn(value)</code>）に出ますが、原因は呼び出しの 7 行目の <code>( )</code> です。名前の付いた関数を渡すときは、<code>( )</code> を付けずに名前だけを書きます。</p>
-<figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" role="img" aria-labelledby="fig1-t fig1-d">
+<figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276" role="img" aria-labelledby="fig1-t fig1-d">
   <title id="fig1-t">関数を渡すときと、呼んだ結果を渡すとき</title>
   <desc id="fig1-d">上の段は apply(double, 5) で、関数 double そのものが apply の引数 fn に入る。apply の中の fn(value) で double(5) が呼ばれ、10 が返る。下の段は apply(double(), 5) で、先にその場で double() が呼ばれ、その結果の NaN が fn に入る。apply の中の fn(value) で NaN を呼ぼうとして、TypeError: fn is not a function になる。</desc>
   <style>
@@ -152,7 +152,7 @@
   <text class="code small chk-txt" x="581" y="186" text-anchor="middle">TypeError: fn is not a function</text>
   <text class="txt sub chk-txt" x="581" y="220" text-anchor="middle">関数ではないので呼べない</text>
 
-  <text class="txt sub" x="20" y="252">関数を渡すときは、名前だけを書く。( ) を付けると、その場で呼んだ結果が渡る。</text>
+  <text class="txt sub" x="20" y="266">関数を渡すときは、名前だけを書く。( ) を付けると、その場で呼んだ結果が渡る。</text>
 </svg><figcaption>図9-1 関数を渡すときと、呼んだ結果を渡すとき</figcaption></figure>
 <h2 id="92-map1-つずつ変換する">9.2 <code>map</code>：1 つずつ変換する</h2>
 <p><code>map</code> は、配列の要素を 1 つずつコールバックに渡し、<strong>返ってきた値を並べた新しい配列</strong>を作ります。</p>

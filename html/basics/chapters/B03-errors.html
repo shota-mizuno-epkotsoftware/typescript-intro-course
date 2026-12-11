@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="basics/chapters/B03-errors">
   <header class="topbar">
@@ -148,7 +148,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>SyntaxError</code> は、第0章の 0.5 で見た「1 行も実行されない」エラーです。</p>
+<p>ファイルの書き方の間違いで出る <code>SyntaxError</code> は、第0章の 0.5 で見た「1 行も実行されない」エラーです。</p>
 <section class="question"><h2 id="問題-1エラーの表示を読む"><span class="question-kind">問題</span> <span class="question-number">1</span><span class="question-title">エラーの表示を読む</span></h2>
 <p><code>basics/exercises/B03-errors/problem-01.js</code></p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> price</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1200</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -274,7 +274,7 @@
 <span class="line"><span></span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>SyntaxError: Unexpected end of input</span></span></code></pre>
-<p>エラーは、間違いのある 2 行目ではなく、ファイルの終わりの <code>try.js:4</code> を示します（最後の行で改行していなければ <code>:3</code>）。印（<code>^</code>）も出ません。</p>
+<p>エラーは、間違いのある 2 行目ではなく、ファイルの終わりの <code>try.js:4</code> を示します（最後の行で改行していなければ <code>:3</code> で、3 行目のコードも表示されます）。印（<code>^</code>）も出ません。</p>
 <p>原因は、2 行目の <code>`</code> の閉じ忘れです。閉じる <code>`</code> がないので、2 行目の途中からファイルの終わりまでが 1 つの文字列として読まれます。<code>Unexpected end of input</code> は、「閉じる記号がないまま、ファイルが終わった」という意味です。</p>
 <p><strong>エラーが示す行に間違いが見つからないときは、その行より上で閉じ忘れを探します。</strong> VS Code では、閉じ忘れた所から下の色が変わります。色が変わり始める行が手がかりです。</p>
 <figure><svg class="fig2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" width="620" height="190" role="img" aria-labelledby="fig2-t fig2-d">

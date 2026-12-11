@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R03-state">
   <header class="topbar">
@@ -46,7 +46,11 @@
 </ul></section>
 <details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#31-読む範囲とこの章の決まり">3.1 読む範囲と、この章の決まり</a></li><li><a href="#32-state-を更新すると関数がもう一度呼ばれる">3.2 state を更新すると、関数がもう一度呼ばれる</a></li><li><a href="#問題-1app-は何回呼ばれるか">問題 1：App は何回呼ばれるか</a></li><li><a href="#問題-2更新の直後の値">問題 2：更新の直後の値</a></li><li><a href="#33-state-はその回の値のまま">3.3 state は、その回の値のまま</a></li><li><a href="#問題-3続けて-2-回更新する">問題 3：続けて 2 回更新する</a></li><li><a href="#34-前の-state-から次の-state-を作るときは関数を渡す">3.4 前の state から次の state を作るときは、関数を渡す</a></li><li><a href="#35-state-は書き換えず新しく作る">3.5 state は書き換えず、新しく作る</a></li><li><a href="#問題-4書き換えた-state-を渡す">問題 4：書き換えた state を渡す</a></li><li><a href="#36-フックはコンポーネントの一番上で呼ぶ">3.6 フックは、コンポーネントの一番上で呼ぶ</a></li><li><a href="#問題-5リンターの表示を読む">問題 5：リンターの表示を読む</a></li><li><a href="#問題-6削除の流れを-dom-版と並べる">問題 6：削除の流れを DOM 版と並べる</a></li><li><a href="#改修削除しても明細が消えない不具合を直す">改修：削除しても明細が消えない不具合を直す</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="31-読む範囲とこの章の決まり">3.1 読む範囲と、この章の決まり</h2>
-<p>完成版の <code>react/app/src/App.tsx</code> の <code>useState</code> と状態を更新する関数（27〜57行目の <code>useEffect</code> は第6章で読みます）、<code>state.ts</code> の <code>addEntry</code>・<code>removeEntry</code>、<code>components/EntryForm.tsx</code> の <code>useState</code> の並びを読みます。改修用フォルダ（<code>react/exercises/R03-state/</code>）の家計簿では、削除の改修をまだしていなければ、「削除」を押しても明細が消えません。章の最後の改修で直すので、それまでは追加と絞り込みで試します。画面は次のコマンドで起動します。</p>
+<p>完成版の <code>react/app/src/App.tsx</code> の <code>useState</code> と状態を更新する関数（27〜57行目の <code>useEffect</code> は第6章で読みます）、<code>state.ts</code> の <code>addEntry</code>・<code>removeEntry</code>、<code>components/EntryForm.tsx</code> の <code>useState</code> の並びを読みます。改修用フォルダ（<code>react/exercises/R03-state/</code>）の家計簿では、削除の改修をまだしていなければ、「削除」を押しても明細が消えません。章の最後の改修で直すので、それまでは追加と絞り込みで試します。</p>
+<blockquote class="note">
+<p><strong>1 ページ版で改修 2 を済ませた人</strong>：章末の改修は飛ばします。改修用フォルダの「削除」は、押すと明細が消える状態です。問題 4 は、1 ページ版の問題 2 と同じなので、飛ばしてかまいません。</p>
+</blockquote>
+<p>画面は次のコマンドで起動します。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dev</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
 <h2 id="32-state-を更新すると関数がもう一度呼ばれる">3.2 state を更新すると、関数がもう一度呼ばれる</h2>
 <p><strong>state</strong>（状態）は、コンポーネントが覚えておく値です。state を更新すると、React がコンポーネントの関数をもう一度呼び、返ってきた JSX に合わせて画面を直します。DOM 版では、状態を変数に入れ、画面を作り直す <code>render</code> を自分で呼んでいました。</p>
@@ -70,7 +74,9 @@
 <li><code>useState(最初の値)</code> は、呼ばれるたびに、「今の値」と「更新する関数」の 2 つが入った配列を返します。25 行目は、それを分割代入（本編第4章）で <code>state</code> と <code>setState</code> に取り出しています。</li>
 <li>関数の中の普通の変数は、呼ばれるたびに作り直されます。state は React が関数の外で覚えているので、関数がもう一度呼ばれても消えません。<code>useState</code> の引数（最初の値）が使われるのは、最初に呼ばれたときだけです。</li>
 </ul>
-<p><code>setState</code> を呼ぶと、React が新しい値を覚え、<code>App</code> をもう一度呼びます（第1章の図1-1 の ②〜④）。このとき <code>useState</code> は、覚えている新しい値を返します（60 行目の、関数を渡す形は 3.4 で読みます）。React がコンポーネントの関数を呼んで JSX を受け取ることを<strong>レンダー</strong>、state の更新でもう一度呼ぶことを<strong>再レンダー</strong>と呼びます（英語の表示では <code>render</code>）。もう一度呼ばれるのは、その state を持つコンポーネントと、その JSX の中に置いたコンポーネントです。このアプリでは、<code>App</code> が呼ばれると、<code>EntryForm</code> や <code>EntryList</code> も、<code>EntryList</code> の中の <code>EntryItem</code> も呼ばれます。</p>
+<p><code>setState</code> を呼ぶと、React が新しい値を覚え、<code>App</code> をもう一度呼びます（第1章の図1-1 の ②〜④）。このとき <code>useState</code> は、覚えている新しい値を返します（60 行目の、関数を渡す形は 3.4 で読みます）。</p>
+<p>React がコンポーネントの関数を呼んで JSX を受け取ることを<strong>レンダー</strong>、state の更新でもう一度呼ぶことを<strong>再レンダー</strong>と呼びます（英語の表示では <code>render</code>）。</p>
+<p><strong>再レンダーされるのは、その state を持つコンポーネントと、その JSX の中に置いたコンポーネントです。</strong> このアプリでは、<code>App</code> が呼ばれると、<code>EntryForm</code> や <code>EntryList</code> も、<code>EntryList</code> の中の <code>EntryItem</code> も呼ばれます。</p>
 <p><strong>開発中は、React がコンポーネントの関数を 2 回ずつ呼びます。</strong> 原因は、<code>main.tsx</code> で <code>App</code> を <code>&lt;StrictMode&gt;</code> で囲んでいることです。余分に 1 回呼んで、2 回呼ぶと結果が変わる書き方に気づきやすくするための仕組みです。ボタンを 1 回押したときの処理（<code>handleAdd</code> など）は、開発中でも 1 回です。<code>main.tsx</code> には、保存した明細を読み込んで（<code>loadEntries()</code>）、<code>App</code> に props の <code>initialEntries</code> で渡す役目もあります。</p>
 <p><code>react/app/src/main.tsx</code>（11〜15行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 10"><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">createRoot</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(root).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">render</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -86,7 +92,7 @@
 <li>「集計」の月と種別は、<code>App</code> の state の <code>filter</code> が持っています。種別を変えると、<code>App.tsx</code> の 72 行目の <code>setState</code> が呼ばれます。</li>
 <li>金額の欄に打った文字は、<code>EntryForm.tsx</code> の 27 行目の state が持っています。1 文字打つたびに <code>setAmount</code> が呼ばれ、この state が更新されます（仕組みは第4章で読みます）。</li>
 </ul>
-<p>次のとき、Console に「App が呼ばれた」は何行出ますか。同じ表示が続けて出ても、全部数えます。Console が同じ表示をまとめて横に回数を出すときは、その数を読みます。</p>
+<p>次のとき、Console に「App が呼ばれた」は何行出ますか。同じ表示が続けて出ても、全部数えます。Console が同じ表示を 1 行にまとめて、行の左に回数（<code>2</code> など）を出すときは、その回数を数えます。</p>
 <ol>
 <li>ページを開いてから、分類の選択肢が出るまで</li>
 <li>「集計」の種別を「支出」に変えたとき（フォームの種別ではありません）</li>
@@ -128,7 +134,7 @@
 
 <h2 id="33-state-はその回の値のまま">3.3 state は、その回の値のまま</h2>
 <p><strong><code>setState</code> を呼んでも、その回の <code>state</code> は変わりません。</strong> <code>setState</code> は、「次はこの値で呼んでください」と React に頼むだけです。新しい値が入るのは、次の回の <code>state</code> です。</p>
-<p><code>App</code> が呼ばれる 1 回 1 回を、ここでは「回」と呼びます。<code>state</code> と <code>handleAdd</code> という変数は、回ごとに新しく作られます。関数は、作られた場所の変数を覚えています（<strong>クロージャ</strong>。本編第3章の 3.4）。ある回に作られた <code>handleAdd</code> が読むのは、その回の <code>state</code> です。少し待っても、新しい値にはなりません。<code>handleAdd</code> は、<code>EntryForm</code> に <code>onAdd</code> という名前の props で渡してあります。図3-1 は、問題 2 の 1 件目の追加です（図では、<code>&quot;追加の直後&quot;</code> の文字を省いています）。</p>
+<p><code>App</code> が呼ばれる 1 回 1 回を、ここでは「回」と呼びます。図3-1 の左右の枠が、1 回ずつです。図は、問題 2 の 1 件目の追加です（図では、<code>&quot;追加の直後&quot;</code> の文字を省いています）。</p>
 <figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" aria-labelledby="fig1-t fig1-d">
   <title id="fig1-t">state は、その回の値のまま</title>
   <desc id="fig1-d">左は前の回に呼ばれた App で、state.entries は明細 2 件。その回に作った handleAdd は、この state を覚えている。handleAdd の中で setState を呼ぶと、次はこの値で呼んでほしいと React に頼む。その後の console.log(state.entries.length) は、覚えている左の state を読むので 2 を出す。右は次の回に呼ばれた App で、state.entries は明細 3 件。handleAdd も新しく作られ、右の state を覚えている。EntryForm の onAdd は、右の新しい handleAdd を指している。次に「追加」を押すと動くのは、こちら。</desc>
@@ -215,6 +221,11 @@
   <text class="txt sub" x="615" y="294">次に「追加」を押すと、</text>
   <text class="txt sub" x="615" y="310">右の handleAdd が動く</text>
 </svg><figcaption>図3-1 state は、その回の値のまま</figcaption></figure>
+<ul>
+<li>明細を覚えているのは React です。変数の <code>state</code> は、その回に <code>App</code> が React から受け取った値です。</li>
+<li><code>handleAdd</code> も回ごとに作られ、作られた回の <code>state</code> を読みます。関数は、作られた場所の変数を覚えています（<strong>クロージャ</strong>。本編第3章の 3.4）。少し待っても、新しい値にはなりません。</li>
+<li><code>handleAdd</code> は、<code>EntryForm</code> に <code>onAdd</code> という名前の props で渡してあります。次の回には、新しい <code>handleAdd</code> が渡ります。</li>
+</ul>
 <section class="question"><h2 id="問題-3続けて-2-回更新する"><span class="question-kind">問題</span> <span class="question-number">3</span><span class="question-title">続けて 2 回更新する</span></h2>
 <p>同じ内容の明細を、1 回の「追加」で 2 件足そうとして、改修用フォルダの <code>handleAdd</code> を次のように書き換えました。<code>copy</code> は、<code>id</code> を変え、メモを「コピー」にした明細です。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> handleAdd</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -237,17 +248,52 @@
 </details></section>
 
 <h2 id="34-前の-state-から次の-state-を作るときは関数を渡す">3.4 前の state から次の state を作るときは、関数を渡す</h2>
-<p><code>setState</code> には、新しい値の代わりに、「前の state を受け取って、次の state を返す関数」を渡せます。React は、その時点でいちばん新しい state を引数に入れて、この関数を呼びます。問題 3 の <code>handleAdd</code> の 2 行を次のように変えて試し、終わったら <code>App.tsx</code> を戻します。</p>
+<p><code>setState</code> には、新しい値の代わりに、「前の state を受け取って、次の state を返す関数」を渡せます。React は、その時点でいちばん新しい state を引数（<code>prev</code>）に入れて、この関数を呼びます。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    setState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">prev</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(prev, entry));</span></span>
-<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    setState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">prev</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(prev, copy));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    setState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">prev</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(prev, copy)); </span><span style="color:#6A737D;--shiki-dark:#6A737D">// prev には、entry がもう入っている</span></span>
 <span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // 画面: 明細が 2 件増える</span></span></code></pre>
+<ul>
+<li>1 つ目の関数の <code>prev</code> は、追加する前の state です。2 つ目の関数の <code>prev</code> には、1 つ目が返した、<code>entry</code> を足した後の state が入ります。そこに <code>copy</code> を足すので、2 件とも残ります。</li>
+<li>完成版の <code>handleAdd</code>〜<code>handleRemove</code>（<code>App.tsx</code> の 59〜77 行目）は、どれもこの形です。</li>
+</ul>
+<p>問題 3 の <code>handleAdd</code> の 2 行を上のように変えて、2 件増えることを見ます。見たら <code>App.tsx</code> を戻します。</p>
 <h2 id="35-state-は書き換えず新しく作る">3.5 state は書き換えず、新しく作る</h2>
-<p><strong>配列やオブジェクトの state を更新するときは、元を変えずに、新しい配列やオブジェクトを作って渡します。</strong> React は、前の state と、<code>setState</code> で渡された新しい state を <code>===</code> で比べて、変わったかを判断します。正確には <code>Object.is</code> という比べ方で、配列やオブジェクトでは <code>===</code> と同じ結果です。配列やオブジェクトの <code>===</code> は、中身ではなく、同じものかどうかを比べます（本編第4章）。<code>push</code> で中身を足しても、配列は同じもののままです。元の配列を書き換える <code>push</code>・<code>splice</code> は使わず、新しい配列を作る <code>filter</code>・<code>[...配列]</code> を使います。実践編の <code>state.ts</code> の関数（<code>addEntry</code>・<code>setFilter</code> など）は、元の state を変えずに新しい state を返します。画面を変えるには、その戻り値を <code>setState</code> に渡します。</p>
+<p><strong>配列やオブジェクトの state を更新するときは、元を変えずに、新しい配列やオブジェクトを作って渡します。</strong> 実践編の <code>state.ts</code> の関数（<code>addEntry</code>・<code>setFilter</code> など）は、元の state を変えずに新しい state を返します。画面を変えるには、その戻り値を <code>setState</code> に渡します。</p>
 <p><code>react/app/src/state.ts</code>（14〜16行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 13"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEntry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">state</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppState</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> AppState</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state, entries: [</span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state.entries, entry], formErrors: [] };</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-<p><strong>新しい state でも、上書きしなかったプロパティ（<code>filter</code> など）は、前と同じ配列やオブジェクトをそのまま使います。</strong> <code>addEntry</code> が返す state は、<code>entries</code> が新しい配列で、<code>filter</code> は前と同じオブジェクトです（図3-2）。</p>
+<ul>
+<li>外側の <code>{ ...state, … }</code> は、前の state のプロパティを並べてから、<code>entries</code> と <code>formErrors</code> を上書きします。</li>
+<li>内側の <code>[...state.entries, entry]</code> は、前の明細を並べて、最後に 1 件足した新しい配列です（スプレッド構文。本編第4章）。</li>
+</ul>
+<p>React は、前の state と、<code>setState</code> で渡された新しい state を <code>===</code> で比べて、変わったかを判断します。正確には <code>Object.is</code> という比べ方で、配列やオブジェクトでは <code>===</code> と同じ結果です。配列やオブジェクトの <code>===</code> は、中身ではなく、同じものかどうかを比べます（本編第4章）。</p>
+<p>React が比べるのは、state 全体（外側のオブジェクト）です。下の表は、その中の明細の配列だけを取り出して比べたものです。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>書き方</th>
+<th>明細を足す例</th>
+<th>操作の後の明細の配列を、元の <code>state.entries</code> と <code>===</code> で比べると</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>元を書き換える（使わない）</td>
+<td><code>push</code>・<code>splice</code>、プロパティへの代入</td>
+<td><code>state.entries.push(entry)</code></td>
+<td>同じもの（中身を足しても、同じ配列のまま）</td>
+</tr>
+<tr>
+<td>新しく作る（使う）</td>
+<td><code>filter</code>・<code>map</code>・<code>[...配列, 値]</code>・<code>{ ...オブジェクト, 変える項目 }</code></td>
+<td><code>[...state.entries, entry]</code></td>
+<td>別のもの（新しく作った配列）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>新しい state でも、上書きしなかったプロパティ（<code>filter</code> など）は、前と同じ配列やオブジェクトをそのまま使います。</strong> <code>addEntry</code> が返す state は、<code>entries</code> が新しい配列で、<code>filter</code> は前と同じオブジェクトです。図3-2 は、明細 a・b がある状態に、<code>addEntry</code> で c を足したときです。</p>
 <figure><svg class="fig2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 286" width="840" height="286" role="img" aria-labelledby="fig2-t fig2-d">
   <title id="fig2-t">新しい state と、前と同じまま使われるもの</title>
   <desc id="fig2-d">左は前の state、右は addEntry が返した新しい state で、2 つは別のオブジェクト。前の state の entries は、明細 a・b の配列を指す。新しい state の entries は、明細 a・b・c の新しい配列を指す。=== で比べると、前の配列と違う。filter は、前の state も新しい state も、同じ 1 つのオブジェクトを指す。=== で比べると、同じ。</desc>
@@ -336,10 +382,15 @@
 <li>そのまま「集計」の種別を「支出」に変えると、一覧はどうなりますか。</li>
 <li>2 の後でページを読み込み直すと、追加した明細は残っていますか。</li>
 </ol>
+<p>予測を書いたら、次の順で行います。</p>
+<ol>
+<li>画面で、問いの 1 → 2 → 3 の順に試す</li>
+<li><code>App.tsx</code> を戻す（残すと、章末の改修で、追加した明細が一覧に出ず、保存もされません）</li>
+</ol>
 <details>
 <summary>答えと解説</summary>
 <ol>
-<li><strong>一覧は変わらず、日付・金額・メモの欄は空に戻ります。</strong> <code>setState</code> に渡した <code>state</code> は、前の state と同じオブジェクトです。React は変わっていないと判断し、一覧と集計を変えません。日付・金額・メモの欄は、<code>EntryForm</code> の state が空の文字列に更新されたので、空に戻ります。分類の欄も、先頭の分類に戻ります。</li>
+<li><strong>一覧は変わらず、日付・金額・メモの欄は空に戻ります。</strong> <code>setState</code> に渡した <code>state</code> は、前の state と同じオブジェクトです。React は変わっていないと判断し、<code>App</code> を再レンダーしません。日付・金額・メモの欄は、<code>EntryForm</code> の state が空の文字列に更新されたので、空に戻ります。分類の欄も、先頭の分類に戻ります。</li>
 <li><strong>追加したはずの明細が、一覧に現れます。</strong> 種別を変えると、<code>setFilter</code> が新しい state を作るので、<code>App</code> がもう一度呼ばれます。<code>push</code> で足した明細は配列に入っているので、このときに表示されます。</li>
 <li><strong>残っていません。</strong> <code>push</code> では同じ配列のままなので、保存が動きません。2 の <code>setFilter</code> も <code>{ ...state, filter: … }</code> で新しい state を作りますが、<code>entries</code> には同じ配列がそのまま入ります（3.5）。そのため、このときも保存は動きません。</li>
 </ol>
@@ -390,6 +441,11 @@
 <li><strong><code>useState</code> を <code>if</code> の外に出し、一番上で呼びます</strong>（元の 29 行目の形）。入金元の欄を表示するかどうかは、state を作るかどうかではなく、JSX の側で決めます（<code>EntryForm.tsx</code> の 86〜102行目）。</li>
 </ol>
 <p>呼ぶ回数が変わるコードを画面で試すと、React がエラーを投げ、画面が表示されなくなります。</p>
+<p><strong>答えを読んだら、次の順で戻します。</strong></p>
+<ol>
+<li>書き換えた 29〜32 行目を、元の 2 行（<code>memo</code> と <code>source</code> の <code>useState</code>）に戻す</li>
+<li><code>npm run lint R03</code> を実行する。「lint: OK」と出たら、戻せています（残すと、章末の改修で明細を追加できません）</li>
+</ol>
 </details></section>
 
 <section class="question"><h2 id="問題-6削除の流れを-dom-版と並べる"><span class="question-kind">問題</span> <span class="question-number">6</span><span class="question-title">削除の流れを DOM 版と並べる</span></h2>
@@ -488,9 +544,13 @@
 <li class="step" data-no="5">
 <p class="step-do"><code>removeEntry</code> の、明細を除く所を書き直す</p>
 <ul class="step-notes">
-<li class="step-note">19〜22 行目（<code>findIndex</code> と <code>splice</code> の 4 行）を、次の 1 行に置き換えます。<code>filter</code> は、元の配列を変えずに、条件に合う要素だけの新しい配列を作ります（本編第7章）。残すのは、<code>id</code> が違う明細です。最後の <code>return state;</code> は、<code>return { ...state, entries };</code> に替えます。間の行（月を調べる所）は、手順 6 で直します</li>
+<li class="step-note">19〜22 行目（<code>findIndex</code> と <code>splice</code> の 4 行）を、次の 1 行に置き換えます。<code>filter</code> は、元の配列を変えずに、条件に合う要素だけの新しい配列を作ります（本編第7章）。残すのは、<code>id</code> が違う明細です</li>
 </ul>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> entries</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.entries.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">entry</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#6A737D;--shiki-dark:#6A737D"> /* 残す条件 */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<ul class="step-notes">
+<li class="step-note">最後の <code>return state;</code> を、<code>return { ...state, entries };</code> に替えます。<code>entries</code> だけを新しい配列にした、新しい状態を返します</li>
+<li class="step-note">間の行（月を調べる所）は、手順 6 で直します</li>
+</ul>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
 <ul class="step-notes">
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span><code>✖</code> が、テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」の 1 つだけになる（「失敗の内容」にも出ます）</span></li>
@@ -500,7 +560,9 @@
 <p class="step-do">月の絞り込みを外す所を書き直す</p>
 <ul class="step-notes">
 <li class="step-note"><code>monthRemains</code> の行の <code>state.entries.some(…)</code> を、<code>entries.some(…)</code> に替えます。その月の明細が残っているかは、新しく作った配列で調べます（<code>state.entries</code> は、除く前のままです）</li>
-<li class="step-note"><code>if (!monthRemains) { … }</code> の 3 行を消し、代わりに、返す状態に <code>filter:</code> を足します。削除した後もその月の明細が残っていれば（<code>monthRemains</code> が <code>true</code>）、絞り込みはそのまま（<code>state.filter</code>）です。残っていなければ、月だけを <code>&quot;all&quot;</code> にした新しいオブジェクト（<code>{ ...元のオブジェクト, 変える項目 }</code> の形。本編第4章）を入れます</li>
+<li class="step-note"><code>if (!monthRemains) { … }</code> の 3 行を消します。<code>state.filter.month = &quot;all&quot;;</code> は、元のオブジェクトを書き換えています</li>
+<li class="step-note">代わりに、返す状態に <code>filter:</code> を足します。削除した後もその月の明細が残っていれば（<code>monthRemains</code> が <code>true</code>）、絞り込みはそのまま（<code>state.filter</code>）です。残っていなければ、月だけを <code>&quot;all&quot;</code> にした新しいオブジェクトにします</li>
+<li class="step-note">一部だけを変えた新しいオブジェクトは、<code>{ ...元のオブジェクト, 変える項目 }</code> で作ります（本編第4章）</li>
 </ul>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">state, entries, filter: monthRemains </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state.filter </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6A737D;--shiki-dark:#6A737D"> /* 月だけを変えた新しいオブジェクト */</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span></code></pre>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R03</span></span></code></pre>
@@ -676,7 +738,7 @@
 </ul>
 <h2 id="詳しく学ぶ">詳しく学ぶ</h2>
 <ul>
-<li>React 公式ドキュメント：<a href="https://ja.react.dev/learn/state-a-components-memory" target="_blank" rel="noopener">state：コンポーネントのメモリ</a>、<a href="https://ja.react.dev/learn/state-as-a-snapshot" target="_blank" rel="noopener">state はスナップショットである</a>、<a href="https://ja.react.dev/learn/queueing-a-series-of-state-updates" target="_blank" rel="noopener">一連の state の更新をキューに入れる</a>、<a href="https://ja.react.dev/learn/updating-objects-in-state" target="_blank" rel="noopener">state 内のオブジェクトの更新</a>、<a href="https://ja.react.dev/learn/updating-arrays-in-state" target="_blank" rel="noopener">state 内の配列の更新</a>、<a href="https://ja.react.dev/reference/react/StrictMode" target="_blank" rel="noopener"><code>&lt;StrictMode&gt;</code></a>、<a href="https://ja.react.dev/reference/rules" target="_blank" rel="noopener">React のルール</a></li>
+<li>React 公式ドキュメント：<a href="https://ja.react.dev/learn/state-a-components-memory" target="_blank" rel="noopener">state：コンポーネントのメモリ</a>、<a href="https://ja.react.dev/learn/state-as-a-snapshot" target="_blank" rel="noopener">state はスナップショットである</a>、<a href="https://ja.react.dev/learn/render-and-commit" target="_blank" rel="noopener">レンダーとコミット</a>、<a href="https://ja.react.dev/learn/queueing-a-series-of-state-updates" target="_blank" rel="noopener">一連の state の更新をキューに入れる</a>、<a href="https://ja.react.dev/learn/updating-objects-in-state" target="_blank" rel="noopener">state 内のオブジェクトの更新</a>、<a href="https://ja.react.dev/learn/updating-arrays-in-state" target="_blank" rel="noopener">state 内の配列の更新</a>、<a href="https://ja.react.dev/reference/react/StrictMode" target="_blank" rel="noopener"><code>&lt;StrictMode&gt;</code></a>、<a href="https://ja.react.dev/reference/rules" target="_blank" rel="noopener">React のルール</a></li>
 </ul>
 
       </article>

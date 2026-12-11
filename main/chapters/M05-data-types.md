@@ -9,7 +9,7 @@
 
 ## 5.1 `type` でデータの形に名前を付ける
 
-`type 名前 = 型;` と書くと、型に名前を付けられます（**型エイリアス**）。同じ形のデータを何度も使うときに、毎回書かずに済みます。型の名前は、大文字で始めるのが習慣です。
+`type 名前 = 型;` と書くと、型に名前を付けられます（**型エイリアス**）。同じ形のデータを何度も使うときに、毎回書かずに済みます。型の名前は、大文字で始めるのが慣習です（2 語以上なら、どの語も先頭を大文字にします。**パスカルケース**）。
 
 プロパティ名の後ろに `?` を付けると、省略できます。省略したプロパティを読むと `undefined` です。
 
@@ -338,6 +338,28 @@ const broken: Book = { name: "入門書", price: 2000 };
 
 ---
 
+## 5.8 型エラーの字下げされた行
+
+**型エラーが 2 行以上になったら、字下げされた行に理由が出ます。** 1 行目は「どの値を、どの型に入れられないか」だけを言います。字下げされた行は、そのうちのどこが合わないかを言います。直す所は、いちばん深く字下げされた行から決めます。
+
+```ts
+type Item = { name: string; price: number };
+
+const draft = { name: "入門書", price: "2000" };
+const item: Item = draft;
+// エラー: Type '{ name: string; price: string; }' is not assignable to type 'Item'.
+```
+
+型エラーの表示は、次の 3 行です。
+
+```
+error TS2322: Type '{ name: string; price: string; }' is not assignable to type 'Item'.
+  Types of property 'price' are incompatible.
+    Type 'string' is not assignable to type 'number'.
+```
+
+1 行目は「`draft` を `Item` に入れられない」、2 行目は「`price` が合わない」、3 行目は「`string` を `number` に入れられない」と言っています。`price` を数値の `2000` にすれば直ります。
+
 ## 問題 3：型エラーを読む
 
 `main/exercises/M05-data-types/problem-03.ts` には、次のコードが書かれています。
@@ -394,7 +416,7 @@ main/exercises/M05-data-types/problem-03.ts(21,3): error TS2322: Type '{ name: s
 
 - **エラー 1（TS2353）**：「`Record<Size, number>` のキーは `S`・`M`・`L` だけなのに、`XL` を書いている」
 - **エラー 2（TS2322）**：「`pen.memo` は `undefined` かもしれないので、`string` 型の変数に入れられない」。`pen` に `memo` を足しても、`Product` の `memo` は省略できる型のままなので、エラーは消えません。
-- **エラー 3（TS2322）**：「`Book` には `Product` の `price` も必要なのに、辞書のデータに書かれていない」。字下げされた 2 行目に理由が出ています。
+- **エラー 3（TS2322）**：「`Book` には `Product` の `price` も必要なのに、辞書のデータに書かれていない」。字下げされた 2 行目に理由が出ています（5.8）。
 
 ```ts
 const stock: Record<Size, number> = { S: 3, M: 5, L: 2 };

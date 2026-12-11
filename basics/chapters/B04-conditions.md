@@ -18,9 +18,9 @@ node basics/exercises/B04-conditions/try.js
 2 つの値を比べると、結果は `true`（正しい）か `false`（正しくない）のどちらかです。この 2 つの値を**真偽値**と呼びます。
 
 ```js
-console.log(5 > 3);  // → true
-console.log(5 < 3);  // → false
-console.log(5 >= 5); // → true
+console.log(5 > 3);   // → true
+console.log(5 < 3);   // → false
+console.log(5 >= 5);  // → true
 console.log(5 === 5); // → true
 console.log(5 !== 5); // → false
 ```

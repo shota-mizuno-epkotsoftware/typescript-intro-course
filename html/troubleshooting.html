@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="./assets/style.css?v=mx8bbk67">
-  <script src="./assets/app.js?v=mx8bbk67" defer></script>
-  <script src="./assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="./assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=mxhbwq0y">
+  <script src="./assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="./assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="./assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="troubleshooting">
   <header class="topbar">
@@ -60,6 +60,18 @@
 <tr>
 <td><code>tsc</code> や TypeScript が見つからない、と出る</td>
 <td>教材のフォルダで <code>npm install</code> を実行します</td>
+</tr>
+<tr>
+<td><code>git clone</code> の後、<code>TSLecture</code> フォルダが見つからない</td>
+<td>コマンドの最後に <code>TSLecture</code> を付けなかったときは、URL の最後の部分（<code>.git</code> の前）がフォルダの名前になっています。そのフォルダを開けば、そのまま進められます</td>
+</tr>
+<tr>
+<td>Windows で、<code>npm</code> で始まるコマンドを打つと「このシステムではスクリプトの実行が無効になっているため、ファイル …\npm.ps1 を読み込むことができません」と出る</td>
+<td>次のどちらかを行います。方法 1：ターミナルに <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> を打つ（一度打てば、次からは要りません）。方法 2：ターミナルの右上の「＋」の横の「∨」から「Command Prompt」を選び、そのターミナルに打つ（ターミナルを新しく開くたびに選びます）</td>
+</tr>
+<tr>
+<td><code>npm install</code> の最後に、<code>npm warn</code> で始まる行が並ぶ</td>
+<td>そのままで構いません。その行に <code>Run</code> で始まるコマンドが書いてあっても、打ちません</td>
 </tr>
 <tr>
 <td><code>npm error code ENOENT</code> と出る</td>
@@ -135,11 +147,15 @@
 <tbody>
 <tr>
 <td><code>npm run dev M10</code> などを打っても、ブラウザが開かない</td>
-<td>ターミナルに出た <code>http://localhost:</code> で始まるアドレスを、ブラウザで開きます</td>
+<td>ターミナルに出た <code>http://localhost:</code> で始まるアドレスを、Chrome で開きます</td>
 </tr>
 <tr>
 <td>画面に何も出ない、ボタンを押しても何も起きない</td>
 <td>開発者ツール（<code>F12</code>、Mac は <code>Command</code> + <code>Option</code> + <code>I</code>）の「コンソール」に赤いエラーがないかを見ます。<code>Error: TODO: ここを実装してください</code> なら、関数がまだ書けていません。<code>npm test M10</code> のように章ID を付けて、その章のテストを見ます</td>
+</tr>
+<tr>
+<td>開発者ツールを開かずに、画面のエラーを見たい</td>
+<td>画面のエラーは、<code>npm run dev</code> を実行したターミナルにも <code>[Unhandled error]</code> で始まる形で出ます</td>
 </tr>
 <tr>
 <td><code>console.log</code> の表示がターミナルに出ない</td>
@@ -182,11 +198,11 @@
 <td>同じアドレスで完成版やほかの章の画面を開くと、明細が保存し直され、固定費の情報が消えます（開いたときにも保存する仕組みは React 編 第6章）。付け直すときは、改修の画面（<code>npm run dev R04</code>）で、その支出を削除してから、固定費にチェックを入れて追加し直します</td>
 </tr>
 <tr>
-<td>Console の行の右端が、ファイル名ではなく <code>installHook.js</code> になる</td>
+<td>「コンソール」の行の右端が、ファイル名ではなく <code>installHook.js</code> になる</td>
 <td>React Developer Tools（ブラウザの拡張機能）を入れていると、そう表示されます。表示の中身は同じなので、そのまま読みます</td>
 </tr>
 <tr>
-<td><code>console.log</code> の表示が 2 行ずつ出る</td>
+<td><code>console.log</code> の表示が 2 行ずつ出る（または、1 行にまとまって、行の左に <code>2</code> が出る）</td>
 <td>開発中は、React がコンポーネントの関数を 2 回ずつ呼びます（React 編 第3章 3.2）。間違いではありません</td>
 </tr>
 <tr>

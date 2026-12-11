@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P06-external">
   <header class="topbar">
@@ -90,6 +90,9 @@
 </tr>
 </tbody>
 </table></div>
+<blockquote class="note">
+<p><strong>1 ページ版で改修 2 を済ませた人</strong>：章末の改修は飛ばします。問題は、そのまま試せます。問題で <code>src/try.ts</code> を作ったら、章を終えるときに消します。<code>categories.ts</code> の行番号は、改修の前のものです。</p>
+</blockquote>
 <h2 id="62-検査せずに使うと">6.2 検査せずに使うと</h2>
 <section class="question"><h3 id="問題-1"><span class="question-kind">問題</span> <span class="question-number">1</span></h3>
 <p><code>JSON.parse</code> は JSON の文字列をデータにします（本編第2章）。次のコードは、保存された明細を <code>JSON.parse</code> で読み込み、結果を検査せずにそのまま返す書き方です（このアプリのコードではありません）。</p>
@@ -359,7 +362,7 @@
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> data</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> unknown</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> response.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">json</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> parseCategories</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(data);</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-<p><code>fetch(URL)</code> は、サーバーにデータを取りに行く、ブラウザの機能です。時間がかかるので、Promise を返します（本編第9章）。使っている書き方は次のとおりです。</p>
+<p><code>fetch(URL)</code> は、サーバーにデータを取りに行く、ブラウザの機能です。時間がかかるので、Promise を返します（<code>fetch</code> は本編第11章、Promise は本編第9章）。使っている書き方は次のとおりです。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -708,8 +711,13 @@
 </li>
 </ol>
 <p>成功しても失敗しても最後は <code>update(setCategories(...))</code> です。読み込みの結果も、状態（<code>state.categories</code>）に入れて、<code>render</code> に表示させています（第2章の問題 7）。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/categories.ts</code> で、<code>&quot;./categories.json&quot;</code> を <code>&quot;./categorie.json&quot;</code> に変えて、画面とコンソールを見ます。</p>
-<p>この手順では、エラーは 16 行目ではなく、18 行目で投げられます。開発用のサーバーが、見つからないファイルの代わりに <code>index.html</code> の中身を「成功」として返すためです。Network のタブで、<code>categorie.json</code> の返事の中身が HTML になっていることを見てください。URL を変えたままだと、章末の改修で報告の不具合を再現できません。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>src/categories.ts</code> で、<code>&quot;./categories.json&quot;</code> を <code>&quot;./categorie.json&quot;</code> に変える</li>
+<li>画面とコンソールを見る。Network のタブで、<code>categorie.json</code> の返事の中身が HTML になっていることも見る</li>
+<li>URL を <code>&quot;./categories.json&quot;</code> に戻す（変えたままだと、章末の改修で報告の不具合を再現できません）</li>
+</ol>
+<p>この手順では、エラーは 16 行目ではなく、18 行目で投げられます。開発用のサーバーが、見つからないファイルの代わりに <code>index.html</code> の中身を「成功」として返すためです。</p>
 </details></section>
 
 <section class="question"><h3 id="問題-8"><span class="question-kind">問題</span> <span class="question-number">8</span></h3>
@@ -905,6 +913,7 @@
 <p class="step-do"><code>categories.json</code> の、サーバーから返ってきた中身を見る</p>
 <ul class="step-notes">
 <li class="step-note">開発者ツールの Network のタブを開いてから、ページを読み込み直します</li>
+<li class="step-note">Network のタブを使わずに、<code>practice/exercises/P06-external/public/categories.json</code> をエディタで開いてもかまいません（サーバーは、このファイルをそのまま返します）</li>
 <li class="step-note">一覧の <code>categories.json</code> の行を選ぶと、右に出る「Response」のタブに、返ってきた中身が出ます（問題 5 の答えの中の図6-1 の ②・③）</li>
 <li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>中身に <code>100</code>、<code>null</code>、<code>&quot;&quot;</code>、2 つ目の <code>&quot;食費&quot;</code> が見える</span></li>
 </ul>
@@ -912,7 +921,9 @@
 <li class="step" data-no="3">
 <p class="step-do">返ってきたデータが、どの関数を通って選択欄に入るかをたどり、原因の場所を見つける</p>
 <ul class="step-notes">
-<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span><code>100</code> や <code>&quot;&quot;</code> を取り除く検査が、どの関数にないかを言える（答えは、解答例のリンクの下の折りたたみ「コラム: 型チェックに通るのに…」）</span></li>
+<li class="step-note">15 分ほど探して見つからなければ、解答例のリンクの下の折りたたみ「コラム: 型チェックに通るのに…」を開きます</li>
+<li class="step-note">見つかった人も、改修を終えたら開いて、型チェックに通った理由を読みます</li>
+<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span><code>100</code> や <code>&quot;&quot;</code> を取り除く検査が、どの関数にないかを言える</span></li>
 </ul>
 </li>
 </ol>
@@ -922,7 +933,7 @@
 <p class="step-do">画面を <code>Ctrl</code> + <code>C</code> で止め、<code>practice/exercises/P06-external/src/</code> の中の、原因のファイルを直す</p>
 <ul class="step-notes">
 <li class="step-note"><code>public/categories.json</code> は書き換えません</li>
-<li class="step-note">残した分類は、元のデータの順番のままにします</li>
+<li class="step-note">残すのは、文字列で、空でなく、まだ残していないものです。順番は元のデータのままにします</li>
 <li class="step-note"><code>配列.includes(値)</code> は、配列にその値が入っていれば <code>true</code> を返します（第5章の <code>listMonths</code> で使われています）</li>
 <li class="step-note">空の配列は、<code>const 名前: string[] = [];</code> と型を書いて用意します</li>
 <li class="step-note">重複を除くには、<code>for...of</code> で 1 つずつ見て、空の配列にまだ入っていないものだけを足します</li>
@@ -1092,7 +1103,7 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre></details>
 <details>
 <summary>コラム: 型チェックに通るのに、なぜ間違ったデータが通ったのか（手順 3 で理由を考えてから開いてください）</summary>
-<p>改修用フォルダの <code>parseCategories</code> は、<code>return data.categories;</code> と、配列をそのまま返していました。戻り値の型は <code>string[]</code> なのに型エラーになりません。<code>Array.isArray</code> で検査した後の <code>data.categories</code> の型は、<code>any[]</code>（中身が何でもよい配列）です。<code>any</code> は型チェックをすり抜けます。配列であることは検査しましたが、中身までは検査していませんでした。</p>
+<p>原因は、改修用フォルダの <code>src/categories.ts</code> の <code>parseCategories</code> です。最後の行が <code>return data.categories;</code> で、配列の中身を検査せずにそのまま返していました。戻り値の型は <code>string[]</code> なのに型エラーになりません。<code>Array.isArray</code> で検査した後の <code>data.categories</code> の型は、<code>any[]</code>（中身が何でもよい配列）です。<code>any</code> は型チェックをすり抜けます。配列であることは検査しましたが、中身までは検査していませんでした。</p>
 </details>
 </section>
 <hr>

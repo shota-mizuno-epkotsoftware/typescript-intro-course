@@ -7,7 +7,10 @@
 
 ## 3.1 読む範囲と、この章の決まり
 
-完成版の `react/app/src/App.tsx` の `useState` と状態を更新する関数（27〜57行目の `useEffect` は第6章で読みます）、`state.ts` の `addEntry`・`removeEntry`、`components/EntryForm.tsx` の `useState` の並びを読みます。改修用フォルダ（`react/exercises/R03-state/`）の家計簿では、削除の改修をまだしていなければ、「削除」を押しても明細が消えません。章の最後の改修で直すので、それまでは追加と絞り込みで試します。画面は次のコマンドで起動します。
+完成版の `react/app/src/App.tsx` の `useState` と状態を更新する関数（27〜57行目の `useEffect` は第6章で読みます）、`state.ts` の `addEntry`・`removeEntry`、`components/EntryForm.tsx` の `useState` の並びを読みます。改修用フォルダ（`react/exercises/R03-state/`）の家計簿では、削除の改修をまだしていなければ、「削除」を押しても明細が消えません。章の最後の改修で直すので、それまでは追加と絞り込みで試します。
+> **1 ページ版で改修 2 を済ませた人**：章末の改修は飛ばします。改修用フォルダの「削除」は、押すと明細が消える状態です。問題 4 は、1 ページ版の問題 2 と同じなので、飛ばしてかまいません。
+
+画面は次のコマンドで起動します。
 
 ```sh
 npm run dev R03
@@ -48,7 +51,11 @@ export function App({ initialEntries }: AppProps) {
 - `useState(最初の値)` は、呼ばれるたびに、「今の値」と「更新する関数」の 2 つが入った配列を返します。25 行目は、それを分割代入（本編第4章）で `state` と `setState` に取り出しています。
 - 関数の中の普通の変数は、呼ばれるたびに作り直されます。state は React が関数の外で覚えているので、関数がもう一度呼ばれても消えません。`useState` の引数（最初の値）が使われるのは、最初に呼ばれたときだけです。
 
-`setState` を呼ぶと、React が新しい値を覚え、`App` をもう一度呼びます（第1章の図1-1 の ②〜④）。このとき `useState` は、覚えている新しい値を返します（60 行目の、関数を渡す形は 3.4 で読みます）。React がコンポーネントの関数を呼んで JSX を受け取ることを**レンダー**、state の更新でもう一度呼ぶことを**再レンダー**と呼びます（英語の表示では `render`）。もう一度呼ばれるのは、その state を持つコンポーネントと、その JSX の中に置いたコンポーネントです。このアプリでは、`App` が呼ばれると、`EntryForm` や `EntryList` も、`EntryList` の中の `EntryItem` も呼ばれます。
+`setState` を呼ぶと、React が新しい値を覚え、`App` をもう一度呼びます（第1章の図1-1 の ②〜④）。このとき `useState` は、覚えている新しい値を返します（60 行目の、関数を渡す形は 3.4 で読みます）。
+
+React がコンポーネントの関数を呼んで JSX を受け取ることを**レンダー**、state の更新でもう一度呼ぶことを**再レンダー**と呼びます（英語の表示では `render`）。
+
+**再レンダーされるのは、その state を持つコンポーネントと、その JSX の中に置いたコンポーネントです。** このアプリでは、`App` が呼ばれると、`EntryForm` や `EntryList` も、`EntryList` の中の `EntryItem` も呼ばれます。
 
 **開発中は、React がコンポーネントの関数を 2 回ずつ呼びます。** 原因は、`main.tsx` で `App` を `<StrictMode>` で囲んでいることです。余分に 1 回呼んで、2 回呼ぶと結果が変わる書き方に気づきやすくするための仕組みです。ボタンを 1 回押したときの処理（`handleAdd` など）は、開発中でも 1 回です。`main.tsx` には、保存した明細を読み込んで（`loadEntries()`）、`App` に props の `initialEntries` で渡す役目もあります。
 
@@ -74,7 +81,7 @@ createRoot(root).render(
 - 「集計」の月と種別は、`App` の state の `filter` が持っています。種別を変えると、`App.tsx` の 72 行目の `setState` が呼ばれます。
 - 金額の欄に打った文字は、`EntryForm.tsx` の 27 行目の state が持っています。1 文字打つたびに `setAmount` が呼ばれ、この state が更新されます（仕組みは第4章で読みます）。
 
-次のとき、Console に「App が呼ばれた」は何行出ますか。同じ表示が続けて出ても、全部数えます。Console が同じ表示をまとめて横に回数を出すときは、その数を読みます。
+次のとき、Console に「App が呼ばれた」は何行出ますか。同じ表示が続けて出ても、全部数えます。Console が同じ表示を 1 行にまとめて、行の左に回数（`2` など）を出すときは、その回数を数えます。
 
 1. ページを開いてから、分類の選択肢が出るまで
 2. 「集計」の種別を「支出」に変えたとき（フォームの種別ではありません）
@@ -124,9 +131,13 @@ DOM 版の `update`（3.2 の抜粋）を思い出して、説明の前に予測
 
 **`setState` を呼んでも、その回の `state` は変わりません。** `setState` は、「次はこの値で呼んでください」と React に頼むだけです。新しい値が入るのは、次の回の `state` です。
 
-`App` が呼ばれる 1 回 1 回を、ここでは「回」と呼びます。`state` と `handleAdd` という変数は、回ごとに新しく作られます。関数は、作られた場所の変数を覚えています（**クロージャ**。本編第3章の 3.4）。ある回に作られた `handleAdd` が読むのは、その回の `state` です。少し待っても、新しい値にはなりません。`handleAdd` は、`EntryForm` に `onAdd` という名前の props で渡してあります。図3-1 は、問題 2 の 1 件目の追加です（図では、`"追加の直後"` の文字を省いています）。
+`App` が呼ばれる 1 回 1 回を、ここでは「回」と呼びます。図3-1 の左右の枠が、1 回ずつです。図は、問題 2 の 1 件目の追加です（図では、`"追加の直後"` の文字を省いています）。
 
 ![左右に 2 つの枠がある。左は前の回に呼ばれた App で、state.entries は明細 2 件。その回に作った handleAdd は、この state を覚えている。handleAdd の中で setState を呼ぶと、「次はこの値で」と React に頼み、矢印が右の枠の state に向かう。その後の console.log(state.entries.length) は、覚えている左の state を読むので 2 を出す。右は次の回に呼ばれた App で、state.entries は明細 3 件。handleAdd も新しく作られ、右の state を覚えている。下の EntryForm の onAdd は、右の新しい handleAdd を指している。次に「追加」を押すと、右の handleAdd が動く。](images/R03-snapshot.svg "図3-1 state は、その回の値のまま")
+
+- 明細を覚えているのは React です。変数の `state` は、その回に `App` が React から受け取った値です。
+- `handleAdd` も回ごとに作られ、作られた回の `state` を読みます。関数は、作られた場所の変数を覚えています（**クロージャ**。本編第3章の 3.4）。少し待っても、新しい値にはなりません。
+- `handleAdd` は、`EntryForm` に `onAdd` という名前の props で渡してあります。次の回には、新しい `handleAdd` が渡ります。
 
 ## 問題 3：続けて 2 回更新する
 
@@ -157,17 +168,22 @@ DOM 版の `update`（3.2 の抜粋）を思い出して、説明の前に予測
 
 ## 3.4 前の state から次の state を作るときは、関数を渡す
 
-`setState` には、新しい値の代わりに、「前の state を受け取って、次の state を返す関数」を渡せます。React は、その時点でいちばん新しい state を引数に入れて、この関数を呼びます。問題 3 の `handleAdd` の 2 行を次のように変えて試し、終わったら `App.tsx` を戻します。
+`setState` には、新しい値の代わりに、「前の state を受け取って、次の state を返す関数」を渡せます。React は、その時点でいちばん新しい state を引数（`prev`）に入れて、この関数を呼びます。
 
 ```tsx
     setState((prev) => addEntry(prev, entry));
-    setState((prev) => addEntry(prev, copy));
+    setState((prev) => addEntry(prev, copy)); // prev には、entry がもう入っている
     // 画面: 明細が 2 件増える
 ```
 
+- 1 つ目の関数の `prev` は、追加する前の state です。2 つ目の関数の `prev` には、1 つ目が返した、`entry` を足した後の state が入ります。そこに `copy` を足すので、2 件とも残ります。
+- 完成版の `handleAdd`〜`handleRemove`（`App.tsx` の 59〜77 行目）は、どれもこの形です。
+
+問題 3 の `handleAdd` の 2 行を上のように変えて、2 件増えることを見ます。見たら `App.tsx` を戻します。
+
 ## 3.5 state は書き換えず、新しく作る
 
-**配列やオブジェクトの state を更新するときは、元を変えずに、新しい配列やオブジェクトを作って渡します。** React は、前の state と、`setState` で渡された新しい state を `===` で比べて、変わったかを判断します。正確には `Object.is` という比べ方で、配列やオブジェクトでは `===` と同じ結果です。配列やオブジェクトの `===` は、中身ではなく、同じものかどうかを比べます（本編第4章）。`push` で中身を足しても、配列は同じもののままです。元の配列を書き換える `push`・`splice` は使わず、新しい配列を作る `filter`・`[...配列]` を使います。実践編の `state.ts` の関数（`addEntry`・`setFilter` など）は、元の state を変えずに新しい state を返します。画面を変えるには、その戻り値を `setState` に渡します。
+**配列やオブジェクトの state を更新するときは、元を変えずに、新しい配列やオブジェクトを作って渡します。** 実践編の `state.ts` の関数（`addEntry`・`setFilter` など）は、元の state を変えずに新しい state を返します。画面を変えるには、その戻り値を `setState` に渡します。
 
 `react/app/src/state.ts`（14〜16行目）
 
@@ -177,7 +193,19 @@ export function addEntry(state: AppState, entry: Entry): AppState {
 }
 ```
 
-**新しい state でも、上書きしなかったプロパティ（`filter` など）は、前と同じ配列やオブジェクトをそのまま使います。** `addEntry` が返す state は、`entries` が新しい配列で、`filter` は前と同じオブジェクトです（図3-2）。
+- 外側の `{ ...state, … }` は、前の state のプロパティを並べてから、`entries` と `formErrors` を上書きします。
+- 内側の `[...state.entries, entry]` は、前の明細を並べて、最後に 1 件足した新しい配列です（スプレッド構文。本編第4章）。
+
+React は、前の state と、`setState` で渡された新しい state を `===` で比べて、変わったかを判断します。正確には `Object.is` という比べ方で、配列やオブジェクトでは `===` と同じ結果です。配列やオブジェクトの `===` は、中身ではなく、同じものかどうかを比べます（本編第4章）。
+
+React が比べるのは、state 全体（外側のオブジェクト）です。下の表は、その中の明細の配列だけを取り出して比べたものです。
+
+| | 書き方 | 明細を足す例 | 操作の後の明細の配列を、元の `state.entries` と `===` で比べると |
+| --- | --- | --- | --- |
+| 元を書き換える（使わない） | `push`・`splice`、プロパティへの代入 | `state.entries.push(entry)` | 同じもの（中身を足しても、同じ配列のまま） |
+| 新しく作る（使う） | `filter`・`map`・`[...配列, 値]`・`{ ...オブジェクト, 変える項目 }` | `[...state.entries, entry]` | 別のもの（新しく作った配列） |
+
+**新しい state でも、上書きしなかったプロパティ（`filter` など）は、前と同じ配列やオブジェクトをそのまま使います。** `addEntry` が返す state は、`entries` が新しい配列で、`filter` は前と同じオブジェクトです。図3-2 は、明細 a・b がある状態に、`addEntry` で c を足したときです。
 
 ![左は前の state、右は addEntry が返した新しい state で、2 つは別のオブジェクト。前の state の entries は、明細 a・b の配列を指す。新しい state の entries は、明細 a・b・c の新しい配列を指す。=== で比べると、前の配列と違う。filter は、前の state も新しい state も、同じ 1 つのオブジェクトを指す。=== で比べると、同じ。](images/R00-new-state.svg "図3-2 新しい state と、前と同じまま使われるもの")
 
@@ -199,10 +227,15 @@ export function addEntry(state: AppState, entry: Entry): AppState {
 2. そのまま「集計」の種別を「支出」に変えると、一覧はどうなりますか。
 3. 2 の後でページを読み込み直すと、追加した明細は残っていますか。
 
+予測を書いたら、次の順で行います。
+
+1. 画面で、問いの 1 → 2 → 3 の順に試す
+2. `App.tsx` を戻す（残すと、章末の改修で、追加した明細が一覧に出ず、保存もされません）
+
 <details>
 <summary>答えと解説</summary>
 
-1. **一覧は変わらず、日付・金額・メモの欄は空に戻ります。** `setState` に渡した `state` は、前の state と同じオブジェクトです。React は変わっていないと判断し、一覧と集計を変えません。日付・金額・メモの欄は、`EntryForm` の state が空の文字列に更新されたので、空に戻ります。分類の欄も、先頭の分類に戻ります。
+1. **一覧は変わらず、日付・金額・メモの欄は空に戻ります。** `setState` に渡した `state` は、前の state と同じオブジェクトです。React は変わっていないと判断し、`App` を再レンダーしません。日付・金額・メモの欄は、`EntryForm` の state が空の文字列に更新されたので、空に戻ります。分類の欄も、先頭の分類に戻ります。
 2. **追加したはずの明細が、一覧に現れます。** 種別を変えると、`setFilter` が新しい state を作るので、`App` がもう一度呼ばれます。`push` で足した明細は配列に入っているので、このときに表示されます。
 3. **残っていません。** `push` では同じ配列のままなので、保存が動きません。2 の `setFilter` も `{ ...state, filter: … }` で新しい state を作りますが、`entries` には同じ配列がそのまま入ります（3.5）。そのため、このときも保存は動きません。
 
@@ -271,6 +304,11 @@ lint: エラー 1 件、警告 0 件
 3. **`useState` を `if` の外に出し、一番上で呼びます**（元の 29 行目の形）。入金元の欄を表示するかどうかは、state を作るかどうかではなく、JSX の側で決めます（`EntryForm.tsx` の 86〜102行目）。
 
 呼ぶ回数が変わるコードを画面で試すと、React がエラーを投げ、画面が表示されなくなります。
+
+**答えを読んだら、次の順で戻します。**
+
+1. 書き換えた 29〜32 行目を、元の 2 行（`memo` と `source` の `useState`）に戻す
+2. `npm run lint R03` を実行する。「lint: OK」と出たら、戻せています（残すと、章末の改修で明細を追加できません）
 
 </details>
 
@@ -343,17 +381,21 @@ lint: エラー 1 件、警告 0 件
 #### 直す
 
 5. `removeEntry` の、明細を除く所を書き直す
-   - 19〜22 行目（`findIndex` と `splice` の 4 行）を、次の 1 行に置き換えます。`filter` は、元の配列を変えずに、条件に合う要素だけの新しい配列を作ります（本編第7章）。残すのは、`id` が違う明細です。最後の `return state;` は、`return { ...state, entries };` に替えます。間の行（月を調べる所）は、手順 6 で直します
+   - 19〜22 行目（`findIndex` と `splice` の 4 行）を、次の 1 行に置き換えます。`filter` は、元の配列を変えずに、条件に合う要素だけの新しい配列を作ります（本編第7章）。残すのは、`id` が違う明細です
    ```ts
      const entries = state.entries.filter((entry) => /* 残す条件 */);
    ```
+   - 最後の `return state;` を、`return { ...state, entries };` に替えます。`entries` だけを新しい配列にした、新しい状態を返します
+   - 間の行（月を調べる所）は、手順 6 で直します
    ```sh
    npm test R03
    ```
    - **こうなれば OK**：`✖` が、テスト「絞り込み中の月の明細がなくなったら、月の絞り込みを外す」の 1 つだけになる（「失敗の内容」にも出ます）
 6. 月の絞り込みを外す所を書き直す
    - `monthRemains` の行の `state.entries.some(…)` を、`entries.some(…)` に替えます。その月の明細が残っているかは、新しく作った配列で調べます（`state.entries` は、除く前のままです）
-   - `if (!monthRemains) { … }` の 3 行を消し、代わりに、返す状態に `filter:` を足します。削除した後もその月の明細が残っていれば（`monthRemains` が `true`）、絞り込みはそのまま（`state.filter`）です。残っていなければ、月だけを `"all"` にした新しいオブジェクト（`{ ...元のオブジェクト, 変える項目 }` の形。本編第4章）を入れます
+   - `if (!monthRemains) { … }` の 3 行を消します。`state.filter.month = "all";` は、元のオブジェクトを書き換えています
+   - 代わりに、返す状態に `filter:` を足します。削除した後もその月の明細が残っていれば（`monthRemains` が `true`）、絞り込みはそのまま（`state.filter`）です。残っていなければ、月だけを `"all"` にした新しいオブジェクトにします
+   - 一部だけを変えた新しいオブジェクトは、`{ ...元のオブジェクト, 変える項目 }` で作ります（本編第4章）
    ```ts
      return { ...state, entries, filter: monthRemains ? state.filter : /* 月だけを変えた新しいオブジェクト */ };
    ```
@@ -443,4 +485,4 @@ lint: エラー 1 件、警告 0 件
 
 ## 詳しく学ぶ
 
-- React 公式ドキュメント：[state：コンポーネントのメモリ](https://ja.react.dev/learn/state-a-components-memory)、[state はスナップショットである](https://ja.react.dev/learn/state-as-a-snapshot)、[一連の state の更新をキューに入れる](https://ja.react.dev/learn/queueing-a-series-of-state-updates)、[state 内のオブジェクトの更新](https://ja.react.dev/learn/updating-objects-in-state)、[state 内の配列の更新](https://ja.react.dev/learn/updating-arrays-in-state)、[`<StrictMode>`](https://ja.react.dev/reference/react/StrictMode)、[React のルール](https://ja.react.dev/reference/rules)
+- React 公式ドキュメント：[state：コンポーネントのメモリ](https://ja.react.dev/learn/state-a-components-memory)、[state はスナップショットである](https://ja.react.dev/learn/state-as-a-snapshot)、[レンダーとコミット](https://ja.react.dev/learn/render-and-commit)、[一連の state の更新をキューに入れる](https://ja.react.dev/learn/queueing-a-series-of-state-updates)、[state 内のオブジェクトの更新](https://ja.react.dev/learn/updating-objects-in-state)、[state 内の配列の更新](https://ja.react.dev/learn/updating-arrays-in-state)、[`<StrictMode>`](https://ja.react.dev/reference/react/StrictMode)、[React のルール](https://ja.react.dev/reference/rules)

@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R02-components">
   <header class="topbar">
@@ -47,6 +47,9 @@
 <li>条件で表示を変える書き方と、思いがけないものが表示される場合</li>
 </ul></section>
 <details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#21-読む範囲">2.1 読む範囲</a></li><li><a href="#22-コンポーネントはjsx-を返す関数">2.2 コンポーネントは、JSX を返す関数</a></li><li><a href="#問題-1型エラーを読む">問題 1：型エラーを読む</a></li><li><a href="#23-配列は-map-で並べkey-を付ける">2.3 配列は map で並べ、key を付ける</a></li><li><a href="#問題-2警告を読む">問題 2：警告を読む</a></li><li><a href="#24-条件で表示を変える">2.4 条件で表示を変える</a></li><li><a href="#問題-3支出があるときだけ見出しを出す">問題 3：支出があるときだけ見出しを出す</a></li><li><a href="#問題-4props-をたどる">問題 4：props をたどる</a></li><li><a href="#改修大きな支出を目立たせる">改修：大きな支出を目立たせる</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
+<blockquote class="note">
+<p><strong>1 ページ版を読んだ人</strong>：問題 3 は、1 ページ版の問題 1 と同じなので、飛ばしてかまいません。</p>
+</blockquote>
 <h2 id="21-読む範囲">2.1 読む範囲</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -100,10 +103,77 @@
 <ul>
 <li>タグに書いた属性は、1 つのオブジェクトにまとまって、関数の引数に渡ります。このオブジェクトを <strong>props</strong> と呼びます。<code>App.tsx</code> の 105 行目では、<code>EntryList</code> に、<code>entries</code> と <code>onRemove</code> の 2 つのプロパティを持つオブジェクトが渡ります。</li>
 <li>受け取る側は、引数の props から <code>entries</code> と <code>onRemove</code> を分割代入（本編第4章）で取り出しています。この例では、props の型を <code>type</code> で書いています。</li>
-<li>小文字で始まるタグ（<code>&lt;section&gt;</code>・<code>&lt;h2&gt;</code>）は、HTML の要素です。大文字で始まるタグは、コンポーネントです。コンポーネントの名前は、必ず大文字で始めます。</li>
+<li>小文字で始まるタグ（<code>&lt;section&gt;</code>・<code>&lt;h2&gt;</code>）は、HTML の要素です。大文字で始まるタグは、コンポーネントです。コンポーネントの名前は、必ず大文字で始めます（パスカルケース）。</li>
 <li>props の名前は、自分で決めます。<code>onRemove</code> は、<code>EntryList</code> の作者が決めた名前で、HTML の決まった属性ではありません。値には、関数も渡せます。</li>
 <li>props は書き換えません。受け取った値から JSX を作るだけにします。子に届く配列やオブジェクトは、コピーではなく、親が渡したものそのものです（本編第4章）。書き換えると、親の配列やオブジェクトを書き換えることになります（何が起きるかは、第3章の 3.5 と問題 4）。</li>
 </ul>
+<p>図2-1 は、同じ動きを、props が <code>entries</code> 1 つだけの <code>Summary</code>（第1章の 1.3 で読んだコンポーネント。<code>App.tsx</code> の 100 行目）で描いたものです。</p>
+<figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 262" width="840" height="262" role="img" aria-labelledby="fig1-t fig1-d">
+  <title id="fig1-t">タグを書くと、React が関数を呼ぶ</title>
+  <desc id="fig1-d">左は親の App.tsx の 100 行目で、JSX の中に Summary のタグを書いている。属性の entries は子が受け取る名前、波かっこの中の visibleEntries は親の変数。右は子の Summary.tsx の 9 行目で、関数 Summary が引数の props から entries を取り出し、JSX を返す。左から右への矢印は、React が Summary を呼び、visibleEntries の配列を entries という名前で渡すこと。右から左への矢印は、Summary が返した JSX が、タグを書いた場所に入ること。</desc>
+  <style>
+.fig1 .txt { fill: #1f2937; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; font-size: 13px; }
+.fig1 .sub { fill: #4b5563; font-size: 11.5px; }
+.fig1 .head { font-weight: 700; }
+.fig1 .code { fill: #1f2937; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.fig1 .small { font-size: 11.5px; }
+.fig1 .var { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+.fig1 .obj { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+.fig1 .line2 { fill: none; stroke: #64748b; stroke-width: 1.8; }
+.fig1 .tip2 { fill: #64748b; }
+
+    @media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .fig1 .txt, :root:not([data-theme="light"]) .fig1 .code { fill: #e5e7eb; }
+:root:not([data-theme="light"]) .fig1 .sub { fill: #9ca3af; }
+:root:not([data-theme="light"]) .fig1 .var { fill: #1e293b; stroke: #64748b; }
+:root:not([data-theme="light"]) .fig1 .obj { fill: #172554; stroke: #60a5fa; }
+:root:not([data-theme="light"]) .fig1 .line2 { stroke: #94a3b8; }
+:root:not([data-theme="light"]) .fig1 .tip2 { fill: #94a3b8; }
+
+    }
+:root[data-theme="dark"] .fig1 .txt, :root[data-theme="dark"] .fig1 .code { fill: #e5e7eb; }
+:root[data-theme="dark"] .fig1 .sub { fill: #9ca3af; }
+:root[data-theme="dark"] .fig1 .var { fill: #1e293b; stroke: #64748b; }
+:root[data-theme="dark"] .fig1 .obj { fill: #172554; stroke: #60a5fa; }
+:root[data-theme="dark"] .fig1 .line2 { stroke: #94a3b8; }
+:root[data-theme="dark"] .fig1 .tip2 { fill: #94a3b8; }
+
+    </style>
+  <defs>
+    <marker id="fig1-a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip2" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- 行き：React が Summary を呼ぶ -->
+  <text class="txt" x="420" y="20" text-anchor="middle">① React が <tspan class="code">Summary</tspan> を呼び、<tspan class="code">visibleEntries</tspan> の配列を <tspan class="code">entries</tspan> という名前で渡す</text>
+  <path class="line2" d="M250,62 C300,30 520,30 570,62" marker-end="url(#fig1-a3)"/>
+
+  <!-- 親 -->
+  <rect class="var" x="16" y="66" width="352" height="130" rx="10"/>
+  <text class="txt head" x="30" y="90">親</text>
+  <text class="code small" x="54" y="90">App.tsx</text>
+  <text class="txt sub" x="110" y="90">（100 行目）</text>
+  <rect class="obj" x="30" y="102" width="324" height="34" rx="8"/>
+  <text class="code" x="44" y="124">&lt;Summary entries={visibleEntries} /&gt;</text>
+  <text class="code small" x="44" y="160">entries</text>
+  <text class="txt sub" x="158" y="160">子が受け取る名前</text>
+  <text class="code small" x="44" y="180">visibleEntries</text>
+  <text class="txt sub" x="158" y="180">親の変数（渡す値）</text>
+
+  <!-- 子 -->
+  <rect class="var" x="438" y="66" width="386" height="130" rx="10"/>
+  <text class="txt head" x="452" y="90">子</text>
+  <text class="code small" x="476" y="90">Summary.tsx</text>
+  <text class="txt sub" x="560" y="90">（9 行目）</text>
+  <rect class="obj" x="452" y="102" width="358" height="80" rx="8"/>
+  <text class="code" x="464" y="124">function Summary({ entries }: SummaryProps) {</text>
+  <text class="code" x="479" y="146">return ( &lt;&gt; … &lt;/&gt; );</text>
+  <text class="txt sub" x="664" y="146">集計の JSX を返す</text>
+  <text class="code" x="464" y="168">}</text>
+
+  <!-- 戻り：返した JSX が入る -->
+  <path class="line2" d="M570,200 C520,232 300,232 250,200" marker-end="url(#fig1-a3)"/>
+  <text class="txt" x="420" y="252" text-anchor="middle">② 返した JSX が、タグを書いた場所（「集計」の区画）に入る</text>
+</svg><figcaption>図2-1 タグを書くと、React が関数を呼ぶ</figcaption></figure>
 <blockquote class="note">
 <p><strong>DOM 版では</strong>
 画面の部分ごとに、<code>renderList(entries, elements)</code> のような関数を作り、<code>render</code> から呼んでいました。React 版では、関数を自分では呼ばず、タグの形で書きます。</p>
@@ -180,7 +250,7 @@
 <li>型チェック（<code>npm run typecheck R02</code>）は、エラーを出すと思いますか。</li>
 <li>一覧は、表示されると思いますか。</li>
 </ol>
-<p>予測を書いたら、15 行目から <code>key={entry.id}</code> を消して試します。画面で一覧を、開発者ツールの Console で警告を見ます。<code>npm run typecheck R02</code> も実行します。</p>
+<p>予測を書いたら、15 行目から <code>key={entry.id}</code> を消して試します。問題 1 で消した <code>onRemove={onRemove}</code> は、先に戻しておきます。一覧には、明細を 1 件以上表示しておきます。画面で一覧を、開発者ツールの Console で警告を見ます。<code>npm run typecheck R02</code> も実行します。</p>
 <details>
 <summary>答えと解説</summary>
 <ol>
@@ -229,11 +299,17 @@
 <li>支出が 1 件もないとき、この行は何を表示しますか。</li>
 <li>ねらいどおりに動くようにするには、どう直しますか。</li>
 </ol>
-<p>予測を書いたら、<code>Summary.tsx</code> の 22 行目を上のコードに書き換えて試します。支出があるときと 1 件もないときで、見出しの所に何が表示されるかを画面で見ます。</p>
+<p>予測を書いたら、次の順で行います。</p>
+<ol>
+<li><code>Summary.tsx</code> の 22 行目を上のコードに書き換える</li>
+<li>支出があるときと 1 件もないときで、見出しの所に何が表示されるかを画面で見る
 <ul>
-<li>支出が 1 件もなければ、先に 1 件追加し、「集計」の月を「すべて」にします。</li>
-<li>「集計」の種別（入力フォームの種別ではありません）を「すべて」にすると支出がある状態、「収入」にすると支出が 1 件もない状態になります。</li>
+<li>支出が 1 件もなければ、先に 1 件追加し、「集計」の月を「すべて」にします</li>
+<li>「集計」の種別（入力フォームの種別ではありません）を「すべて」にすると支出がある状態、「収入」にすると支出が 1 件もない状態になります</li>
 </ul>
+</li>
+<li>22 行目を戻す</li>
+</ol>
 <details>
 <summary>答えと解説</summary>
 <ol>

@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="main/chapters/M06-narrowing">
   <header class="topbar">
@@ -156,7 +156,7 @@
 言語やライブラリが返す値は、そのまま扱います。自分の関数が「無効」を返すとき、この教材は実践編のアプリに合わせて <code>null</code> を使います。サバイバルTypeScript は、こだわりがなければ <code>undefined</code> を使うことを勧めています。どちらにそろえるかは、プロジェクトで決めます。</p>
 </blockquote>
 <h2 id="62--と--で既定値を決める">6.2 <code>??</code> と <code>||</code> で既定値を決める</h2>
-<p><code>a ?? b</code> と <code>a || b</code> は、どちらも「<code>a</code> がなければ <code>b</code> を使う」書き方です。違いは、何を「ない」と扱うかです。</p>
+<p><code>a ?? b</code>（Nullish coalescing 演算子）と <code>a || b</code> は、どちらも「<code>a</code> がなければ <code>b</code> を使う」書き方です。違いは、何を「ない」と扱うかです。</p>
 <ul>
 <li><code>??</code> は、左が <code>null</code> か <code>undefined</code> のときだけ右を使います</li>
 <li><code>||</code> は、左が <code>false</code> として扱われる値のとき右を使います</li>

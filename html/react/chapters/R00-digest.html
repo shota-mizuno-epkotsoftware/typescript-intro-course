@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R00-digest">
   <header class="topbar">
@@ -158,7 +158,7 @@
 <li>React が、コンポーネントの関数をもう一度呼びます。関数は、新しい状態から <strong>JSX</strong>（HTML のタグに似た書き方）を返します。</li>
 <li>React が、前の JSX と違う所だけを、画面に反映します。</li>
 </ol>
-<p>① の関数は自分で書き、その中から、React が用意した <code>setState</code> を呼びます（②）。③〜⑤ は React がします。④ で呼ばれるコンポーネントの関数も自分で書きますが、いつ呼ぶかは React が決めます。明細を追加する例では、① で動くのは <code>handleAdd</code>、④ で呼ばれるのは <code>App</code> です（要点 2）。</p>
+<p>① の関数は自分で書き、その中から、React が用意した <code>setState</code> を呼びます（②）。③〜⑤ は React がします。④ で呼ばれるコンポーネントの関数も自分で書きますが、いつ呼ぶかは React が決めます。明細を追加する例では、① で動くのは <code>EntryForm</code> の <code>handleSubmit</code> と、そこから呼ばれる <code>App</code> の <code>handleAdd</code>、④ で呼ばれるのは <code>App</code> です（要点 2）。</p>
 <figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 262" width="770" height="262" role="img" aria-labelledby="fig1-t fig1-d">
   <title id="fig1-t">React 版で、操作のたびに繰り返す流れ</title>
   <desc id="fig1-d">操作のたびに繰り返す流れ。画面で操作すると、渡しておいた関数が動き、setState を呼んで、状態の更新を React に頼む。ここまでは自分で書く。その先は React がする。React は新しい状態を覚え、コンポーネントの関数をもう一度呼ぶ。関数は、新しい状態から JSX を返す。React は、前の JSX と違う所だけを画面に反映する。DOM 版では、update と render を自分で書いていた。</desc>
@@ -448,7 +448,7 @@
 <hr>
 <h2 id="要点-1jsx-とコンポーネント">要点 1：JSX とコンポーネント</h2>
 <h3 id="jsxタグを値として書く">JSX：タグを値として書く</h3>
-<p><strong>JSX は、画面に出したい形を、HTML のタグに似た書き方で書いた値です。</strong> 値なので、関数の戻り値にできます。JSX を書く TypeScript のファイルには、<code>.tsx</code> という拡張子を付けます（JSX を書かないファイルは <code>.ts</code> のまま）。</p>
+<p><strong>JSX は、画面に出したい形を、HTML のタグに似た書き方で書く構文です。</strong> 書いた JSX は値になるので、関数の戻り値にできます。JSX を書く TypeScript のファイルには、<code>.tsx</code> という拡張子を付けます（JSX を書かないファイルは <code>.ts</code> のまま）。</p>
 <p>JSX は「画面をこの形にしてください」という、React への注文です。タグを書いても、その場で画面の要素ができるわけではありません。React が、注文に合わせて画面の要素を作ります。</p>
 <p><code>react/app/src/components/Summary.tsx</code>（9〜32行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 8"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Summary</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ </span><span style="color:#E36209;--shiki-dark:#FFAB70">entries</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> SummaryProps</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
@@ -634,7 +634,7 @@
 表示しない要素も HTML に置いておき、<code>hidden</code> のクラスを付け外しして隠していました（<code>classList.toggle(&quot;hidden&quot;, …)</code>）。React 版では、表示しない要素は、画面に作りません。</p>
 </blockquote>
 <h3 id="コンポーネントと-props">コンポーネントと props</h3>
-<p><strong>コンポーネントは、JSX を返す関数です。</strong> 名前は大文字で始めます。使う側は、関数を自分では呼ばず、JSX の中にタグとして書きます。<strong>大文字で始まるタグを書くと、React がその名前の関数を呼び、返ってきた JSX をその場所に入れます。</strong></p>
+<p><strong>コンポーネントは、JSX を返す関数です。</strong> 名前は大文字で始めます（パスカルケース）。使う側は、関数を自分では呼ばず、JSX の中にタグとして書きます。<strong>大文字で始まるタグを書くと、React がその名前の関数を呼び、返ってきた JSX をその場所に入れます。</strong></p>
 <p>タグに書いた属性は、1 つのオブジェクトにまとめて、関数の引数に渡されます。これを <strong>props</strong> と呼びます。<code>App.tsx</code> は、6 行目で <code>Summary</code> を <code>import</code> し、100 行目で <code>&lt;Summary entries={visibleEntries} /&gt;</code> と使っています。</p>
 <figure><svg class="fig5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 262" width="840" height="262" role="img" aria-labelledby="fig5-t fig5-d">
   <title id="fig5-t">タグを書くと、React が関数を呼ぶ</title>
@@ -1942,7 +1942,7 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span></code></pre>
 <ul>
 <li><code>Partial&lt;Filter&gt;</code> は、<code>Filter</code> のどのプロパティも省略できる型です。変えたいプロパティだけを書いたオブジェクトを渡せます（<code>{ month: &quot;2026-11&quot; }</code> など。本編第8章）。</li>
-<li>名前には習慣があります。親が作る関数は <code>handle〜</code>、props の名前は <code>on〜</code> と付けます。</li>
+<li>名前には慣習があります。親が作る関数は <code>handle〜</code>、props の名前は <code>on〜</code> と付けます。</li>
 <li><code>setState</code> そのものは、子に渡しません。渡すのは、「絞り込みを変える」のように、してほしいことを表す関数です。子は、state の形や更新のしかたを知らずに済みます。</li>
 </ul>
 <blockquote class="note">
@@ -2494,7 +2494,7 @@
 </tbody>
 </table></div>
 <p>保存をエフェクトに書くと、追加でも削除でも、明細が変われば、この 1 か所で保存できます。</p>
-<p>2 つ目の引数の配列を、<strong>依存配列</strong>と呼びます。React は、依存配列の値を前回の値と <code>===</code> で比べ、1 つでも違えばエフェクトを動かします。比べ方は、state と同じです（要点 2）。最初に表示したときは、比べる相手がないので、必ず動かします。</p>
+<p>2 つ目の引数の配列を、<strong>依存配列</strong>と呼びます。React は、依存配列の値を前回の値と、state と同じ比べ方（要点 2）で比べ、1 つでも違えばエフェクトを動かします。最初に表示したときは、比べる相手がないので、必ず動かします。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

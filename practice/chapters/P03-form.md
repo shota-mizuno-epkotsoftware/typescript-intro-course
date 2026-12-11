@@ -34,9 +34,9 @@
    );
    ```
 2. `node practice/exercises/P03-form/src/try.ts` で実行する
-3. 1 行目の `import` は残し、その下の `console.log` を書き換えて、もう一度実行する
+3. 別の値を試すときは、1 行目の `import` は残し、その下の `console.log` を書き換えて、もう一度実行する（問題 1 から、この形で使います）
 
-`parseEntryForm` には、6 つの項目をすべて書いたオブジェクトを渡します。
+`parseEntryForm` には、1 つ目の引数に 6 つの項目をすべて書いたオブジェクトを、2 つ目の引数に明細の ID（ここでは `"id-1"`）を渡します。
 
 `try.ts` は試すためのファイルなので、改修の変更をコミットする前に消します。この後の章でも同じです。
 
@@ -81,7 +81,7 @@ NaN
 
 `Number()` で数値にするだけでは足りません。空欄は `0` になり、小数も通ります。このアプリの金額は「1 円以上の整数」なので、数値にした後で、その条件を調べます。
 
-**確かめ方**：このコードを `try.ts` に貼り付けて実行します。
+**確かめ方**：`try.ts` の `import` の行の下を、このコードに置き換えて実行します。
 
 </details>
 
@@ -131,13 +131,13 @@ export type FormInput = {
 
 1. `validate.ts` の `parseAmount` です。`parseEntryForm` の最初のほう（29行目）で呼んでいます。
 
-   `main.ts` は、入力欄の値を文字列のまままとめて渡します。文字列を検査して、正しい型の値（`Entry`）に変える仕事は、`validate.ts` にまとめてあります。`FormInput` は「まだ検査していない入力」、`Entry` は「検査が済んだ明細」を表しています。
-
 2. テストで、結果を決まった値と比べられなくなります。
 
    テストは、`parseEntryForm(expenseInput, "id-1")` の結果を、`id: "id-1"` を含むオブジェクトと比べています。`id` を中で作ると、実行するたびに違う値になり、この比べ方ができません。実行するたびに結果が変わるもの（ランダムな値、今の日時など）は、関数の外から渡すと、テストしやすくなります。
 
 </details>
+
+**`main.ts` は、入力欄の値を文字列のまままとめて `parseEntryForm` に渡します。** 文字列を検査して、正しい型の値（`Entry`）に変える仕事は、`validate.ts` にまとめてあります。`FormInput` は「まだ検査していない入力」、`Entry` は「検査が済んだ明細」を表しています。
 
 ## 3.3 金額と日付を確かめる
 
@@ -289,13 +289,16 @@ export function parseAmount(text: string): number | null {
 
 型チェックが絞り込むのは、その変数についての条件を調べたときです。`errors.length > 0` は `errors` についての確認で、`amount` については何も言っていません。`errors` が空のとき、`amount` は `null` ではありません。そのため、`amount === null` を足しても実行時の動きは変わりません。型を絞り込むためだけに書き足しています。
 
-**確かめ方**：改修用フォルダ（`practice/exercises/P03-form/src/validate.ts`）で `|| amount === null` を消すと、その下の `const entry` に赤い波線が出ます。
+**確かめ方**：次の順で行います。
+
+1. 改修用フォルダ（`practice/exercises/P03-form/src/validate.ts`）で `|| amount === null` を消す。その下の `const entry` に赤い波線が出ます
+2. 消した `|| amount === null` を戻す（戻さないと、章末の改修の最後の `npm run check P03` で型エラーが出ます）
 
 </details>
 
 ### 問題 6
 
-フォームで種別を「収入」にすると、分類の選択欄は隠れ、入金元の入力欄が表示されます。隠れた欄も、値を持ったままです。分類の選択欄は、何も触らなければ先頭の項目が選ばれています（分類は `public/categories.json` の順に並びます）。
+フォームで種別を「収入」にすると、分類の選択欄は隠れ、入金元の入力欄が表示されます。分類の選択欄は、何も触らなければ先頭の項目が選ばれています（分類は `public/categories.json` の順に並びます）。
 
 分類の読み込みが終わった画面で、種別を「収入」にして、日付と金額を正しく入れ、入金元に `"給料"` と入れて「追加」を押したとします。
 
@@ -305,7 +308,7 @@ export function parseAmount(text: string): number | null {
 <details>
 <summary>答えと解説</summary>
 
-1. 分類の選択欄で選ばれている値が入っています。何も触っていなければ、先頭の `"食費"` です。
+1. 分類の選択欄で選ばれている値が入っています。何も触っていなければ、先頭の `"食費"` です。隠れた欄も、値を持ったままです。
 2. 入りません。
 
 `practice/app/src/validate.ts`（56〜59行目）
@@ -319,7 +322,7 @@ export function parseAmount(text: string): number | null {
 
 `main.ts` は、種別に関係なく、全部の入力欄の値を渡します。どの値を使うかを決めるのは `parseEntryForm` です。収入のときは `source` だけを、支出のときは `category` だけを使って、明細を作ります。
 
-**確かめ方**：`try.ts` で、`kind: "income"` と `category: "食費"` の両方を持つ入力を `parseEntryForm` に渡し、結果を表示します。
+**確かめ方**：`try.ts` を 3.1 の手順 1 のコードに戻し、`kind` を `"income"`、`source` を `"給料"` に変えます。`category: "食費"` は残したまま実行し、表示された `entry` にどの項目があるかを見ます。
 
 </details>
 

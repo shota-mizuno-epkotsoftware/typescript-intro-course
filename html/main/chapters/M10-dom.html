@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="main/chapters/M10-dom">
   <header class="topbar">
@@ -267,7 +267,7 @@ PHP はサーバーの上で動き、HTML を作ってブラウザに送りま�
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">typeof</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ageInput.value); </span><span style="color:#6A737D;--shiki-dark:#6A737D">// 画面: 20 と入力してあっても、コンソールに string と表示される</span></span></code></pre>
 <p><code>as</code> は問題 1 のコードを読むための書き方で、10.6 で別の書き方に替えます。<code>as</code> は実行時には何も確かめず、型チェックに言い切るだけです。要素がなければ、変数には <code>null</code> が入ったままです。<code>null</code> のプロパティを読むと、その行を実行したときにエラーになります。</p>
 <h2 id="105-イベントを登録する">10.5 イベントを登録する</h2>
-<p><strong>イベント</strong>は、クリックや入力など、画面で起きる出来事です。イベントの処理は、コールバック（第3章）として <code>addEventListener(&quot;イベントの種類&quot;, コールバック)</code> で要素に登録します。ボタンを押したときのイベントは <code>&quot;click&quot;</code> です。</p>
+<p><strong>イベント</strong>は、クリックや入力など、画面で起きる出来事です。イベントの処理は、コールバック（第3章）として <code>addEventListener(&quot;イベントの種類&quot;, コールバック)</code> で要素に登録します。登録したコールバックを<strong>イベントリスナー</strong>と呼びます。ボタンを押したときのイベントは <code>&quot;click&quot;</code> です。</p>
 <p><strong><code>addEventListener</code> は、処理を登録するだけです。</strong> コールバックは、イベントが起きたときに初めて動きます。ファイル自体は、ページを開いたときに上から 1 回だけ実行されます。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> button</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> document.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">button?.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"click"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

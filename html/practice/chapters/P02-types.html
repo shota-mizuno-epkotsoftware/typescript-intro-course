@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P02-types">
   <header class="topbar">
@@ -83,14 +83,17 @@
 <li>最初から、<code>src/testdata.ts</code> とテストのファイルに型エラーが出ています。章末の改修で直すものなので、今はそのままにします。</li>
 <li>改修のための行が足してあるので、<code>validate.ts</code>・<code>main.ts</code>・<code>render.ts</code> などの行番号がずれる所があります。本文の行番号は、完成版（<code>practice/app/</code>）のものです。</li>
 </ul>
-<p>問題で波線を見るときは、自分が書き換えたファイルだけを見ます。最初からある型エラーがあっても、画面（<code>npm run dev P02</code>）は起動できます。</p>
+<blockquote class="note">
+<p><strong>1 ページ版で改修 1 を済ませた人</strong>：章末の改修は飛ばします。改修用フォルダは改修の後の状態なので、最初からある型エラーは出ません（<code>Expense</code> に <code>fixed</code> が足されています）。問題 3 は、1 ページ版の問題 1 と同じなので、飛ばしてかまいません。</p>
+</blockquote>
+<p>問題で波線を見るときは、自分が書き換えたファイルだけを見ます。「確かめ方」で貼り付けた行や書き換えた行は、見終えたら元に戻してから次へ進みます（第1章の 1.1 の決まり。残すと、章末の改修の印と合わなくなります）。最初からある型エラーがあっても、画面（<code>npm run dev P02</code>）は起動できます。</p>
 <h2 id="22-素朴な版で困ること">2.2 素朴な版で困ること</h2>
 <p>このアプリの明細には、収入と支出の 2 種類があります。支出には分類（食費など）、収入には入金元（給料など）があります。</p>
 <section class="question"><h3 id="問題-1"><span class="question-kind">問題</span> <span class="question-number">1</span></h3>
 <p>次のコードは、収入と支出を 1 つの型で表した書き方です（このアプリのコードではありません）。読むのに必要なことは次の 2 つです。</p>
 <ul>
 <li><code>?</code> は、省略できるプロパティの印です（本編第5章）。省略したプロパティを読むと <code>undefined</code> です。</li>
-<li>テンプレートリテラル（<code>`${...}`</code>）には、どんな値でも入れられます。<code>undefined</code> を入れると、<code>undefined</code> という文字になります（<code>`${undefined}`</code> は <code>&quot;undefined&quot;</code>）。</li>
+<li>テンプレートリテラル（<code>`${...}`</code>）には、文字列以外の値も入れられます。<code>undefined</code> を入れると、<code>undefined</code> という文字になります（<code>`${undefined}`</code> は <code>&quot;undefined&quot;</code>）。</li>
 </ul>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">type</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Entry</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  kind</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "income"</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "expense"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -193,17 +196,17 @@
 <p>エラーメッセージは次のとおりです。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span>b: Object literal may only specify known properties, and 'source' does not exist in type 'Expense'.</span></span>
 <span class="line"><span>d: Type '"transfer"' is not assignable to type '"expense" | "income"'.</span></span></code></pre>
-<p><code>Entry</code> は、<strong>判別可能なユニオン型</strong>です（本編第6章）。<code>Income</code> と <code>Expense</code> のどちらにも <code>kind</code> があり、その値で、どちらの型かが決まります。問題 1 の型と違い、<code>Entry</code> 型の変数にオブジェクトを直接書くと、「支出なのに入金元がある」明細は型エラーになります。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/types.ts</code> の一番下に、a〜d の 4 行を貼り付けて、赤い波線が出る行を見ます。</p>
+<p><strong>確かめ方</strong>：改修用フォルダの <code>src/types.ts</code> の一番下に、a〜d の 4 行を貼り付けて、赤い波線が出る行を見ます。固定費の改修を済ませた人は、c にも波線が出ます（<code>Expense</code> に足した <code>fixed</code> が c にないため）。</p>
 </details></section>
 
+<p><code>Entry</code> は、<strong>判別可能なユニオン型</strong>です（本編第6章）。<code>Income</code> と <code>Expense</code> のどちらにも <code>kind</code> があり、その値で、どちらの型かが決まります。問題 1 の型と違い、<code>Entry</code> 型の変数にオブジェクトを直接書くと、「支出なのに入金元がある」明細は型エラーになります。 後の章でも、明細が収入か支出かは <code>kind</code> で見分けます。</p>
 <section class="question"><h3 id="問題-3"><span class="question-kind">問題</span> <span class="question-number">3</span></h3>
 <p>型の定義を読んだら、次に「その型の値をどこで作っているか」を探します。</p>
 <ol>
 <li><code>Entry</code> 型の値を新しく作っている関数は、アプリの中に 2 つあります。1 つは <code>storage.ts</code> の <code>toEntry</code> で、保存されたデータから明細を作ります。もう 1 つは、どのファイルの、何という関数ですか。
 <ul>
-<li>探し方：<code>types.ts</code> の <code>Entry</code> の上で「参照へ移動」を使います。</li>
-<li>選ぶのは、明細のオブジェクトを書いて返している関数です（<code>{ kind: &quot;income&quot;, ... }</code> や、短く書いた <code>{ kind, ... }</code> の形）。<code>Entry</code> を受け取るだけの関数は選びません。</li>
+<li>探し方：<code>types.ts</code> の <code>Entry</code> の上で「参照へ移動」を使います。参照は 30 か所ほど出ます。フォームの入力から明細を作るのはどの役割のファイルか、見当を付けてから開きます。</li>
+<li>選ぶのは、明細のオブジェクト（<code>{ kind: &quot;income&quot;, ... }</code> や、短く書いた <code>{ kind, ... }</code> の形）を新しく組み立てている関数です。組み立てた明細を、そのまま返さずに別のオブジェクトに入れて返す関数もあります。<code>Entry</code> を受け取るだけの関数は選びません。</li>
 <li>テストのファイルと <code>testdata.ts</code> は除きます。</li>
 </ul>
 </li>
@@ -625,6 +628,7 @@
 <li class="step" data-no="5">
 <p class="step-do"><code>src/format.ts</code> の <code>entryLabel</code> を直す</p>
 <ul class="step-notes">
+<li class="step-note">直すのは、最後の <code>return entry.category;</code> の行です。この行では、<code>entry</code> が <code>Expense</code> に絞り込まれています（問題 4）</li>
 <li class="step-note"><code>entry.fixed</code> が <code>true</code> なら <code>`${entry.category}（固定費）`</code> を返します（括弧は全角）</li>
 </ul>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> P02</span></span></code></pre>

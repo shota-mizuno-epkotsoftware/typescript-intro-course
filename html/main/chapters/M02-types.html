@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="main/chapters/M02-types">
   <header class="topbar">
@@ -46,7 +46,7 @@
 <li><code>+</code> で数値と文字列を組み合わせたときの動き</li>
 <li>型が実行時に消えると、外から来た値やテストで何が起きるか</li>
 </ul></section>
-<details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#21-型は何のためにあるか">2.1 型は何のためにあるか</a></li><li><a href="#22-基本の型">2.2 基本の型</a></li><li><a href="#23-型注釈と型推論">2.3 型注釈と型推論</a></li><li><a href="#24--と文字列">2.4 + と文字列</a></li><li><a href="#問題-1文字列と数値を組み合わせる">問題 1：文字列と数値を組み合わせる</a></li><li><a href="#25-型は実行時に消える">2.5 型は実行時に消える</a></li><li><a href="#問題-2外から来た注文データ">問題 2：外から来た注文データ</a></li><li><a href="#26-コマンドライン引数やフォームの入力は文字列で届く">2.6 コマンドライン引数やフォームの入力は文字列で届く</a></li><li><a href="#問題-3型エラーを読む">問題 3：型エラーを読む</a></li><li><a href="#演習文字列で届いた価格に送料を足す">演習：文字列で届いた価格に送料を足す</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
+<details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#21-型は何のためにあるか">2.1 型は何のためにあるか</a></li><li><a href="#22-基本の型">2.2 基本の型</a></li><li><a href="#23-型注釈と型推論">2.3 型注釈と型推論</a></li><li><a href="#24--と文字列">2.4 + と文字列</a></li><li><a href="#問題-1文字列と数値を組み合わせる">問題 1：文字列と数値を組み合わせる</a></li><li><a href="#25-型は実行時に消える">2.5 型は実行時に消える</a></li><li><a href="#問題-2外から来た注文データ">問題 2：外から来た注文データ</a></li><li><a href="#26-コマンドライン引数やフォームの入力は文字列で届く">2.6 コマンドライン引数やフォームの入力は文字列で届く</a></li><li><a href="#27-よく出る型エラーの言い回し">2.7 よく出る型エラーの言い回し</a></li><li><a href="#問題-3型エラーを読む">問題 3：型エラーを読む</a></li><li><a href="#演習文字列で届いた価格に送料を足す">演習：文字列で届いた価格に送料を足す</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="21-型は何のためにあるか">2.1 型は何のためにあるか</h2>
 <p>型は、値の種類（数値、文字列など）を表す印です。型を書いておくと、間違った値の使い方を、実行する前に見つけられます。</p>
 <p>次の型エラーは、エディタの赤い波線で見ます（<code>node</code> で実行しても出ません）。</p>
@@ -352,6 +352,30 @@ PHP では、<code>&quot;1000&quot; + 500</code> は数の足し算になり、<
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(Number.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">isNaN</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(n)); </span><span class="result-comment" style="color:#6A737D;--shiki-dark:#6A737D">// → true</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Number</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">""</span><span style="color:#24292E;--shiki-dark:#E1E4E8">));      </span><span class="result-comment" style="color:#6A737D;--shiki-dark:#6A737D">// → 0</span></span></code></pre>
 <hr>
+<h2 id="27-よく出る型エラーの言い回し">2.7 よく出る型エラーの言い回し</h2>
+<p><strong>型エラーの説明は、決まった言い回しで書かれます。</strong> 次の 3 つを覚えておくと、この後の問題 3 や後の章の型エラーも読めます。<code>X</code> と <code>Y</code> の所に、実際の型の名前が入ります。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>メッセージ</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Variable 'x' is used before being assigned.</code></td>
+<td>変数 x に値を入れる前に使っている</td>
+</tr>
+<tr>
+<td><code>Argument of type 'X' is not assignable to parameter of type 'Y'.</code></td>
+<td>X 型の値を、Y 型の引数に渡せない</td>
+</tr>
+<tr>
+<td><code>Type 'X' is not assignable to type 'Y'.</code></td>
+<td>X 型の値を、Y 型の変数などに入れられない</td>
+</tr>
+</tbody>
+</table></div>
 <section class="question"><h2 id="問題-3型エラーを読む"><span class="question-kind">問題</span> <span class="question-number">3</span><span class="question-title">型エラーを読む</span></h2>
 <p><code>main/exercises/M02-types/problem-03.ts</code> には、次のコードが書かれています。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 9"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> message </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "こんにちは"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -389,29 +413,6 @@ PHP では、<code>&quot;1000&quot; + 500</code> は数の足し算になり、<
 </ol>
 <details>
 <summary>言い換えの例と修正例</summary>
-<p>よく出る型エラーの言い回しです。</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>メッセージ</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Variable 'x' is used before being assigned.</code></td>
-<td>変数 x に値を入れる前に使っている</td>
-</tr>
-<tr>
-<td><code>Argument of type 'X' is not assignable to parameter of type 'Y'.</code></td>
-<td>X 型の値を、Y 型の引数に渡せない</td>
-</tr>
-<tr>
-<td><code>Type 'X' is not assignable to type 'Y'.</code></td>
-<td>X 型の値を、Y 型の変数などに入れられない</td>
-</tr>
-</tbody>
-</table></div>
 <ul>
 <li><strong>エラー 1（TS2322）</strong>：「<code>message</code> は最初に文字列を入れたので <code>string</code> 型と推論された。そこに数値は入れられない」</li>
 <li><strong>エラー 2（TS2345）</strong>：「<code>square</code> の引数は <code>number</code> 型なのに、文字列 <code>&quot;3&quot;</code> を渡している」</li>

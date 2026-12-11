@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P03-form">
   <header class="topbar">
@@ -85,9 +85,9 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
 </li>
 <li><code>node practice/exercises/P03-form/src/try.ts</code> で実行する</li>
-<li>1 行目の <code>import</code> は残し、その下の <code>console.log</code> を書き換えて、もう一度実行する</li>
+<li>別の値を試すときは、1 行目の <code>import</code> は残し、その下の <code>console.log</code> を書き換えて、もう一度実行する（問題 1 から、この形で使います）</li>
 </ol>
-<p><code>parseEntryForm</code> には、6 つの項目をすべて書いたオブジェクトを渡します。</p>
+<p><code>parseEntryForm</code> には、1 つ目の引数に 6 つの項目をすべて書いたオブジェクトを、2 つ目の引数に明細の ID（ここでは <code>&quot;id-1&quot;</code>）を渡します。</p>
 <p><code>try.ts</code> は試すためのファイルなので、改修の変更をコミットする前に消します。この後の章でも同じです。</p>
 <h2 id="32-入力欄の値は文字列">3.2 入力欄の値は文字列</h2>
 <p>入力欄の値（<code>value</code>）は、数字を入力しても文字列です（本編第2章、本編第10章）。文字列を数値にするのは <code>Number(文字列)</code> で、主な決まりは次の 3 つです。</p>
@@ -120,7 +120,7 @@
 <li>⑤ 小数もそのまま数値になります。</li>
 </ul>
 <p><code>Number()</code> で数値にするだけでは足りません。空欄は <code>0</code> になり、小数も通ります。このアプリの金額は「1 円以上の整数」なので、数値にした後で、その条件を調べます。</p>
-<p><strong>確かめ方</strong>：このコードを <code>try.ts</code> に貼り付けて実行します。</p>
+<p><strong>確かめ方</strong>：<code>try.ts</code> の <code>import</code> の行の下を、このコードに置き換えて実行します。</p>
 </details></section>
 
 <section class="question"><h3 id="問題-2"><span class="question-kind">問題</span> <span class="question-number">2</span></h3>
@@ -160,7 +160,6 @@
 <ol>
 <li>
 <p><code>validate.ts</code> の <code>parseAmount</code> です。<code>parseEntryForm</code> の最初のほう（29行目）で呼んでいます。</p>
-<p><code>main.ts</code> は、入力欄の値を文字列のまままとめて渡します。文字列を検査して、正しい型の値（<code>Entry</code>）に変える仕事は、<code>validate.ts</code> にまとめてあります。<code>FormInput</code> は「まだ検査していない入力」、<code>Entry</code> は「検査が済んだ明細」を表しています。</p>
 </li>
 <li>
 <p>テストで、結果を決まった値と比べられなくなります。</p>
@@ -169,6 +168,7 @@
 </ol>
 </details></section>
 
+<p><strong><code>main.ts</code> は、入力欄の値を文字列のまままとめて <code>parseEntryForm</code> に渡します。</strong> 文字列を検査して、正しい型の値（<code>Entry</code>）に変える仕事は、<code>validate.ts</code> にまとめてあります。<code>FormInput</code> は「まだ検査していない入力」、<code>Entry</code> は「検査が済んだ明細」を表しています。</p>
 <h2 id="33-金額と日付を確かめる">3.3 金額と日付を確かめる</h2>
 <section class="question"><h3 id="問題-3"><span class="question-kind">問題</span> <span class="question-number">3</span></h3>
 <p><code>practice/app/src/validate.ts</code>（14〜25行目）</p>
@@ -367,11 +367,15 @@
 </li>
 </ol>
 <p>型チェックが絞り込むのは、その変数についての条件を調べたときです。<code>errors.length &gt; 0</code> は <code>errors</code> についての確認で、<code>amount</code> については何も言っていません。<code>errors</code> が空のとき、<code>amount</code> は <code>null</code> ではありません。そのため、<code>amount === null</code> を足しても実行時の動きは変わりません。型を絞り込むためだけに書き足しています。</p>
-<p><strong>確かめ方</strong>：改修用フォルダ（<code>practice/exercises/P03-form/src/validate.ts</code>）で <code>|| amount === null</code> を消すと、その下の <code>const entry</code> に赤い波線が出ます。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダ（<code>practice/exercises/P03-form/src/validate.ts</code>）で <code>|| amount === null</code> を消す。その下の <code>const entry</code> に赤い波線が出ます</li>
+<li>消した <code>|| amount === null</code> を戻す（戻さないと、章末の改修の最後の <code>npm run check P03</code> で型エラーが出ます）</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-6"><span class="question-kind">問題</span> <span class="question-number">6</span></h3>
-<p>フォームで種別を「収入」にすると、分類の選択欄は隠れ、入金元の入力欄が表示されます。隠れた欄も、値を持ったままです。分類の選択欄は、何も触らなければ先頭の項目が選ばれています（分類は <code>public/categories.json</code> の順に並びます）。</p>
+<p>フォームで種別を「収入」にすると、分類の選択欄は隠れ、入金元の入力欄が表示されます。分類の選択欄は、何も触らなければ先頭の項目が選ばれています（分類は <code>public/categories.json</code> の順に並びます）。</p>
 <p>分類の読み込みが終わった画面で、種別を「収入」にして、日付と金額を正しく入れ、入金元に <code>&quot;給料&quot;</code> と入れて「追加」を押したとします。</p>
 <ol>
 <li><code>parseEntryForm</code> に渡される <code>FormInput</code> の <code>category</code> には、何が入っていますか。問題 2 の <code>main.ts</code> の抜粋を見て答えてください。</li>
@@ -380,7 +384,7 @@
 <details>
 <summary>答えと解説</summary>
 <ol>
-<li>分類の選択欄で選ばれている値が入っています。何も触っていなければ、先頭の <code>&quot;食費&quot;</code> です。</li>
+<li>分類の選択欄で選ばれている値が入っています。何も触っていなければ、先頭の <code>&quot;食費&quot;</code> です。隠れた欄も、値を持ったままです。</li>
 <li>入りません。</li>
 </ol>
 <p><code>practice/app/src/validate.ts</code>（56〜59行目）</p>
@@ -389,7 +393,7 @@
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      ?</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { kind: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"income"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, id, date, amount, source }</span></span>
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      :</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { kind: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"expense"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, id, date, amount, category };</span></span></code></pre>
 <p><code>main.ts</code> は、種別に関係なく、全部の入力欄の値を渡します。どの値を使うかを決めるのは <code>parseEntryForm</code> です。収入のときは <code>source</code> だけを、支出のときは <code>category</code> だけを使って、明細を作ります。</p>
-<p><strong>確かめ方</strong>：<code>try.ts</code> で、<code>kind: &quot;income&quot;</code> と <code>category: &quot;食費&quot;</code> の両方を持つ入力を <code>parseEntryForm</code> に渡し、結果を表示します。</p>
+<p><strong>確かめ方</strong>：<code>try.ts</code> を 3.1 の手順 1 のコードに戻し、<code>kind</code> を <code>&quot;income&quot;</code>、<code>source</code> を <code>&quot;給料&quot;</code> に変えます。<code>category: &quot;食費&quot;</code> は残したまま実行し、表示された <code>entry</code> にどの項目があるかを見ます。</p>
 </details></section>
 
 <h2 id="35-検証の結果を画面に出す">3.5 検証の結果を画面に出す</h2>

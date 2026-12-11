@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R05-flow">
   <header class="topbar">
@@ -74,6 +74,9 @@
 </tr>
 </tbody>
 </table></div>
+<blockquote class="note">
+<p><strong>1 ページ版で改修 1 を済ませた人</strong>：章末の改修は飛ばします。問題 2・3 は、そのまま試せます。</p>
+</blockquote>
 <p>画面で試すときは、この章の改修用フォルダを起動します。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dev</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R05</span></span></code></pre>
 <h2 id="52-state-はそれを使うコンポーネントの共通の親に置く">5.2 state は、それを使うコンポーネントの共通の親に置く</h2>
@@ -96,7 +99,7 @@
 </ul>
 <blockquote class="note">
 <p><strong>DOM 版では</strong>
-状態は、<code>main.ts</code> の変数 <code>state</code> 1 つで、どの関数からも読めました。React 版では、state を持つのは 1 つのコンポーネントで、ほかのコンポーネントには props で渡した分だけが届きます。コンポーネントが受け取るものが、props の型を見れば分かります。</p>
+状態は、<code>main.ts</code> の変数 <code>state</code> 1 つで、<code>main.ts</code> のどのイベントの処理からも読めました。React 版では、明細や絞り込みの state を更新するのは <code>App</code> だけで、ほかのコンポーネントには props で渡した分だけが届きます。コンポーネントが受け取るものが、props の型を見れば分かります。</p>
 </blockquote>
 <h2 id="53-子から親へは関数を呼んで知らせる">5.3 子から親へは、関数を呼んで知らせる</h2>
 <p>子は、親から props で受け取った関数を呼んで、親の state を更新してもらいます。</p>
@@ -226,7 +229,7 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span></code></pre>
 <ul>
 <li><code>Partial&lt;Filter&gt;</code> は、<code>Filter</code> のどのプロパティも省略できる型です（本編第8章）。変えたいプロパティだけを書いたオブジェクトを渡せます。渡す関数の型は、props の型に書きます（<code>FilterBar.tsx</code> の 9 行目の <code>onFilterChange: (changes: Partial&lt;Filter&gt;) =&gt; void</code>）。</li>
-<li>名前には習慣があります。親が作る関数は <code>handle〜</code>、props の名前は <code>on〜</code> と付けます。<code>&lt;FilterBar onFilterChange={handleFilterChange} /&gt;</code> は、「絞り込みが変わったら、<code>handleFilterChange</code> で処理する」と読めます。</li>
+<li>名前には慣習があります。親が作る関数は <code>handle〜</code>、props の名前は <code>on〜</code> と付けます。<code>&lt;FilterBar onFilterChange={handleFilterChange} /&gt;</code> は、「絞り込みが変わったら、<code>handleFilterChange</code> で処理する」と読めます。</li>
 <li><code>setState</code> そのものは渡しません。渡すのは、「絞り込みを変える」のように、してほしいことを表す関数です。子は、state の形や更新のしかたを知らずに済みます。</li>
 </ul>
 <blockquote class="note">
@@ -261,7 +264,11 @@
 <li>分類の欄には触らずに、日付と金額を入れて「追加」を押すと、何が起きますか。</li>
 <li>分類の欄で「交通費」を選んでから、日付と金額を入れて「追加」を押すと、何が起きますか。</li>
 </ol>
-<p>予測を書いたら、47 行目を上のように書き換えて、画面で試します。</p>
+<p>予測を書いたら、次の順で行います。</p>
+<ol>
+<li>47 行目を上のように書き換えて、画面で 1 と 2 を試す</li>
+<li>47 行目を <code>category: selectedCategory</code> に戻す（戻さないと、問題 3 で分類に触れずに支出を追加できません）</li>
+</ol>
 <details>
 <summary>答えと解説</summary>
 <ol>
@@ -293,7 +300,12 @@
 <li>続けて「集計」の種別を「収入」に変えると、「支出の合計」は何円と表示されますか。</li>
 <li>続けてページを読み込み直すと、「支出の合計」は何円と表示されますか。</li>
 </ol>
-<p>予測を書いたら、上の 3 か所を書き換え、ブラウザのシークレットウィンドウ（プライベートウィンドウ）で画面を開いて試します。これまでの明細とは保存される場所が別になり、明細のない状態から始まります。操作のたびに、「支出の合計」と、すぐ下の集計の「支出」の金額を見比べます。</p>
+<p>予測を書いたら、次の順で行います。</p>
+<ol>
+<li>上の 3 か所を書き換える</li>
+<li>ブラウザのシークレットウィンドウ（プライベートウィンドウ）で画面を開いて試す。これまでの明細とは保存される場所が別になり、明細のない状態から始まります。操作のたびに、「支出の合計」と、すぐ下の集計の「支出」の金額を見比べます</li>
+<li>3 か所を戻す。「支出の合計」の行が消えたら、戻せています</li>
+</ol>
 <details>
 <summary>答えと解説</summary>
 <ol>
@@ -383,7 +395,7 @@
 <ul class="step-notes">
 <li class="step-note"><code>totalsBySource(entries)</code> の結果は、条件と一覧の両方で使うので、<code>return</code> の前で変数（たとえば <code>sourceTotals</code>）に入れます</li>
 <li class="step-note">条件は、<code>配列.length &gt; 0</code> のように、<code>true</code> か <code>false</code> になる式にします（第2章の問題 3）</li>
-<li class="step-note">見出しと一覧の 2 つは、<code>&lt;&gt;</code> と <code>&lt;/&gt;</code> で囲んで 1 つにまとめてから、<code>条件 &amp;&amp; (…)</code> の <code>( )</code> に入れます</li>
+<li class="step-note">見出しと一覧の 2 つは、<code>&lt;&gt;</code> と <code>&lt;/&gt;</code> で囲んで 1 つにまとめてから、<code>{条件 &amp;&amp; (…)}</code> の <code>( )</code> に入れます</li>
 </ul>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> R05</span></span></code></pre>
 <ul class="step-notes">
@@ -559,6 +571,7 @@
 <span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    &#x3C;/></span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre></details>
+<p>この改修では、state を 1 つも足していません。<code>sourceTotals</code> は、props の <code>entries</code> から、<code>Summary</code> が呼ばれるたびに計算します（5.4）。絞り込みを変えると <code>entries</code> が変わるので、入金元ごとの合計も一緒に変わります。</p>
 </section>
 <hr>
 <h2 id="チェックリスト">チェックリスト</h2>

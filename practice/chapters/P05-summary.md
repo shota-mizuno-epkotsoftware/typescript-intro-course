@@ -209,7 +209,10 @@ test("sortByDate は日付の新しい順に並べ、元の配列を変えない
 2. 失敗します。22 行目の検査で、`sampleEntries` の順番が変わってしまったことが見つかります（表示の `test at` の行に出るのは、テストが始まる 19 行目です）。
 3. 日付の古い順になります。
 
-**確かめ方**：改修用フォルダの `src/summary.ts` で書き換えて、`npm test P05` を実行します。`sortByDate` の行を見ます。
+**確かめ方**：改修用フォルダの `src/summary.ts` で、次の順で行います。どちらも `npm test P05` を実行し、`sortByDate` の行を見ます。
+
+1. 2 のとおりに書き換えて試し、戻す
+2. 3 のとおりに書き換えて試し、戻す（戻さないと、章末の改修の手順 1 でテストが失敗します）
 
 </details>
 
@@ -229,6 +232,8 @@ export function balanceOf(entries: Entry[]): number {
 }
 ```
 
+`配列.reduce(関数, 最初の値)` は、`sum` を最初の値から始め、要素 1 つごとに関数を呼びます。関数が返した値が、次の回の `sum` になります（本編第7章）。
+
 1. `totalOf(sampleEntries, "expense")` で、`reduce` に渡した関数は 3 回呼ばれます。それぞれの回の `sum` と、関数が返す値を書いてください。
 2. `balanceOf([])` は、何を返しますか。エラーになりませんか。
 
@@ -245,7 +250,7 @@ export function balanceOf(entries: Entry[]): number {
 
 2. `0` を返します。エラーになりません。
 
-`reduce` の 2 つ目の引数 `0` が、`sum` の最初の値です（本編第7章）。配列が空なら、関数は 1 回も呼ばれず、最初の値の `0` がそのまま返ります。`balanceOf([])` は `0 - 0` で `0` です。
+配列が空なら、関数は 1 回も呼ばれず、最初の値の `0` がそのまま返ります。`balanceOf([])` は `0 - 0` で `0` です。
 
 **確かめ方**：`summary.test.ts` の「totalOf と balanceOf は合計と収支を返す」のテストに同じ値が書かれています。
 
@@ -344,7 +349,11 @@ export function totalsByCategory(entries: Entry[]): CategoryTotal[] {
 
 小さい順に変えるのが目的なら、テストの名前と期待する値も一緒に直します。差分にテストの変更が入っていなければ、「意図せずに変わったのでは」と疑えます。
 
-**確かめ方**：改修用フォルダの `src/summary.ts` で書き換えて、`npm test P05` を実行します。`totalsByCategory` の行を見ます。続けて `npm run dev P05` で起動し、「分類ごとの支出」の並び順を見ます。
+**確かめ方**：次の順で行います。
+
+1. 改修用フォルダの `src/summary.ts` で書き換えて、`npm test P05` を実行する。`totalsByCategory` の行を見ます（2 の答え）
+2. `npm run dev P05` で起動し、食費 1,000 円と交通費 500 円の支出を追加して、「分類ごとの支出」の並び順を見る（1 の答え）
+3. 書き換えた式を `b.total - a.total` に戻す（戻さないと、章末の改修の手順 1 でテストが失敗します）
 
 </details>
 
@@ -390,16 +399,18 @@ export function totalsByCategory(entries: Entry[]): CategoryTotal[] {
 
 `balanceOf` は `totalOf(entries, "income")` を呼びます。収入が 1 件もないので、`filter` の結果が空の配列になり、`reduce` がエラーを投げます。収入の側でエラーが投げられた時点で処理が止まるので、支出の側の `totalOf` は呼ばれません。収入が 1 件以上あっても、`sum` の最初の値が明細（`Entry`）になるので、合計は数値になりません。集計の関数では、空の配列を渡したときにどうなるかをテストします。テストの `balanceOf([])` の行がそれに当たります。
 
-**確かめ方**：改修用フォルダの `src/summary.ts` で書き換えると、`return` と `sum + entry.amount` に赤い波線が出ます。2 は、`try.ts` に次の内容を書いて実行します。`node` は型チェックをしないので、型エラーがあっても実行できます。
+**確かめ方**：次の順で行います。
 
-```ts
-import { balanceOf } from "./summary.ts";
-import { sampleEntries } from "./testdata.ts";
+1. 改修用フォルダの `src/summary.ts` で `, 0` を消す。`return` と `sum + entry.amount` に赤い波線が出る（1 の答え）
+2. 書き換えたまま、`try.ts` に次の内容を書いて実行する（2 の答え）。`node` は型チェックをしないので、型エラーがあっても実行できます
+   ```ts
+   import { balanceOf } from "./summary.ts";
+   import { sampleEntries } from "./testdata.ts";
 
-console.log(balanceOf(sampleEntries.slice(1))); // 支出の 3 件だけ
-```
-
-`TypeError: Reduce of empty array with no initial value` と表示され、その下に `at Array.reduce`・`at totalOf`・`at balanceOf` の行が並びます。
+   console.log(balanceOf(sampleEntries.slice(1))); // 支出の 3 件だけ
+   ```
+   `TypeError: Reduce of empty array with no initial value` と表示され、その下に `at Array.reduce`・`at totalOf`・`at balanceOf` の行が並びます
+3. `src/summary.ts` の書き換えた行を戻す（残すと、章末の改修でテストが失敗します）
 
 </details>
 
@@ -445,18 +456,19 @@ console.log(balanceOf(sampleEntries.slice(1))); // 支出の 3 件だけ
    npm run dev P05
    ```
    - **こうなれば OK**：家計簿の画面が表示される
-3. 収入を 3 件、次の順に追加する
-   - 日付は、どれも月の選択欄にまだない同じ月（2027 年 3 月など）にします
+3. 収入を 4 件、次の順に追加する
+   - 最初の 3 件の日付は、どれも月の選択欄にまだない同じ月（2027 年 3 月など）にします
    - 副業 30,000 円、給料 200,000 円、給料 180,000 円の順です
-   - **こうなれば OK**：追加した 3 件が一覧に表示される
+   - 4 件目は、同じく月の選択欄にまだない別の月（2027 年 4 月など）の日付で、給料 100,000 円にします
+   - **こうなれば OK**：追加した 4 件が一覧に表示される
 4. `practice/exercises/P05-summary/src/render.ts` の `renderSummary` で、`elements.sourceTotals` に結果を表示する
    - 「分類ごとの支出」を表示している行と同じ形で書けます
    - `createText("li", 文字列)` は、その文字列の入った `<li>` を作ります
    - ほかのファイルの関数は、先頭の `import` に名前を足すと使えます
    - **こうなれば OK**：「入金元ごとの収入」の下に、入金元ごとの合計が表示される
 5. 画面で次を 1 つずつ試す
-   - [ ] 月を手順 3 の月にすると、「入金元ごとの収入」の下に `給料: 380,000円`、`副業: 30,000円` の順に表示される
-   - [ ] 月をほかの月にすると、その月の収入だけの合計に変わる
+   - [ ] 月を最初の 3 件の月にすると、「入金元ごとの収入」の下に `給料: 380,000円`、`副業: 30,000円` の順に表示される
+   - [ ] 月を 4 件目の月にすると、`給料: 100,000円` だけになる
    - [ ] 種別を「支出」にすると、「入金元ごとの収入」の下に何も表示されない
 
 #### 仕上げる

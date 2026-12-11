@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P07-changes">
   <header class="topbar">
@@ -102,8 +102,11 @@
 </tr>
 </tbody>
 </table></div>
+<blockquote class="note">
+<p><strong>1 ページ版で改修 3 を済ませた人</strong>：章末の改修は飛ばします。問題 4 の確かめ方と問題 5 の 3 は、画面とテストで再現しないので、答えを読みます。問題 4 は、1 ページ版の問題 3 と同じなので、飛ばしてかまいません。</p>
+</blockquote>
 <p><code>npm run dev P07</code> で起動して、検索の欄を使います。メモを「昼食」にした支出を 1 件追加し、検索の欄に「昼」と入れます。結果を見たら、画面を <code>Ctrl</code> + <code>C</code> で止めます。</p>
-<p>次のコマンドで、変更の前と後の差分を表示できます（<code>--no-index</code> は、2 つのフォルダやファイルを直接比べる指定です）。このコマンドは章末の改修で使います。フォルダ全体の差分には、改修で探す箇所も入っているためです。問題では、本文に載せた差分を読みます。</p>
+<p><strong>問題では、本文に載せた差分だけを読みます。</strong> フォルダ全体の差分は、章末の改修まで表示しません（改修で探す箇所が入っているためです）。改修では、次のコマンドを使います（<code>--no-index</code> は、2 つのフォルダやファイルを直接比べる指定です）。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> diff</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --no-index</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> practice/app</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> practice/exercises/P07-changes</span></span></code></pre>
 <p>ファイルを 1 つだけ比べるときは、2 つのファイルの名前を並べます。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> diff</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --no-index</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> practice/app/src/state.ts</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> practice/exercises/P07-changes/src/state.ts</span></span></code></pre>
@@ -237,7 +240,11 @@
 <p><code>summary.test.ts</code> にも、同じ形のエラーが出ます（<code>kind</code> の型の部分だけが違います）。</p>
 <p><code>keyword</code> は省略できない項目なので、<code>Filter</code> を作っている場所すべてに型エラーが出ます。第2章の改修で体験した、「型を変えると、直す場所を型チェックが教えてくれる」のと同じです。</p>
 <p><code>setFilter</code> の引数の型は <code>Partial&lt;Filter&gt;</code>（一部の項目だけでよい）なので、<code>main.ts</code> の <code>setFilter(state, { month: ... })</code> には型エラーが出ません。<code>state.test.ts</code> の <code>filter: { month: &quot;all&quot;, kind: &quot;all&quot; }</code> は、比べる値として書いているだけです。<code>Filter</code> 型の変数に入れていないので、型エラーになりません。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>src/state.ts</code> の 4 行目で、<code>keyword: &quot;&quot;</code> を消します。その行に赤い波線が出ます。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>src/state.ts</code> の 4 行目で、<code>keyword: &quot;&quot;</code> を消す。その行に赤い波線が出ます</li>
+<li>消した <code>keyword: &quot;&quot;</code> を戻す（戻さないと、画面の検索欄に <code>undefined</code> が入り、一覧が 0 件になります）</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-3"><span class="question-kind">問題</span> <span class="question-number">3</span></h3>
@@ -313,6 +320,7 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">   };</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8"> </span></span></code></pre>
+<p><code>removeEntry</code> は、月の絞り込みを外すことがあります。外すのは、絞り込んでいる月の明細が、削除で 1 件もなくなったとき（<code>monthRemains</code> が <code>false</code> のとき）です（第4章の問題 3）。</p>
 <p>この差分には、2 種類の変更が入っています。</p>
 <ul>
 <li>検索語を足すのに、必要な変更</li>
@@ -443,7 +451,7 @@
 </tbody>
 </table></div>
 <ol>
-<li>これらのテストから、検索の仕様を 4 つ読み取ってください。</li>
+<li>最後のテストの <code>month: &quot;2026-11&quot;</code> を <code>month: &quot;all&quot;</code> に変えると、期待する値には、どの ID が増えますか。増える理由と、c が増えない理由も答えてください。</li>
 <li><code>search(&quot;食&quot;)</code> の期待する値は <code>[&quot;b&quot;, &quot;d&quot;]</code> です。b と d は、それぞれどの項目に「食」を含んでいますか。</li>
 <li>画面を起動していたら <code>Ctrl</code> + <code>C</code> で止め、<code>npm test P07</code> を実行します。これらのテストは失敗します。失敗の表示から、今の <code>filterEntries</code> が検索語をどう扱っているかを読み取ってください。</li>
 </ol>
@@ -451,13 +459,7 @@
 <summary>答えと解説</summary>
 <ol>
 <li>
-<p>次の 4 つです。</p>
-<ul>
-<li>メモに検索語が含まれる明細を残す</li>
-<li>分類（支出）や入金元（収入）に検索語が含まれる明細も残す</li>
-<li>種別や日付など、ほかの項目は調べない</li>
-<li>月・種別の絞り込みと組み合わせて使える</li>
-</ul>
+<p><strong>b が増えて、<code>[&quot;b&quot;, &quot;d&quot;]</code> になります。</strong> b は分類が「食費」の支出で、合わなかったのは月（10 月）だけです。c は 11 月の支出ですが、分類が「交通費」でメモもなく、検索語が合いません。月・種別・検索語は、すべてに合う明細だけを残します。</p>
 </li>
 <li>
 <p>b は、分類の「食費」とメモの「昼食」の両方です。d は、分類の「食費」です。</p>
@@ -517,13 +519,13 @@
 <hr>
 <section class="exercise"><h2 id="改修検索の機能を仕上げる">改修：検索の機能を仕上げる</h2>
 <p>同僚の変更について、次の 3 つを行います。</p>
-<p><strong>削除の不具合</strong>（差分で入ったもの）：問題 4 で見つけた、<code>removeEntry</code> の不具合を直します。</p>
-<p><strong>検索の不具合</strong>（利用者からの報告）：次の報告が届いています。原因の場所は自分で探してください。</p>
+<p><strong>削除の不具合</strong>（差分で入ったもの。手順 2）：問題 4 で見つけた、<code>removeEntry</code> の不具合を直します。</p>
+<p><strong>検索の不具合</strong>（利用者からの報告。手順 3〜5）：次の 2 つの報告が届いています。原因の場所は自分で探してください。</p>
 <ul>
 <li>メモで検索すると、一覧は絞り込まれるのに、上の集計（収入・支出・収支）の金額が変わりません。月や種別で絞り込んだときは、集計も変わるのに。</li>
-<li>それと、検索して 1 件も見つからなかったとき、一覧が空になるだけで、何も表示されません。</li>
+<li>検索して 1 件も見つからなかったとき、一覧が空になるだけで、何も表示されません。</li>
 </ul>
-<p><strong>検索の対象を広げる</strong>（小さな機能）：メモだけでなく、分類（支出）と入金元（収入）も検索します。</p>
+<p><strong>検索の対象を広げる</strong>（小さな機能。手順 6）：メモだけでなく、分類（支出）と入金元（収入）も検索します。</p>
 <p><strong>進め方</strong></p>
 <ol class="phase-strip" aria-label="進め方の段階"><li>準備<span class="range">手順 1</span></li><li>削除の不具合を直す<span class="range">手順 2</span></li><li>検索の不具合を直す<span class="range">手順 3〜5</span></li><li>検索の対象を広げる<span class="range">手順 6</span></li><li>仕上げる<span class="range">手順 7〜11</span></li></ol>
 <h4 class="phase-head">準備<span class="range">手順 1</span></h4>
@@ -555,7 +557,9 @@
 <p class="step-do">検索の処理が今どこに書かれているかを探し、報告の 2 つの症状が起きる理由を考える</p>
 <ul class="step-notes">
 <li class="step-note">探し方は、全文検索、<code>git diff --no-index</code>、イベントからたどる、のどれでも構いません</li>
-<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>検索語を使って明細を選んでいる行（1 か所）が見つかり、集計の金額が変わらない理由を説明できる（答えは章末の折りたたみ「コラム: なぜ、集計が変わらなかったのか」）</span></li>
+<li class="step-note">15 分ほど探して分からなければ、解答例のリンクの下の折りたたみ「コラム: なぜ、集計が変わらなかったのか」を開きます</li>
+<li class="step-note">説明できた人も、改修を終えたら開いて、自分の説明と比べます</li>
+<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>検索語を使って明細を選んでいる行（1 か所）が見つかり、集計の金額が変わらない理由と、1 件も見つからないときに何も表示されない理由を、それぞれ説明できる</span></li>
 </ul>
 </li>
 <li class="step" data-no="4">
@@ -572,7 +576,7 @@
 </ul>
 </li>
 <li class="step" data-no="5">
-<p class="step-do">元の場所にある検索の処理を消し、その関数を変更の前の形に戻す</p>
+<p class="step-do">元の場所にある検索の処理を消し、その関数と、関数を呼び出している行を、変更の前の形に戻す</p>
 <ul class="step-notes">
 <li class="step-note">検索の欄に状態の検索語を入れる部分は、検索の機能に必要なので残します</li>
 <li class="step-note">2 つ目のコマンドは、<code>ファイル</code> を手順 3 で見つけたファイルの名前にして、変更の前と比べます</li>
@@ -990,9 +994,10 @@
 <summary>コラム: なぜ、集計が変わらなかったのか（手順 3 で理由を考えてから開いてください）</summary>
 <p>同僚は、検索の処理を、一覧を描く関数（<code>renderList</code>）の中に書いていました。一覧は絞り込まれますが、集計を描く関数には、検索する前の明細が渡されたままです。「見つからなかったとき」の表示も、検索する前の件数で決まっていました。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span>同僚の版  filterEntries（月・種別）         ─┬→ renderSummary（検索する前の明細）</span></span>
-<span class="line"><span>                                             └→ renderList → メモで検索 → 一覧</span></span>
+<span class="line"><span>                                             └→ renderList ─┬→ 「明細はまだありません。」を出すか（検索する前の件数）</span></span>
+<span class="line"><span>                                                            └→ メモで検索 → 一覧の行</span></span>
 <span class="line"><span>直した版  filterEntries（月・種別・検索語） ─┬→ renderSummary</span></span>
-<span class="line"><span>                                             └→ renderList</span></span></code></pre>
+<span class="line"><span>                                             └→ renderList（一覧の行も、文を出すかも、同じ明細で決める）</span></span></code></pre>
 <p>このアプリでは、「どの明細を表示するか」を <code>filterEntries</code> の 1 か所で決め、その結果を集計と一覧の両方に渡しています（第1章の問題 7）。同じ決まりを 2 か所に分けて書くと、片方だけが古いまま残ります。機能を足すときは、新しい場所を作る前に、<strong>同じ種類の処理がすでにどこにあるか</strong>を探します。</p>
 </details>
 </section>

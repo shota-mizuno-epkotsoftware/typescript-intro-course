@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R07-changes">
   <header class="topbar">
@@ -356,7 +356,7 @@
 <ul class="step-notes">
 <li class="step-note">「追加」を押してから、state が変わるまでの道をたどります（<code>EntryForm</code> の <code>onAdd</code> → <code>App</code> の <code>handleAdd</code> → <code>state.ts</code> の関数。第5章の問題 1 と同じたどり方）</li>
 <li class="step-note">手順 1 で <code>✖</code> になったテストの名前も、手がかりになります</li>
-<li class="step-note">同僚の変更の差分は、次のコマンドで読めます（実践編の改修 3）。<code>-U1</code> は、変わった行の前後を 1 行ずつ表示する指定です。<code>state.test.ts</code>、<code>FilterBar.test.ts</code>、<code>tsconfig.json</code> は読み飛ばします。表示が長いので、読み終えたら <code>q</code> キーで終わります</li>
+<li class="step-note">同僚の変更の差分は、次のコマンドで読めます（実践編の改修 3、詳細版では実践編 第7章）。<code>-U1</code> は、変わった行の前後を 1 行ずつ表示する指定です。<code>state.test.ts</code>、<code>FilterBar.test.ts</code>、<code>tsconfig.json</code> は読み飛ばします。表示が長いときは、読み終えたら <code>q</code> キーで終わります</li>
 </ul>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> diff</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --no-index</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -U1</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> react/app</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> react/exercises/R07-changes</span></span></code></pre>
 <ul class="step-notes">
@@ -396,7 +396,8 @@
 <p class="step-do"><code>src/components/EntryList.tsx</code> の <code>key</code> を直す</p>
 <ul class="step-notes">
 <li class="step-note"><code>map</code> に渡す関数の 2 つ目の引数の <code>index</code> は、使わなくなるので消します</li>
-<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>手順 6 と同じ操作をすると、残った行のボタンが、問題 4 の 3 の答えと合っている</span></li>
+<li class="step-note">明細を 1 件足して、もう一度 2 件にしてから、手順 6 と同じ操作（1 行目の「削除」→「削除する」）をします</li>
+<li class="step-ok"><span class="step-ok-label">こうなれば OK</span><span>残った行のボタンが、問題 4 の 3 の答えと合っている</span></li>
 </ul>
 </li>
 </ol>
@@ -660,6 +661,50 @@
 <li>第3章の問題 4 では、<code>push</code> の後に同じ state を渡したので、画面が変わりませんでした。今回は、<code>{ ...state, formErrors: [] }</code> で新しいオブジェクトを返しているので、画面は変わります。しかし、明細の配列は同じものなので、保存のエフェクトは動きません（第6章の 6.2）。</li>
 </ul>
 </details>
+<p>同僚の変更を、機能の本体とついでの変更に分けると、次のとおりです。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>変更</th>
+<th>本体か、ついでか</th>
+<th>不具合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EntryItem.tsx</code></td>
+<td>確認の表示（<code>confirming</code>）</td>
+<td>本体</td>
+<td>なし</td>
+</tr>
+<tr>
+<td><code>EntryList.tsx</code></td>
+<td><code>key</code> を <code>index</code> に</td>
+<td>ついで</td>
+<td>あり（確認の表示が隣の行に移る）</td>
+</tr>
+<tr>
+<td><code>state.ts</code></td>
+<td><code>addEntry</code> を <code>push</code> に</td>
+<td>ついで</td>
+<td>あり（同じ明細が 2 行出て、保存されない）</td>
+</tr>
+<tr>
+<td><code>App.tsx</code>・<code>useSaveEntries.ts</code></td>
+<td>保存をカスタムフックに</td>
+<td>ついで</td>
+<td>なし</td>
+</tr>
+<tr>
+<td><code>EntryForm.tsx</code></td>
+<td>追加の後に、日付の欄へフォーカス</td>
+<td>ついで</td>
+<td>なし</td>
+</tr>
+</tbody>
+</table></div>
+<p>2 つの不具合は、どちらも「ついでの変更」に入っていました。ついでの変更は「動きは変わらないはず」と読み飛ばしやすいので、機能の本体と分けて、変更の前と後で動きが同じかを 1 つずつ調べます。</p>
 </section>
 <hr>
 <h2 id="チェックリスト">チェックリスト</h2>
@@ -678,7 +723,7 @@
 <p>実務の React のコードでは、この講座で扱っていない道具にも出会います。ページを切り替える仕組み、サーバーのデータを扱うライブラリ、React を土台にしたフレームワークなどです。名前と役割は、<a href="../../tools.html">ツール一覧</a> にまとめてあります。</p>
 <h2 id="詳しく学ぶ">詳しく学ぶ</h2>
 <ul>
-<li>React 公式ドキュメント：<a href="https://ja.react.dev/learn/preserving-and-resetting-state" target="_blank" rel="noopener">state の保持とリセット</a>（<code>key</code> と、行の state の関係）、<a href="https://ja.react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" rel="noopener">カスタムフックでロジックを再利用する</a>、<a href="https://ja.react.dev/learn/manipulating-the-dom-with-refs" target="_blank" rel="noopener">ref で DOM を操作する</a>、<a href="https://ja.react.dev/reference/rules" target="_blank" rel="noopener">React のルール</a></li>
+<li>React 公式ドキュメント：<a href="https://ja.react.dev/learn/preserving-and-resetting-state" target="_blank" rel="noopener">state の保持とリセット</a>（<code>key</code> と、行の state の関係）、<a href="https://ja.react.dev/learn/removing-effect-dependencies" target="_blank" rel="noopener">エフェクトから依存値を取り除く</a>、<a href="https://ja.react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" rel="noopener">カスタムフックでロジックを再利用する</a>、<a href="https://ja.react.dev/learn/manipulating-the-dom-with-refs" target="_blank" rel="noopener">ref で DOM を操作する</a>、<a href="https://ja.react.dev/reference/rules" target="_blank" rel="noopener">React のルール</a></li>
 </ul>
 
       </article>

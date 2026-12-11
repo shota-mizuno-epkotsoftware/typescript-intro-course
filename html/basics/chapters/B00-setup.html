@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="basics/chapters/B00-setup">
   <header class="topbar">
@@ -46,7 +46,7 @@
 <li>プログラムのファイルを実行する</li>
 <li>書き間違えたプログラムを実行すると、何が起きるか</li>
 </ul></section>
-<details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#01-必要なもの">0.1 必要なもの</a></li><li><a href="#02-ターミナルを開く">0.2 ターミナルを開く</a></li><li><a href="#03-教材を用意する">0.3 教材を用意する</a></li><li><a href="#04-プログラムを実行する">0.4 プログラムを実行する</a></li><li><a href="#05-書き間違えたとき">0.5 書き間違えたとき</a></li><li><a href="#問題-1書き間違えたプログラム">問題 1：書き間違えたプログラム</a></li><li><a href="#演習-12-行を表示する">演習 1：2 行を表示する</a></li><li><a href="#チェックリスト">チェックリスト</a></li></ul></nav></details>
+<details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#01-必要なもの">0.1 必要なもの</a></li><li><a href="#02-ターミナルを開く">0.2 ターミナルを開く</a></li><li><a href="#03-教材を用意する">0.3 教材を用意する</a></li><li><a href="#04-プログラムを実行する">0.4 プログラムを実行する</a></li><li><a href="#05-書き間違えたとき">0.5 書き間違えたとき</a></li><li><a href="#問題-1書き間違えたプログラム">問題 1：書き間違えたプログラム</a></li><li><a href="#06-エラーの読み方">0.6 エラーの読み方</a></li><li><a href="#演習-12-行を表示する">演習 1：2 行を表示する</a></li><li><a href="#チェックリスト">チェックリスト</a></li></ul></nav></details>
 <p>基礎編では、プログラミングの基礎を、JavaScript で手を動かしながら確かめ直します。前に学んだことを覚えていなくても進められるように、一から説明します。</p>
 <p>この章で準備をした後、次の順に進みます。演習の答え合わせの方法は、第6章と第10章で変わります。</p>
 <div class="table-wrap"><table>
@@ -99,7 +99,7 @@
 </table></div>
 <p>講座で学ぶ技術どうしのつながりは、<a href="../../overview.html">学ぶ技術の関係</a> にまとめてあります（今は読まなくても進めます）。</p>
 <h2 id="01-必要なもの">0.1 必要なもの</h2>
-<p>使う道具は 3 つです。どれも無料です。</p>
+<p>使う道具は 4 つです。どれも無料です。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -123,6 +123,11 @@
 <td>Git</td>
 <td>教材を受け取る</td>
 <td>研修で入れたものを使います</td>
+</tr>
+<tr>
+<td>Chrome（ブラウザ）</td>
+<td>第10章で画面を見る</td>
+<td>入っていれば、そのまま使います。なければ <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">google.com/chrome</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -152,12 +157,13 @@
 </tr>
 </tbody>
 </table></div>
+<p>この章の表にない表示が出たときは、<a href="../../troubleshooting.html">つまずき集</a> の「環境」を見ます。</p>
 <h2 id="03-教材を用意する">0.3 教材を用意する</h2>
 <p>教材は 1 つのフォルダにまとまっています。基礎編も、その後の本編・実践編・React 編も、このフォルダで進めます。</p>
 <ol>
 <li>
-<p>ターミナルで、次のコマンドを打つ。<code>&lt;このリポジトリのURL&gt;</code> には、研修で案内された URL を入れます。<code>TSLecture</code> という名前のフォルダが、ターミナルが開いているフォルダの中にできます。VS Code でフォルダを開いていないときは、ホームフォルダ（自分のユーザー名のフォルダ）の中です。</p>
-<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">このリポジトリのUR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">L</span><span style="color:#D73A49;--shiki-dark:#F97583">></span></span></code></pre>
+<p>ターミナルで、次のコマンドを打つ。<code>&lt;このリポジトリのURL&gt;</code> には、研修で案内された URL を入れます。最後の <code>TSLecture</code> は、できるフォルダの名前です。<code>TSLecture</code> という名前のフォルダが、ターミナルが開いているフォルダの中にできます。VS Code でフォルダを開いていないときは、ホームフォルダ（自分のユーザー名のフォルダ）の中です。</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">このリポジトリのUR</span><span style="color:#24292E;--shiki-dark:#E1E4E8">L</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF"> TSLecture</span></span></code></pre>
 </li>
 <li>
 <p>メニューの「ファイル」→「フォルダーを開く」（英語の表示では「File」→「Open Folder」）で、できた <code>TSLecture</code> フォルダを選ぶ。画面の左側に <code>basics</code>（基礎編のフォルダ）や <code>README.md</code> が並べば、開けています。</p>
@@ -171,7 +177,17 @@
 <li>
 <p>もう一度「ターミナル」→「新しいターミナル」でターミナルを開き、次のコマンドを打つ。<code>npm</code> は Node.js と一緒に入る道具です。このコマンドで、教材が使う部品を入れます。少し時間がかかります。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span></code></pre>
-<p><code>added 〜 packages</code> のような表示の後、入力を待つ状態に戻れば完了です（打つのは最初の 1 回だけです）。<code>npm warn</code> で始まる行が出ても構いません。</p>
+<p><code>added 〜 packages</code> のような表示の後、入力を待つ状態に戻れば完了です（打つのは最初の 1 回だけです）。<code>npm warn</code> で始まる行が出ても構いません。その行に <code>Run</code> で始まるコマンドが書いてあっても、打ちません。</p>
+<p>Windows で「スクリプトの実行が無効になっている」と表示されて実行できない場合は、次のどちらかを行ってから、もう一度 <code>npm install</code> を打ちます。</p>
+<ul>
+<li>
+<p>方法 1：ターミナルに次のコマンドを打つ。一度打てば、次からは要りません</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">Set-ExecutionPolicy</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -Scope</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> CurrentUser</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> RemoteSigned</span></span></code></pre>
+</li>
+<li>
+<p>方法 2：ターミナルの右上の「＋」の横の「∨」を押し、「Command Prompt」を選ぶ。コマンドは、開いたターミナルに打ちます。ターミナルを新しく開くたびに選びます</p>
+</li>
+</ul>
 </li>
 </ol>
 <blockquote class="note">
@@ -419,7 +435,12 @@
 <span class="line"><span>SyntaxError: Invalid or unexpected token</span></span>
 <span class="line"><span>（この下に、at で始まる行と、Node.js の版を示す行が続きます）</span></span></code></pre>
 <p>「1 行目」も表示されません。2 行目が書き方の決まりに合わないので、プログラムは 1 行も実行されません（0.5）。</p>
-<p>この表示が<strong>エラー</strong>です。プログラムが間違っているときに、Node.js が「どこがどうおかしいか」を知らせます。読む所は 3 つです。</p>
+<p>この表示が<strong>エラー</strong>です。読み方は、次の 0.6 で説明します。</p>
+<p>2 行目を <code>console.log(&quot;2 行目&quot;);</code> に直して保存し、もう一度実行してください。3 行が表示されます。</p>
+</details></section>
+
+<h2 id="06-エラーの読み方">0.6 エラーの読み方</h2>
+<p><strong>エラーの表示は、読む所が 3 つあります。</strong> エラーは、プログラムが間違っているときに、Node.js が「どこがどうおかしいか」を知らせる表示です。次の図は、問題 1 のエラーです。</p>
 <figure><svg class="fig3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 206" width="720" height="206" role="img" aria-labelledby="fig3-t fig3-d">
   <title id="fig3-t">エラーの表示の読み方</title>
   <desc id="fig3-d">エラーの表示には、読む所が 3 つある。1 つ目は最初の行の末尾の problem-01.js:2 で、エラーの場所（2 行目）を表す。2 つ目はその下の ^ の印で、その行のどこがおかしいかを表す。3 つ目は SyntaxError: Invalid or unexpected token の行で、エラーの種類と説明を表す。at で始まる行は読まなくてよい。</desc>
@@ -485,11 +506,30 @@
 
   <text class="note note-sub" x="10" y="196">まず ① で何行目かを見て、その行を見直す。</text>
 </svg><figcaption>図0-3 エラーの表示の読む所</figcaption></figure>
-<p><code>SyntaxError</code> は、「書き方の決まりに合わない」という種類のエラーです。説明は英語ですが、今は読めなくて構いません。まず何行目かを見て、その行を見直します。<code>at</code> で始まる行は、エラーが起きるまでに通った場所の一覧です。ほとんどが Node.js の中の場所なので、読みません。最初の行の「（省略）」の所には、<code>TSLecture</code> フォルダまでの場所が入ります。空白や日本語は、<code>%20</code> や <code>%E3%83…</code> のような記号の並びで表示されます。</p>
-<p><code>^</code> の印が出ないこともあります。説明が <code>Invalid or unexpected token</code> なら、この例のような <code>&quot;</code> の閉じ忘れか、全角の記号（日本語入力のまま打った <code>（</code> や <code>”</code>）を疑います。</p>
-<p>2 行目を <code>console.log(&quot;2 行目&quot;);</code> に直して保存し、もう一度実行してください。3 行が表示されます。</p>
-</details></section>
-
+<ul>
+<li>まず何行目かを見て、その行を見直します。</li>
+<li><code>at</code> で始まる行は、エラーが起きるまでに通った場所の一覧です。ほとんどが Node.js の中の場所なので、読みません。</li>
+<li>最初の行の「（省略）」の所には、<code>TSLecture</code> フォルダまでの場所が入ります。空白や日本語は、<code>%20</code> や <code>%E3%83…</code> のような記号の並びで表示されます。</li>
+</ul>
+<p><code>SyntaxError</code> は、「書き方の決まりに合わない」という種類のエラーです。説明は英語ですが、今は読めなくて構いません。よく出る説明と、疑う所は次のとおりです。<code>^</code> の印は、出ないことや、おかしい所より前を指すこともあります。そのときは、説明から疑う所を決めます。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>説明</th>
+<th>疑う所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Invalid or unexpected token</code></td>
+<td><code>&quot;</code> の閉じ忘れか、全角の記号（日本語入力のまま打った <code>（</code> や <code>”</code>）</td>
+</tr>
+<tr>
+<td><code>missing ) after argument list</code></td>
+<td>行の終わりの <code>)</code> の書き忘れか、全角の <code>）</code></td>
+</tr>
+</tbody>
+</table></div>
 <section class="exercise"><h2 id="演習-12-行を表示する">演習 1：2 行を表示する</h2>
 <p>この教材では、プログラムを書いたり直したりするものを「演習」と呼びます。</p>
 <p><code>basics/exercises/B00-setup/practice-01.js</code> に 1 行足して、次の 2 行を表示するプログラムにします。</p>
@@ -607,7 +647,7 @@
 
   <text class="note note-sub" x="10" y="244">② と ③ を見比べて、違う行や足りない行を探す。</text>
 </svg><figcaption>図0-4 不合格の表示の読む所</figcaption></figure>
-<p><code>エラーで止まりました:</code> と表示されたときは、その下を図0-3 と同じ順で読みます。</p>
+<p><code>エラーで止まりました:</code> と表示されたときは、その下を 0.6 と同じ順で読みます。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

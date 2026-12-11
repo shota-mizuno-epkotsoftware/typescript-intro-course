@@ -169,7 +169,7 @@ problem-01.ts の本体
 
 ## 8.3 `<>` に型を渡す（ジェネリクス）
 
-`Array<string>` は「文字列の配列」で、`string[]` と同じ意味です。`<>` の中に型を渡す仕組みを**ジェネリクス**と呼びます。この教材では自分では定義せず、読むだけにします。
+`Array<string>` は「文字列の配列」で、`string[]` と同じ意味です。`<>` の中に型を渡す仕組みを**ジェネリクス**と呼びます。`<>` の中に渡す型を**型引数**と呼びます。この教材では自分では定義せず、読むだけにします。
 
 ```ts
 const names: Array<string> = ["ノート", "ペン"]; // string[] と同じ
@@ -304,7 +304,7 @@ console.log(draft.price); // → undefined
 
 `Partial<Item>` の `price` は省略できるので、型は `number | undefined` です。
 
-「一部だけを変更する」関数の引数に、`Partial` がよく使われます。スプレッド構文（第4章 4.3）を 2 つ並べると、同じプロパティは後ろに書いたほうが残ります。
+「一部だけを変更する」関数の引数に、`Partial` がよく使われます。スプレッド構文（第4章 4.3）を 2 つ並べると、同じプロパティは後ろに書いたほうが残ります。そのため、`Partial` の値で上書きするときは、すべてのプロパティがそろった値を先に書き、`Partial` の値を後ろに置きます。
 
 ```ts
 type Profile = { name: string; age: number };
@@ -377,7 +377,7 @@ main/exercises/M08-modules/problem-03.ts(17,7): error TS2322: Type 'Partial<Item
 
 - **エラー 1（TS1361）**：「`formatPrice` を `import type` で読み込んだので、実行時には消える。関数として呼べない」
 - **エラー 2（TS2345）**：「`Map` の `get` の戻り値は `number | undefined`。`number` しか受け取らない `formatPrice` には渡せない」
-- **エラー 3（TS2322）**：「`Partial<Item>` の `name` は `string | undefined`。`name` が必ず `string` の `Item` には入れられない」
+- **エラー 3（TS2322）**：「`Partial<Item>` の `name` は `string | undefined`。`name` が必ず `string` の `Item` には入れられない」。`price` も同じ理由で合いませんが、表示されるのは最初に見つかった `name` だけです。
 
 ```ts
 import type { Item } from "./shop.ts";

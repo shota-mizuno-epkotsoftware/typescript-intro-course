@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="main/chapters/M05-data-types">
   <header class="topbar">
@@ -46,9 +46,9 @@
 <li>ユニオン型で取りうる値を限定する。<code>let</code> と <code>const</code> で推論される型の違い</li>
 <li><code>Record</code> の使い方と、<code>type</code> と <code>interface</code> の違い</li>
 </ul></section>
-<details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#51-type-でデータの形に名前を付ける">5.1 type でデータの形に名前を付ける</a></li><li><a href="#52-文字列のユニオン型で取りうる値を限定する">5.2 文字列のユニオン型で、取りうる値を限定する</a></li><li><a href="#53-let-と-const-で推論される型が違う">5.3 let と const で、推論される型が違う</a></li><li><a href="#問題-1変数に入れたサイズを渡す">問題 1：変数に入れたサイズを渡す</a></li><li><a href="#54-readonly-は実行時には効かない">5.4 readonly は実行時には効かない</a></li><li><a href="#問題-2座席の予約">問題 2：座席の予約</a></li><li><a href="#55-キーと値の型を決めるときは-record">5.5 キーと値の型を決めるときは Record</a></li><li><a href="#56-ほかの型を広げる書き方を読む">5.6 ほかの型を広げる書き方を読む</a></li><li><a href="#57-type-と-interface-の違い">5.7 type と interface の違い</a></li><li><a href="#問題-3型エラーを読む">問題 3：型エラーを読む</a></li><li><a href="#演習家計簿のデータの型">演習：家計簿のデータの型</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
+<details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#51-type-でデータの形に名前を付ける">5.1 type でデータの形に名前を付ける</a></li><li><a href="#52-文字列のユニオン型で取りうる値を限定する">5.2 文字列のユニオン型で、取りうる値を限定する</a></li><li><a href="#53-let-と-const-で推論される型が違う">5.3 let と const で、推論される型が違う</a></li><li><a href="#問題-1変数に入れたサイズを渡す">問題 1：変数に入れたサイズを渡す</a></li><li><a href="#54-readonly-は実行時には効かない">5.4 readonly は実行時には効かない</a></li><li><a href="#問題-2座席の予約">問題 2：座席の予約</a></li><li><a href="#55-キーと値の型を決めるときは-record">5.5 キーと値の型を決めるときは Record</a></li><li><a href="#56-ほかの型を広げる書き方を読む">5.6 ほかの型を広げる書き方を読む</a></li><li><a href="#57-type-と-interface-の違い">5.7 type と interface の違い</a></li><li><a href="#58-型エラーの字下げされた行">5.8 型エラーの字下げされた行</a></li><li><a href="#問題-3型エラーを読む">問題 3：型エラーを読む</a></li><li><a href="#演習家計簿のデータの型">演習：家計簿のデータの型</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="51-type-でデータの形に名前を付ける">5.1 <code>type</code> でデータの形に名前を付ける</h2>
-<p><code>type 名前 = 型;</code> と書くと、型に名前を付けられます（<strong>型エイリアス</strong>）。同じ形のデータを何度も使うときに、毎回書かずに済みます。型の名前は、大文字で始めるのが習慣です。</p>
+<p><code>type 名前 = 型;</code> と書くと、型に名前を付けられます（<strong>型エイリアス</strong>）。同じ形のデータを何度も使うときに、毎回書かずに済みます。型の名前は、大文字で始めるのが慣習です（2 語以上なら、どの語も先頭を大文字にします。<strong>パスカルケース</strong>）。</p>
 <p>プロパティ名の後ろに <code>?</code> を付けると、省略できます。省略したプロパティを読むと <code>undefined</code> です。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">type</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Item</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  name</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -399,6 +399,18 @@
 </table></div>
 <p>どちらを使うかに決まった正解はなく、プロジェクトで方針を決めます（サバイバルTypeScript に、いくつかの方針が紹介されています）。</p>
 <hr>
+<h2 id="58-型エラーの字下げされた行">5.8 型エラーの字下げされた行</h2>
+<p><strong>型エラーが 2 行以上になったら、字下げされた行に理由が出ます。</strong> 1 行目は「どの値を、どの型に入れられないか」だけを言います。字下げされた行は、そのうちのどこが合わないかを言います。直す所は、いちばん深く字下げされた行から決めます。</p>
+<pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">type</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Item</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#E36209;--shiki-dark:#FFAB70">name</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">price</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> draft</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { name: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"入門書"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, price: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"2000"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> item</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Item</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> draft;</span></span>
+<span class="line"><span class="result-comment" style="color:#6A737D;--shiki-dark:#6A737D">// エラー: Type '{ name: string; price: string; }' is not assignable to type 'Item'.</span></span></code></pre>
+<p>型エラーの表示は、次の 3 行です。</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span>error TS2322: Type '{ name: string; price: string; }' is not assignable to type 'Item'.</span></span>
+<span class="line"><span>  Types of property 'price' are incompatible.</span></span>
+<span class="line"><span>    Type 'string' is not assignable to type 'number'.</span></span></code></pre>
+<p>1 行目は「<code>draft</code> を <code>Item</code> に入れられない」、2 行目は「<code>price</code> が合わない」、3 行目は「<code>string</code> を <code>number</code> に入れられない」と言っています。<code>price</code> を数値の <code>2000</code> にすれば直ります。</p>
 <section class="question"><h2 id="問題-3型エラーを読む"><span class="question-kind">問題</span> <span class="question-number">3</span><span class="question-title">型エラーを読む</span></h2>
 <p><code>main/exercises/M05-data-types/problem-03.ts</code> には、次のコードが書かれています。</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 9"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">type</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Size</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "S"</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "M"</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "L"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -453,7 +465,7 @@
 <ul>
 <li><strong>エラー 1（TS2353）</strong>：「<code>Record&lt;Size, number&gt;</code> のキーは <code>S</code>・<code>M</code>・<code>L</code> だけなのに、<code>XL</code> を書いている」</li>
 <li><strong>エラー 2（TS2322）</strong>：「<code>pen.memo</code> は <code>undefined</code> かもしれないので、<code>string</code> 型の変数に入れられない」。<code>pen</code> に <code>memo</code> を足しても、<code>Product</code> の <code>memo</code> は省略できる型のままなので、エラーは消えません。</li>
-<li><strong>エラー 3（TS2322）</strong>：「<code>Book</code> には <code>Product</code> の <code>price</code> も必要なのに、辞書のデータに書かれていない」。字下げされた 2 行目に理由が出ています。</li>
+<li><strong>エラー 3（TS2322）</strong>：「<code>Book</code> には <code>Product</code> の <code>price</code> も必要なのに、辞書のデータに書かれていない」。字下げされた 2 行目に理由が出ています（5.8）。</li>
 </ul>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 0"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> stock</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Record</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Size</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">number</span><span style="color:#24292E;--shiki-dark:#E1E4E8">> </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { S: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, M: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, L: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span>
 <span class="line"></span>

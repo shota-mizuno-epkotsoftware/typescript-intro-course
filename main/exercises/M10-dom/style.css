@@ -22,6 +22,8 @@ button { background: #f3f4f6; color: inherit; cursor: pointer; }
 
 @media (prefers-color-scheme: dark) {
   body { background: #0d1117; color: #e6edf3; }
+  a:link { color: #58a6ff; }
+  a:visited { color: #bc8cff; }
   input, button { background: #161b22; color: inherit; border-color: #484f58; }
   .error { color: #ff7b72; }
   #total { border-color: #30363d; }

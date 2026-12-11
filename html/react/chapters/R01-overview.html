@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="react/chapters/R01-overview">
   <header class="topbar">
@@ -48,9 +48,10 @@
 </ul></section>
 <details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#11-react-編の進め方">1.1 React 編の進め方</a></li><li><a href="#12-動かしてdom-版と見比べる">1.2 動かして、DOM 版と見比べる</a></li><li><a href="#問題-1ファイルの対応">問題 1：ファイルの対応</a></li><li><a href="#13-jsxタグを値として書く">1.3 JSX：タグを値として書く</a></li><li><a href="#問題-2--の中の式">問題 2：{ } の中の式</a></li><li><a href="#問題-3メモに書いたタグ">問題 3：メモに書いたタグ</a></li><li><a href="#14---に入れた文字列は文字として表示される">1.4 { } に入れた文字列は、文字として表示される</a></li><li><a href="#15-react-の動き">1.5 React の動き</a></li><li><a href="#改修明細の件数を表示する">改修：明細の件数を表示する</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="11-react-編の進め方">1.1 React 編の進め方</h2>
-<p><strong>この章からは、React 編の詳細版です。</strong> 標準の道は 1 ページの <a href="R00-digest.html">React 編</a> で、詳細版は、その要点を詳しく読みたい人が読みます。第3〜6章の改修は 1 ページ版の改修と同じものなので、済ませた人は飛ばして構いません。React 編では、実践編の家計簿を <strong>React</strong> で書き直したものを読みます（実践編を終えていることが前提です）。実践編の家計簿を「DOM 版」、書き直した家計簿を「React 版」と呼びます。機能と見た目は同じです。</p>
+<p><strong>この章からは、React 編の詳細版です。</strong> 標準の道は 1 ページの <a href="R00-digest.html">React 編</a> で、詳細版は、その要点を詳しく読みたい人が読みます。第3〜6章の改修は 1 ページ版の改修と同じものなので、済ませた人は飛ばして構いません。</p>
+<p>React 編では、実践編の家計簿を <strong>React</strong> で書き直したものを読みます（実践編を終えていることが前提です）。実践編の家計簿を「DOM 版」、書き直した家計簿を「React 版」と呼びます。機能と見た目は同じです。</p>
 <p><strong>React は、画面を作るための JavaScript のライブラリ（よく使う機能をまとめた部品集）です。</strong> 「この状態なら、画面はこの形」という関数（<strong>コンポーネント</strong>）を書くと、実際の画面をその形に合わせる仕事を、React が引き受けます。</p>
-<p>DOM 版では、画面を変える仕事を、すべて自分で書いていました。画面が大きくなるほど、書く場所と、直し忘れる場所が増えます。React を使うと、次の所が変わります。その代わりに、React の書き方の決まりを守って書きます（第3章から読みます）。</p>
+<p>DOM 版では、画面を変える仕事を、すべて自分で書いていました。画面が大きくなるほど、書く場所と、直し忘れる場所が増えます。React を使うと、次の所が変わります。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -68,7 +69,7 @@
 <tr>
 <td>画面の直し方</td>
 <td>どの要素をどう書き換えるかを 1 つずつ書き、状態を変えるたびに <code>render</code> を自分で呼ぶ</td>
-<td>状態から画面の形を返すだけ。コンポーネントを呼び直すのも、前と違う所を直すのも React</td>
+<td>状態から画面の形を返す関数を書くだけ。コンポーネントを呼び直すのも、前と違う所を直すのも React</td>
 </tr>
 <tr>
 <td>画面の分け方</td>
@@ -77,6 +78,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>その代わりに、React の書き方の決まり（状態は書き換えずに新しく作る、など）を守って書きます（第3章から読みます）。</p>
 <h3 id="1-章の流れ">1 章の流れ</h3>
 <ol>
 <li>解説の節を読む。新しい書き方は、DOM 版の同じ場所と並べて説明します</li>
@@ -118,7 +120,7 @@
 <li>完成版の画面は <code>npm run dev rapp</code>（DOM 版は <code>npm run dev app</code>）、この章の改修用フォルダの画面は <code>npm run dev R01</code> で起動します。テストは <code>npm test R01</code>、型チェックは <code>npm run typecheck R01</code>、両方は <code>npm run check R01</code> で実行します。第3章からは、React の決まりに合わない書き方を <code>npm run lint R01</code> の形で調べます。</li>
 </ul>
 <h2 id="12-動かしてdom-版と見比べる">1.2 動かして、DOM 版と見比べる</h2>
-<p>React 版の完成版を起動します。止めるときは <code>Ctrl</code> + <code>C</code> を押します。</p>
+<p>React 版の完成版を起動します。止めるときは <code>Ctrl</code> + <code>C</code> を押します。1 ページ版で固定費の改修を済ませた人は、同じアドレスで完成版を開くと、明細の「（固定費）」の表示が消えます（完成版には固定費の項目がなく、開いたときに明細を保存し直すためです）。残したい人は、別のブラウザかシークレットウィンドウで開きます。</p>
 <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dev</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> rapp</span></span></code></pre>
 <p>明細を 1 件追加し、絞り込みと削除を試します。動きは DOM 版と同じです。DOM 版と見比べるときは、片方を止めてから、もう片方を同じアドレスで開きます。</p>
 <section class="question"><h2 id="問題-1ファイルの対応"><span class="question-kind">問題</span> <span class="question-number">1</span><span class="question-title">ファイルの対応</span></h2>
@@ -170,7 +172,8 @@
 </details></section>
 
 <h2 id="13-jsxタグを値として書く">1.3 JSX：タグを値として書く</h2>
-<p>画面に出したい形を、HTML のタグに似た書き方で書けます。この書き方を <strong>JSX</strong> と呼びます。JSX を書く TypeScript のファイルには、<code>.tsx</code> という拡張子を付けます（JSX を書かないファイルは <code>.ts</code> のまま）。JSX は値なので、関数の戻り値にできます。JSX を返す関数を、<strong>コンポーネント</strong>と呼びます。JSX は「画面をこの形にしてください」という、React への注文です。タグを書いても、その場で画面の要素ができるわけではありません。React が、注文に合わせて画面の要素を作ります。</p>
+<p><strong>JSX は、画面に出したい形を、HTML のタグに似た書き方で書く構文です。</strong> 書いた JSX は値になるので、関数の戻り値にできます。JSX を返す関数を、<strong>コンポーネント</strong>と呼びます。JSX を書く TypeScript のファイルには、<code>.tsx</code> という拡張子を付けます（JSX を書かないファイルは <code>.ts</code> のまま）。</p>
+<p>JSX は「画面をこの形にしてください」という、React への注文です。タグを書いても、その場で画面の要素ができるわけではありません。React が、注文に合わせて画面の要素を作ります。</p>
 <p>DOM 版の集計は、HTML に骨組みを書いておき、<code>render.ts</code> が要素を 1 つずつ書き換えていました。React 版では、骨組みと中身を 1 か所に書きます。</p>
 <p><code>react/app/src/components/Summary.tsx</code>（9〜32行目）</p>
 <pre class="shiki numbered shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code style="counter-reset: line 8"><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Summary</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ </span><span style="color:#E36209;--shiki-dark:#FFAB70">entries</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> SummaryProps</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
@@ -203,8 +206,9 @@
 <li>タグの中身に <code>{ }</code> で囲まずに書いた式は、文字としてそのまま表示されます。<code>&lt;dd&gt;formatYen(total)&lt;/dd&gt;</code> と書くと、関数は呼ばれず、<code>formatYen(total)</code> という文字が出ます。</li>
 <li><code>class</code> は <code>className</code> と書きます。DOM の <code>要素.className</code> と同じ名前です。</li>
 <li>タグは必ず閉じます。中身のないタグは、<code>&lt;input /&gt;</code> のように <code>/&gt;</code> で閉じます。</li>
-<li>隣り合うタグは、そのままでは 1 つの値になりません。<code>return (</code> の中にタグを並べて書くときは、全体を 1 つのタグか、<code>&lt;&gt;</code> と <code>&lt;/&gt;</code> で囲みます。<code>&lt;&gt;</code> は、画面に要素を増やしません。<code>map</code> で並べる書き方と <code>key</code>、引数の <code>{ entries }: SummaryProps</code> は、第2章で読みます。</li>
+<li>隣り合うタグは、そのままでは 1 つの値になりません。<code>return (</code> の中にタグを並べて書くときは、全体を 1 つのタグか、<code>&lt;&gt;</code> と <code>&lt;/&gt;</code> で囲みます。<code>&lt;&gt;</code> は、画面に要素を増やしません。</li>
 </ul>
+<p>24〜28 行目の <code>map</code> は、分類ごとの集計 1 件を <code>&lt;li&gt;</code> 1 つに変えています。React は、その配列を先頭から順に表示します。行に付ける <code>key</code> と、引数の <code>{ entries }: SummaryProps</code> は、第2章で読みます。</p>
 <section class="question"><h2 id="問題-2--の中の式"><span class="question-kind">問題</span> <span class="question-number">2</span><span class="question-title"><code>{ }</code> の中の式</span></h2>
 <p>1.3 の <code>Summary</code>（<code>react/app/src/components/Summary.tsx</code>。問いの行番号はこのファイルのもの）に、次の 2 件の明細を渡します。</p>
 <div class="table-wrap"><table>
@@ -274,11 +278,14 @@
 <p>React は、<code>{ }</code> に入れた文字列を HTML として読まず、<code>textContent</code> と同じく、文字のまま要素の中に入れます。</p>
 <h2 id="15-react-の動き">1.5 React の動き</h2>
 <p>最初の画面は、React が作ります。<code>main.tsx</code> が、保存した明細を読み込み、いちばん上のコンポーネント <code>App</code> と一緒に React に渡します。React が <code>App</code> を呼び、返ってきた JSX に合わせて画面を作ります。その後は、操作のたびに、図1-1 の ①〜⑤ の順に進みます。</p>
-<ul>
-<li>①② 画面で操作すると、その操作のために用意した関数が動き、状態の更新を React に頼みます（<code>setState</code> という関数を呼びます。第3章）。ここまでの関数は、自分で書きます。</li>
-<li>③④ React が、新しい状態を覚え、コンポーネントの関数をもう一度呼びます。関数は、新しい状態から JSX を返します。</li>
-<li>⑤ React が、前の JSX と違う所だけを、画面に反映します。</li>
-</ul>
+<ol>
+<li>画面で操作すると、その操作のために用意した関数が動きます（ボタンやフォームに、あらかじめ渡しておきます。第4章）。</li>
+<li>その関数が、状態の更新を React に頼みます（<code>setState</code> という関数を呼びます。第3章）。</li>
+<li>React が、新しい状態を覚えます。</li>
+<li>React が、コンポーネントの関数をもう一度呼びます。関数は、新しい状態から JSX を返します。</li>
+<li>React が、前の JSX と違う所だけを、画面に反映します。</li>
+</ol>
+<p>① の関数は自分で書き、その中から、React が用意した <code>setState</code> を呼びます（②）。③〜⑤ は React がします。④ で呼ばれるコンポーネントの関数も自分で書きますが、いつ呼ぶかは React が決めます。明細を追加する例では、① で動くのは <code>EntryForm</code> の <code>handleSubmit</code> と、そこから呼ばれる <code>App</code> の <code>handleAdd</code>、④ で呼ばれるのは <code>App</code> です（第3章）。</p>
 <figure><svg class="fig1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 262" width="770" height="262" role="img" aria-labelledby="fig1-t fig1-d">
   <title id="fig1-t">React 版で、操作のたびに繰り返す流れ</title>
   <desc id="fig1-d">操作のたびに繰り返す流れ。画面で操作すると、渡しておいた関数が動き、setState を呼んで、状態の更新を React に頼む。ここまでは自分で書く。その先は React がする。React は新しい状態を覚え、コンポーネントの関数をもう一度呼ぶ。関数は、新しい状態から JSX を返す。React は、前の JSX と違う所だけを画面に反映する。DOM 版では、update と render を自分で書いていた。</desc>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276" role="img" aria-labelledby="t d">
   <title id="t">関数を渡すときと、呼んだ結果を渡すとき</title>
   <desc id="d">上の段は apply(double, 5) で、関数 double そのものが apply の引数 fn に入る。apply の中の fn(value) で double(5) が呼ばれ、10 が返る。下の段は apply(double(), 5) で、先にその場で double() が呼ばれ、その結果の NaN が fn に入る。apply の中の fn(value) で NaN を呼ぼうとして、TypeError: fn is not a function になる。</desc>
   <style>
@@ -70,5 +70,5 @@
   <text class="code small chk-txt" x="581" y="186" text-anchor="middle">TypeError: fn is not a function</text>
   <text class="txt sub chk-txt" x="581" y="220" text-anchor="middle">関数ではないので呼べない</text>
 
-  <text class="txt sub" x="20" y="252">関数を渡すときは、名前だけを書く。( ) を付けると、その場で呼んだ結果が渡る。</text>
+  <text class="txt sub" x="20" y="266">関数を渡すときは、名前だけを書く。( ) を付けると、その場で呼んだ結果が渡る。</text>
 </svg>

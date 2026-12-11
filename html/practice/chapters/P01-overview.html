@@ -11,10 +11,10 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../../assets/style.css?v=mx8bbk67">
-  <script src="../../assets/app.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/viz.js?v=mx8bbk67" defer></script>
-  <script src="../../assets/app-map.js?v=mx8bbk67" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=mxhbwq0y">
+  <script src="../../assets/app.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/viz.js?v=mxhbwq0y" defer></script>
+  <script src="../../assets/app-map.js?v=mxhbwq0y" defer></script>
 </head>
 <body data-page-key="practice/chapters/P01-overview">
   <header class="topbar">
@@ -48,8 +48,9 @@
 </ul></section>
 <details class="toc" open><summary>このページの内容</summary><nav aria-label="このページの内容"><ul><li><a href="#11-実践編の進め方">1.1 実践編の進め方</a></li><li><a href="#12-動かしてから読む">1.2 動かしてから読む</a></li><li><a href="#13-地図を作る">1.3 地図を作る</a></li><li><a href="#14-入口から最初の表示まで">1.4 入口から、最初の表示まで</a></li><li><a href="#15-状態から画面を作る">1.5 状態から画面を作る</a></li><li><a href="#16-素朴な版と比べる">1.6 素朴な版と比べる</a></li><li><a href="#まとめ">まとめ</a></li><li><a href="#改修明細の件数を表示する">改修：明細の件数を表示する</a></li><li><a href="#チェックリスト">チェックリスト</a></li><li><a href="#詳しく学ぶ">詳しく学ぶ</a></li></ul></nav></details>
 <h2 id="11-実践編の進め方">1.1 実践編の進め方</h2>
-<p><strong>この章からは、実践編の詳細版です。</strong> 標準の道は 1 ページの <a href="P00-digest.html">実践編</a> で、詳細版は、その要点を詳しく読みたい人が読みます。そこで済ませた改修（第2・6・7章）は、飛ばして構いません。実践編では、家計簿のアプリのコードを読みます。本編と違い、<strong>コードが教材の本体</strong>です。本文は、どこをどの順で読み、何を考えるかの案内です。</p>
-<p>コマンドでは、実践編の章を <code>P01</code>〜<code>P07</code> という章ID で表します。第1章のコマンドは <code>npm run dev P01</code>・<code>npm test P01</code>・<code>npm run check P01</code> です。実践編で実行する npm のコマンドは、<code>npm run dev</code>・<code>npm test</code>・<code>npm run typecheck</code>・<code>npm run check</code> の 4 つです（役割は 1.3 のコラム）。<code>package.json</code> のほかのコマンドは、実践編では実行しません。</p>
+<p><strong>この章からは、実践編の詳細版です。</strong> 標準の道は 1 ページの <a href="P00-digest.html">実践編</a> で、詳細版は、その要点を詳しく読みたい人が読みます。そこで済ませた改修（第2・6・7章）は、飛ばして構いません。</p>
+<p>実践編では、家計簿のアプリのコードを読みます。本編と違い、<strong>コードが教材の本体</strong>です。本文は、どこをどの順で読み、何を考えるかの案内です。</p>
+<p>コマンドは、<code>npm run dev</code>（画面を起動）・<code>npm test</code>（テスト）・<code>npm run typecheck</code>（型チェック）・<code>npm run check</code>（テストと型チェック）の 4 つです。後ろに、完成版なら <code>app</code>、改修用フォルダなら章ID（<code>P01</code>〜<code>P07</code>）を付けます（<code>npm run dev app</code>、<code>npm test P01</code>）。<code>package.json</code> のほかのコマンドは、実践編では実行しません。</p>
 <h3 id="1-章の流れ">1 章の流れ</h3>
 <p>各章は、問題と、章末の改修 1 つでできています。</p>
 <ol>
@@ -112,7 +113,13 @@
 </table></div>
 <ul>
 <li>完成版（<code>practice/app/</code>）は書き換えません。本文が行番号で場所を示すためです。</li>
-<li>試しに書き換えるときは、改修用フォルダを使います。試した後は <code>git restore ファイルのパス</code> で元に戻します。そのファイルで改修を始めているときは、<code>git restore</code> を使わずに、試した行だけを手で戻します（<code>git restore</code> は、まだ <code>git add</code> していない変更を、改修の分も含めて全部消します）。「確かめ方」には、この手順を書いていません。</li>
+<li>試しに書き換えるときは、改修用フォルダを使います。</li>
+<li>動きを見るために試しに書き換えたファイルは、見終えたら元に戻します（「確かめ方」に戻す手順がなくても、戻します）。戻し方は、そのファイルの改修を始めているかで決まります。
+<ul>
+<li>まだ始めていないファイル：<code>git restore ファイルのパス</code> で戻します。</li>
+<li>改修の途中のファイル：試した行だけを手で戻します。<code>git restore</code> は、そのファイルのまだ <code>git add</code> していない変更を、改修の分も含めて全部消します。</li>
+</ul>
+</li>
 <li>明細のデータは、画面のアドレスごとに保存されます。同じアドレスなら、完成版・改修用フォルダ・解答例のどの版で追加・削除した明細も、ほかの版を開き直すと画面に出ます。2 つの版を同時に起動すると、後の版のアドレスは <code>5174</code> などに変わり、データは別になります。</li>
 <li>問題の番号は章ごとに 1 からです。実践編の本文では、実践編の章を「第3章」、本編の章を「本編第10章」と呼びます。</li>
 </ul>
@@ -360,7 +367,7 @@
 <summary>答えと解説</summary>
 <ol>
 <li>ブラウザの中（localStorage）です。サーバーには送っていません。本編第11章で使った仕組みと同じです。</li>
-<li><code>kakeibo:entries</code> です。「Application」タブの左の木で「Local storage」の下の <code>http://localhost:5173</code> を選ぶと、右の表に出ます。<code>kakeibo:</code> は、同じサイトのほかの保存と名前がぶつからないように付けた前置きです。明細は JSON の文字列として保存されています。別のブラウザやシークレットウィンドウで開くと明細が空になることでも、ブラウザの中にあると分かります。</li>
+<li><code>kakeibo:entries</code> です。「Application」タブの左の木で「Local storage」の下の <code>http://localhost:5173</code>（画面を開いているアドレス）を選ぶと、右の表に出ます。<code>kakeibo:</code> は、同じサイトのほかの保存と名前がぶつからないように付けた前置きです。明細は JSON の文字列として保存されています。別のブラウザやシークレットウィンドウで開くと明細が空になることでも、ブラウザの中にあると分かります。</li>
 </ol>
 <figure><svg class="fig2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 420" width="450" height="420" role="img" aria-labelledby="fig2-t fig2-d">
   <title id="fig2-t">開発者ツールで localStorage を見る場所</title>
@@ -511,6 +518,53 @@
 <div class="app-map" data-stage="2"></div>
 </details></section>
 
+<p><code>practice/app/src/</code> の主なファイルの役割は、次のとおりです（<code>.test.ts</code> で終わるファイルはテスト）。後の章で迷ったら、この表に戻ってください。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.ts</code></td>
+<td>入口。状態を持ち、イベントの処理を登録する</td>
+</tr>
+<tr>
+<td><code>state.ts</code></td>
+<td>今の状態から、新しい状態を作る関数（<code>addEntry</code>・<code>removeEntry</code>・<code>setFilter</code> など）</td>
+</tr>
+<tr>
+<td><code>render.ts</code></td>
+<td>状態から画面を作り直す</td>
+</tr>
+<tr>
+<td><code>types.ts</code></td>
+<td>型の定義</td>
+</tr>
+<tr>
+<td><code>validate.ts</code></td>
+<td>フォームの入力を検証して、明細を作る</td>
+</tr>
+<tr>
+<td><code>storage.ts</code></td>
+<td>明細を localStorage（ブラウザの保存場所）に保存し、読み込む</td>
+</tr>
+<tr>
+<td><code>categories.ts</code></td>
+<td>分類の一覧を <code>public/categories.json</code> から取ってきて、検査する</td>
+</tr>
+<tr>
+<td><code>summary.ts</code></td>
+<td>絞り込み・並べ替え・集計</td>
+</tr>
+<tr>
+<td><code>format.ts</code></td>
+<td>金額や分類を、表示用の文字にする</td>
+</tr>
+</tbody>
+</table></div>
 <section class="question"><h3 id="問題-3"><span class="question-kind">問題</span> <span class="question-number">3</span></h3>
 <p><code>npm run dev app</code> は何を実行しますか。リポジトリ直下の <code>package.json</code> を開いて、<code>scripts</code> の部分を読んで答えてください。</p>
 <details>
@@ -657,7 +711,17 @@
 <p>型の定義は、<code>types.ts</code> の <code>AppState</code> にあります。</p>
 <p>状態に入るのは、上の表の 5 つです（入力欄に打っている途中の値は入りません）。このアプリでは、絞り込みの条件や読み込みの状況も状態に入っています。</p>
 <p><code>let</code> で宣言されているのは、後で別の状態に入れ替えるためです（問題 9）。</p>
-<p><strong>確かめ方</strong>：1 は、改修用フォルダの <code>index.html</code>（<code>practice/exercises/P01-overview/index.html</code>）で <code>id=&quot;entry-list&quot;</code> を <code>id=&quot;entry-list2&quot;</code> に変え、<code>npm run dev P01</code> で起動してコンソールを見ます。2 は、改修用フォルダの <code>src/main.ts</code> の 18 行目の後に <code>console.log(state);</code> を入れます。<code>npm run dev P01</code> で起動して、開発者ツールのコンソールを見ます。1.2 で追加した明細が残っていれば、<code>entries</code> にその明細が入っています。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>index.html</code>（<code>practice/exercises/P01-overview/index.html</code>）で <code>id=&quot;entry-list&quot;</code> を <code>id=&quot;entry-list2&quot;</code> に変え、<code>npm run dev P01</code> で起動してコンソールを見る（1 の答え）
+<ul>
+<li>同じエラーは、起動したターミナルにも <code>[Unhandled error]</code> の形で出ます</li>
+</ul>
+</li>
+<li><code>id</code> を <code>entry-list</code> に戻す。分類の選択肢が表示されたら、戻せています</li>
+<li>改修用フォルダの <code>src/main.ts</code> の 18 行目の後に <code>console.log(state);</code> を入れ、コンソールを見る（2 の答え）。1.2 で追加した明細が残っていれば、<code>entries</code> にその明細が入っています</li>
+<li>手順 3 で入れた <code>console.log(state);</code> を消す</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-6"><span class="question-kind">問題</span> <span class="question-number">6</span></h3>
@@ -749,7 +813,12 @@
 <li>月で絞り込んだとたんに、月の選択肢がその月だけになります。ほかの月を選ぶには、いったん「すべて」に戻します。選択肢は、絞り込む前の明細（<code>state.entries</code>）から作ります。</li>
 </ol>
 <p><code>render</code> は、状態を受け取って画面を作ります。状態は書き換えません。</p>
-<p><strong>確かめ方</strong>：改修用フォルダの <code>render.ts</code> で、<code>renderList(visibleEntries, elements)</code> を <code>renderList(state.entries, elements)</code> に変え、<code>npm run dev P01</code> で起動します。月の違う明細が 2 件以上ある状態で、月を 1 つ選びます。集計はその月の分に変わり、一覧は全部の明細のままです。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>render.ts</code> で、<code>renderList(visibleEntries, elements)</code> を <code>renderList(state.entries, elements)</code> に変え、<code>npm run dev P01</code> で起動する</li>
+<li>月の違う明細が 2 件以上ある状態で、月を 1 つ選ぶ。集計はその月の分に変わり、一覧は全部の明細のままです（2 の答え）</li>
+<li>引数を <code>visibleEntries</code> に戻す（戻さないと、章末の改修で、絞り込んでも件数が変わりません）</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-8"><span class="question-kind">問題</span> <span class="question-number">8</span></h3>
@@ -771,7 +840,12 @@
 <p>3 行表示されます（1 件目を追加したときの 1 行と、2 件目を追加したときの 2 行）。ページを開いたときにも <code>render</code> は動きますが、明細が 0 件なので行は出ません。</p>
 <p><code>render</code> は、状態が変わるたびに一覧を全部作り直します。<code>append</code> は今の中身を残すので、<code>render</code> が呼ばれるたびに、そのときの明細の数だけ行が増えます。種別や絞り込みを変えたときにも増えます。</p>
 <p>その次の行は、明細が 1 件以上あるときに、「明細はまだありません。」の文を隠しています（<code>classList.toggle</code> は問題 6）。</p>
-<p><strong>確かめ方</strong>：書き換える前に、今の画面で明細をすべて削除しておきます。それから改修用フォルダの <code>render.ts</code> で書き換えて、<code>npm run dev P01</code> で起動し、種別を変えずに支出を 2 件続けて追加します。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>今の画面で、明細をすべて削除する（残っていると、書き換えた後にページが読み込み直されたとき、行が増えて予測と合いません）</li>
+<li>改修用フォルダの <code>render.ts</code> で書き換えて、<code>npm run dev P01</code> で起動し、種別を変えずに支出を 2 件続けて追加する</li>
+<li><code>render.ts</code> の書き換えた行を戻す</li>
+</ol>
 </details></section>
 
 <section class="question"><h3 id="問題-9"><span class="question-kind">問題</span> <span class="question-number">9</span></h3>
@@ -820,7 +894,12 @@
 <li>「追加」を押すと、分類が空なので、入力の検証でエラーになります。エラーのメッセージは <code>update(setFormErrors(...))</code> で状態に入りますが、画面を作り直さないので、表示されません。</li>
 </ul>
 <p>どちらの場合も、<strong>状態は変わっているのに画面が古いまま</strong>です。状態を変えることと、画面を作り直すことは、別の作業です。<code>update</code> にまとめておけば、作り直し忘れが起きません。</p>
-<p><strong>確かめ方</strong>：1 は、改修用フォルダの <code>main.ts</code> で、<code>saveEntries(next.entries);</code> の上に <code>console.log(&quot;保存します&quot;);</code> を入れます。明細を追加したときと、絞り込みを変えたときで、コンソールの表示を比べます。2 は、同じファイルの <code>update</code> の中の <code>render(state, elements);</code> の行を消して、画面を見ます。<code>render</code> の行を消したままだと、章末の改修で画面が更新されません。</p>
+<p><strong>確かめ方</strong>：次の順で行います。</p>
+<ol>
+<li>改修用フォルダの <code>main.ts</code> で、<code>saveEntries(next.entries);</code> の上に <code>console.log(&quot;保存します&quot;);</code> を入れる。明細を追加したときと、絞り込みを変えたときで、コンソールの表示を比べる（1 の答え）</li>
+<li>同じファイルの <code>update</code> の中の <code>render(state, elements);</code> の行を消して、画面を見る（2 の答え）</li>
+<li>消した <code>render</code> の行を戻し、手順 1 で入れた <code>console.log</code> も消す（<code>render</code> を消したままだと、章末の改修で画面が更新されません）</li>
+</ol>
 </details></section>
 
 <h2 id="16-素朴な版と比べる">1.6 素朴な版と比べる</h2>
@@ -872,6 +951,8 @@
 <li><code>loadCategories</code> が分類を読み込み、終わったら <code>update</code> を呼ぶ。<code>update</code> が状態を新しくして、もう一度 <code>render</code> を呼ぶ。</li>
 </ol>
 <p>その後は、操作のたびに「<code>update</code> で状態を新しくする → <code>render</code> で画面を作り直す」を繰り返す。</p>
+</details>
+<p>後の章で読むファイルも、次の図のどこかに当たります。迷ったら、この図に戻ってください。</p>
 <figure><svg class="fig3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 340" width="770" height="340" role="img" aria-labelledby="fig3-t fig3-d">
   <title id="fig3-t">起動の流れと、操作のたびに繰り返す流れ</title>
   <desc id="fig3-d">上の段は起動の流れで、1 回だけ通る。index.html の script から main.ts が実行され、getElements で要素を取得し、loadEntries で localStorage から明細を読み、createInitialState で最初の状態を作る。イベントの処理を登録してから、render で最初の画面を作る（分類は読み込み中）。loadCategories が分類を読み込み終わると、setCategories で新しい状態を作って update を呼ぶ。下の段は操作のたびに繰り返す流れ。update が状態を入れ替え、render が画面を作り直す。画面で操作すると、登録したイベントの処理が state.ts の関数で新しい状態を作り、また update を呼ぶ。update は、明細が変わったときだけ saveEntries で localStorage に保存する。</desc>
@@ -972,8 +1053,6 @@
   <path class="line" d="M264,201 L576,201" marker-end="url(#fig3-a1)"/>
   <text class="txt sub" x="411" y="252" text-anchor="middle">操作のたびに、この流れを繰り返す</text>
 </svg><figcaption>図1-3 起動の流れと、操作のたびに繰り返す流れ</figcaption></figure>
-<p>後の章で読むファイルも、この図のどこかに当たります。迷ったら、この図に戻ってください。</p>
-</details>
 <hr>
 <section class="exercise"><h2 id="改修明細の件数を表示する">改修：明細の件数を表示する</h2>
 <p>明細の一覧の上に、表示している明細の件数を「3 件」の形で表示します。件数の文字を作る関数を書いた後、HTML・要素の取得・描画の 3 か所を順につなげます。</p>
